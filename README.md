@@ -7,7 +7,7 @@
 <div align="center">
     <a href="https://www.npmjs.com/package/@opentui/core"><img alt="npm version" src="https://img.shields.io/npm/v/@opentui/core?style=flat-square" /></a>
     <a href="https://github.com/enophics/opentui/actions/workflows/build-core.yml"><img alt="Core build status" src="https://img.shields.io/github/actions/workflow/status/enophics/opentui/build-core.yml?style=flat-square&branch=main" /></a>
-    <a href="https://claw.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="https://claw.ai/brand/badges/claw-built-with-g-dark-20.svg"><img alt="Built with Claw" src="https://claw.ai/brand/badges/claw-built-with-g-light-20.svg" height="20" /></picture></a>
+    <a href="https://claw.sc"><picture><source media="(prefers-color-scheme: dark)" srcset="https://claw.sc/brand/badges/claw-built-with-g-dark-20.svg"><img alt="Built with Claw" src="https://claw.sc/brand/badges/claw-built-with-g-light-20.svg" height="20" /></picture></a>
 </div>
 
 OpenTUI is a library to build terminal user interfaces.

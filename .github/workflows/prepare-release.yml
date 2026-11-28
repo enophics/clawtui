@@ -54,14 +54,14 @@ jobs:
           bun-version-file: package.json
 
       # Drafts the release notes in the pull request (packages/web/scripts/release-notes.ts), which needs
-      # claw 2: https://claw.ai/install installs claw 1, which has no `run --standalone`. Pinned so
+      # claw 2: https://claw.sc/install installs claw 1, which has no `run --standalone`. Pinned so
       # a new release cannot break the release button; to bump, set the version and draft notes locally with it.
       # The installer adds ~/.claw/bin to GITHUB_PATH.
       - name: Install claw
         env:
           CLAW_VERSION: 2.3.2
         run: |
-          curl -fsSL https://claw.ai/v2/install | bash -s -- --version "$CLAW_VERSION" --no-modify-path
+          curl -fsSL https://claw.sc/v2/install | bash -s -- --version "$CLAW_VERSION" --no-modify-path
           installed=$("$HOME/.claw/bin/claw" --version)
           if [ "$installed" != "claw v$CLAW_VERSION" ]; then
             echo "::error::Installed $installed, not claw v$CLAW_VERSION"
