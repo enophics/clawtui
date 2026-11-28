@@ -1,0 +1,17 @@
+{
+  "title": "Enophic — Original Colors, Playing",
+  "recording": "enophic.cast",
+  "sampleMs": 100,
+  "output": {
+    "story": "../../public/recordings/enophic.json"
+  },
+  "chapters": [
+    {
+      "atMs": 500,
+      "durationMs": 3300,
+      "label": "Original colors, playing",
+      "captionTitle": "Original colors, playing",
+      "caption": "All 31 wordmark treatments, rapid-cut, non-neon."
+    }
+  ]
+}
