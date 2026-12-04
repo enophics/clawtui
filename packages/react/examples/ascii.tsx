@@ -1,5 +1,5 @@
-import { createCliRenderer, type ASCIIFontName } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer, type ASCIIFontName } from "@clawtui/core"
+import { createRoot } from "@clawtui/react"
 import { useState } from "react"
 
 export const App = () => {

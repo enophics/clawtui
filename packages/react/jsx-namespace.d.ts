@@ -11,7 +11,7 @@ import type {
   LineNumberProps,
   LinkProps,
   MarkdownProps,
-  OpenTUIComponents,
+  ClawTUIComponents,
   ScrollBoxProps,
   SelectProps,
   SpanProps,
@@ -38,7 +38,7 @@ export namespace JSX {
 
   interface IntrinsicAttributes extends React.Attributes {}
 
-  interface IntrinsicElements extends React.JSX.IntrinsicElements, ExtendedIntrinsicElements<OpenTUIComponents> {
+  interface IntrinsicElements extends React.JSX.IntrinsicElements, ExtendedIntrinsicElements<ClawTUIComponents> {
     box: BoxProps
     text: TextProps
     span: SpanProps

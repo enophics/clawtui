@@ -822,7 +822,7 @@ test "Yoga checked host callback fallback remains recoverable and rejects layout
     try std.testing.expectEqual(@as(f32, 7), result.width);
 }
 
-test "OpenTUI default Yoga nodes are independent of Context and heap-owned configs" {
+test "ClawTUI default Yoga nodes are independent of Context and heap-owned configs" {
     const context = @import("../context.zig");
     const first = yoga.yogaNodeCreateForOpenTUI();
     defer yoga.yogaNodeFree(first);
@@ -845,7 +845,7 @@ test "OpenTUI default Yoga nodes are independent of Context and heap-owned confi
     try std.testing.expectEqual(@as(f32, 1), yoga.yogaConfigGetPointScaleFactor(shared));
 }
 
-test "OpenTUI default Yoga config links nodes from concurrent threads" {
+test "ClawTUI default Yoga config links nodes from concurrent threads" {
     const Worker = struct {
         gate: *std.Io.Event,
         running: *std.atomic.Value(u32),

@@ -1,17 +1,17 @@
 import { plugin as registerBunPlugin } from "bun"
-import * as coreRuntime from "@opentui/core"
+import * as coreRuntime from "@clawtui/core"
 import {
   createRuntimePlugin,
   type RuntimeModuleEntry,
   type RuntimePluginRewriteOptions,
   type RuntimeSpecifierPreserve,
-} from "@opentui/core/runtime-plugin"
+} from "@clawtui/core/runtime-plugin"
 import * as reactRuntime from "react"
 import * as reactJsxRuntime from "react/jsx-runtime"
 import * as reactJsxDevRuntime from "react/jsx-dev-runtime"
-import * as opentuiReactRuntime from "../index.js"
+import * as clawtuiReactRuntime from "../index.js"
 
-const runtimePluginSupportInstalledKey = "__opentuiReactRuntimePluginSupportInstalled__"
+const runtimePluginSupportInstalledKey = "__clawtuiReactRuntimePluginSupportInstalled__"
 
 export interface ReactRuntimePluginSupportOptions {
   additional?: Record<string, RuntimeModuleEntry>
@@ -34,9 +34,9 @@ type RuntimePluginSupportState = typeof globalThis & {
 }
 
 const defaultRuntimeModules: Record<string, RuntimeModuleEntry> = {
-  "@opentui/react": opentuiReactRuntime as Record<string, unknown>,
-  "@opentui/react/jsx-runtime": reactJsxRuntime as Record<string, unknown>,
-  "@opentui/react/jsx-dev-runtime": reactJsxDevRuntime as Record<string, unknown>,
+  "@clawtui/react": clawtuiReactRuntime as Record<string, unknown>,
+  "@clawtui/react/jsx-runtime": reactJsxRuntime as Record<string, unknown>,
+  "@clawtui/react/jsx-dev-runtime": reactJsxDevRuntime as Record<string, unknown>,
   react: reactRuntime as Record<string, unknown>,
   "react/jsx-runtime": reactJsxRuntime as Record<string, unknown>,
   "react/jsx-dev-runtime": reactJsxDevRuntime as Record<string, unknown>,
@@ -70,21 +70,21 @@ function assertCompatibleInstall(
   for (const specifier of Object.keys(modules)) {
     if (!install.specifiers.has(specifier)) {
       throw new Error(
-        `OpenTUI React runtime plugin support is already installed without ${specifier}. Call ensureRuntimePluginSupport({ additional }) from @opentui/react/runtime-plugin-support/configure before importing @opentui/react/runtime-plugin-support.`,
+        `ClawTUI React runtime plugin support is already installed without ${specifier}. Call ensureRuntimePluginSupport({ additional }) from @clawtui/react/runtime-plugin-support/configure before importing @clawtui/react/runtime-plugin-support.`,
       )
     }
   }
 
   if (options?.core && options.core !== install.core) {
-    throw new Error("OpenTUI React runtime plugin support is already installed with a different core runtime module.")
+    throw new Error("ClawTUI React runtime plugin support is already installed with a different core runtime module.")
   }
 
   if (options?.preserve && normalizePreserveKey(options.preserve) !== install.preserveKey) {
-    throw new Error("OpenTUI React runtime plugin support is already installed with different preserve options.")
+    throw new Error("ClawTUI React runtime plugin support is already installed with different preserve options.")
   }
 
   if (options?.rewrite && normalizeRewriteKey(options.rewrite) !== install.rewriteKey) {
-    throw new Error("OpenTUI React runtime plugin support is already installed with different rewrite options.")
+    throw new Error("ClawTUI React runtime plugin support is already installed with different rewrite options.")
   }
 }
 

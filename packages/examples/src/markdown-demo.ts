@@ -6,15 +6,15 @@ import {
   TextRenderable,
   type ParsedKey,
   ScrollBoxRenderable,
-} from "@opentui/core"
-import { parseColor } from "@opentui/core"
-import { getTreeSitterClient } from "@opentui/core"
-import { MarkdownRenderable } from "@opentui/core"
-import { SyntaxStyle } from "@opentui/core"
+} from "@clawtui/core"
+import { parseColor } from "@clawtui/core"
+import { getTreeSitterClient } from "@clawtui/core"
+import { MarkdownRenderable } from "@clawtui/core"
+import { SyntaxStyle } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 // Rich markdown example showcasing various features
-const markdownContent = `# OpenTUI Markdown Demo
+const markdownContent = `# ClawTUI Markdown Demo
 
 Welcome to the **MarkdownRenderable** showcase! This demonstrates automatic table alignment and syntax highlighting.
 
@@ -100,7 +100,7 @@ Final paragraph after a second fence with \`inline code\`, **bold text**, and _e
 + const renderer = experimentalMarkdown
 \`\`\`
 
-Final paragraph with [docs](https://opentui.dev) and \`https://example.com/from-code\`.
+Final paragraph with [docs](https://clawtui.dev) and \`https://example.com/from-code\`.
 
 ---
 
@@ -132,7 +132,7 @@ This paragraph follows the numeric list and should align like ordinary body text
 Here's how to use it:
 
 \`\`\`typescript
-import { MarkdownRenderable } from "@opentui/core"
+import { MarkdownRenderable } from "@clawtui/core"
 
 const md = new MarkdownRenderable(renderer, {
   content: "# Hello World",
@@ -147,7 +147,7 @@ And a JSON configuration example:
 
 \`\`\`json
 {
-  "name": "opentui-markdown-demo",
+  "name": "clawtui-markdown-demo",
   "theme": "github",
   "features": ["table-alignment", "syntax-highlighting", "conceal-mode"],
   "streaming": {
@@ -216,7 +216,7 @@ status = "fallback text should stay readable"
 | Bold | \`**text**\` | **bold text** |
 | Italic | \`*text*\` | *italic text* |
 | Code | \`code\` | \`inline code\` |
-| Link | \`[text](url)\` | [OpenTUI](https://github.com) |
+| Link | \`[text](url)\` | [ClawTUI](https://github.com) |
 
 ## Mixed Content
 

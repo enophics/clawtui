@@ -1,5 +1,5 @@
-import { createCliRenderer } from "@opentui/core"
-import { createRoot, flushSync, useKeyboard, useRenderer } from "@opentui/react"
+import { createCliRenderer } from "@clawtui/core"
+import { createRoot, flushSync, useKeyboard, useRenderer } from "@clawtui/react"
 import { useRef, useState } from "react"
 
 /**

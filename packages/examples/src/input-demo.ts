@@ -10,9 +10,9 @@ import {
   bold,
   fg,
   BoxRenderable,
-} from "@opentui/core"
+} from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { TextRenderable } from "@opentui/core"
+import { TextRenderable } from "@clawtui/core"
 
 let nameInput: InputRenderable | null = null
 let emailInput: InputRenderable | null = null

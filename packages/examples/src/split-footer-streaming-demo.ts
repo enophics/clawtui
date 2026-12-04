@@ -9,12 +9,12 @@ import {
   type CliRenderer,
   type KeyEvent,
   type ScrollbackSurface,
-} from "@opentui/core"
-import { RGBA, parseColor } from "@opentui/core"
-import { getTreeSitterClient } from "@opentui/core"
-import type { TextTableContent } from "@opentui/core"
-import { SyntaxStyle } from "@opentui/core"
-import type { TextChunk } from "@opentui/core"
+} from "@clawtui/core"
+import { RGBA, parseColor } from "@clawtui/core"
+import { getTreeSitterClient } from "@clawtui/core"
+import type { TextTableContent } from "@clawtui/core"
+import { SyntaxStyle } from "@clawtui/core"
+import type { TextChunk } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 const FOOTER_HEIGHT = 10

@@ -1,9 +1,9 @@
-import { Renderable, type RenderableOptions, RenderableEvents } from "@opentui/core"
-import { OptimizedBuffer } from "@opentui/core"
-import { BoxRenderable } from "@opentui/core"
-import { TabSelectRenderable, TabSelectRenderableEvents } from "@opentui/core"
-import type { CliRenderer, TabSelectOption } from "@opentui/core"
-import { parseColor, type ColorInput } from "@opentui/core"
+import { Renderable, type RenderableOptions, RenderableEvents } from "@clawtui/core"
+import { OptimizedBuffer } from "@clawtui/core"
+import { BoxRenderable } from "@clawtui/core"
+import { TabSelectRenderable, TabSelectRenderableEvents } from "@clawtui/core"
+import type { CliRenderer, TabSelectOption } from "@clawtui/core"
+import { parseColor, type ColorInput } from "@clawtui/core"
 
 export interface TabObject {
   title: string

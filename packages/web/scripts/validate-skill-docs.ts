@@ -207,7 +207,7 @@ function validateOnlySkill(): Violation[] {
       rule: "only-skill",
       sourcePath,
       lineNumber: 1,
-      message: `${SKILL_SOURCE_PATH} must be the only tracked SKILL.md; npx skills add enophics/opentui --skill opentui finds it only when no other skill is in a conventional location such as .claw/skills/`,
+      message: `${SKILL_SOURCE_PATH} must be the only tracked SKILL.md; npx skills add enophics/clawtui --skill clawtui finds it only when no other skill is in a conventional location such as .claw/skills/`,
     }))
 }
 

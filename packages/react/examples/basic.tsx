@@ -1,5 +1,5 @@
-import { bold, createCliRenderer, fg, italic, t, TextAttributes } from "@opentui/core"
-import { createRoot, useKeyboard, useRenderer } from "@opentui/react"
+import { bold, createCliRenderer, fg, italic, t, TextAttributes } from "@clawtui/core"
+import { createRoot, useKeyboard, useRenderer } from "@clawtui/react"
 import { useCallback, useState } from "react"
 
 export const App = () => {
@@ -39,7 +39,7 @@ export const App = () => {
   return (
     <box style={{ padding: 2, flexDirection: "column" }}>
       <text
-        content="OpenTUI with React!"
+        content="ClawTUI with React!"
         style={{
           fg: "#FFFF00",
           attributes: TextAttributes.BOLD | TextAttributes.ITALIC,

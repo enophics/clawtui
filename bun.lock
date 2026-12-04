@@ -3,14 +3,14 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@opentui",
+      "name": "@clawtui",
       "devDependencies": {
         "oxfmt": "0.41.0",
         "oxlint": "1.56.0",
       },
     },
     "packages/core": {
-      "name": "@opentui/core",
+      "name": "@clawtui/core",
       "version": "0.9.9",
       "dependencies": {
         "bun-ffi-structs": "0.3.1",
@@ -18,7 +18,7 @@
         "string-width": "7.2.0",
       },
       "devDependencies": {
-        "@opentui/keymap": "workspace:*",
+        "@clawtui/keymap": "workspace:*",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
         "commander": "^13.1.0",
@@ -26,28 +26,28 @@
         "web-tree-sitter": "0.25.10",
       },
       "optionalDependencies": {
-        "@opentui/core-darwin-arm64": "0.9.9",
-        "@opentui/core-darwin-x64": "0.9.9",
-        "@opentui/core-linux-arm64": "0.9.9",
-        "@opentui/core-linux-arm64-musl": "0.9.9",
-        "@opentui/core-linux-x64": "0.9.9",
-        "@opentui/core-linux-x64-musl": "0.9.9",
-        "@opentui/core-win32-arm64": "0.9.9",
-        "@opentui/core-win32-x64": "0.9.9",
+        "@clawtui/core-darwin-arm64": "0.9.9",
+        "@clawtui/core-darwin-x64": "0.9.9",
+        "@clawtui/core-linux-arm64": "0.9.9",
+        "@clawtui/core-linux-arm64-musl": "0.9.9",
+        "@clawtui/core-linux-x64": "0.9.9",
+        "@clawtui/core-linux-x64-musl": "0.9.9",
+        "@clawtui/core-win32-arm64": "0.9.9",
+        "@clawtui/core-win32-x64": "0.9.9",
       },
       "peerDependencies": {
         "web-tree-sitter": "0.25.10",
       },
     },
     "packages/examples": {
-      "name": "@opentui/examples",
+      "name": "@clawtui/examples",
       "version": "0.9.9",
       "dependencies": {
         "@dimforge/rapier2d-simd-compat": "^0.17.3",
-        "@opentui/core": "workspace:*",
-        "@opentui/keymap": "workspace:*",
-        "@opentui/qrcode": "workspace:*",
-        "@opentui/three": "workspace:*",
+        "@clawtui/core": "workspace:*",
+        "@clawtui/keymap": "workspace:*",
+        "@clawtui/qrcode": "workspace:*",
+        "@clawtui/three": "workspace:*",
         "bun-webgpu": "0.1.7",
         "fft.js": "^4.0.4",
         "planck": "^1.4.2",
@@ -62,14 +62,14 @@
       },
     },
     "packages/keymap": {
-      "name": "@opentui/keymap",
+      "name": "@clawtui/keymap",
       "version": "0.9.9",
       "dependencies": {
-        "@opentui/core": "workspace:*",
+        "@clawtui/core": "workspace:*",
       },
       "devDependencies": {
-        "@opentui/react": "workspace:*",
-        "@opentui/solid": "workspace:*",
+        "@clawtui/react": "workspace:*",
+        "@clawtui/solid": "workspace:*",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
         "@types/react": "^19.2.0",
@@ -78,53 +78,53 @@
         "typescript": "^5",
       },
       "peerDependencies": {
-        "@opentui/react": "workspace:*",
-        "@opentui/solid": "workspace:*",
+        "@clawtui/react": "workspace:*",
+        "@clawtui/solid": "workspace:*",
         "react": ">=19.2.0",
         "solid-js": "^1.9.12",
       },
       "optionalPeers": [
-        "@opentui/react",
-        "@opentui/solid",
+        "@clawtui/react",
+        "@clawtui/solid",
         "react",
         "solid-js",
       ],
     },
     "packages/native": {
-      "name": "@opentui/native",
+      "name": "@clawtui/native",
       "version": "0.9.9",
     },
     "packages/qrcode": {
-      "name": "@opentui/qrcode",
+      "name": "@clawtui/qrcode",
       "version": "0.9.9",
       "dependencies": {
-        "@opentui/core": "workspace:*",
+        "@clawtui/core": "workspace:*",
       },
       "devDependencies": {
-        "@opentui/react": "workspace:*",
-        "@opentui/solid": "workspace:*",
+        "@clawtui/react": "workspace:*",
+        "@clawtui/solid": "workspace:*",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
         "typescript": "^5",
       },
       "peerDependencies": {
-        "@opentui/react": "workspace:*",
-        "@opentui/solid": "workspace:*",
+        "@clawtui/react": "workspace:*",
+        "@clawtui/solid": "workspace:*",
       },
       "optionalPeers": [
-        "@opentui/react",
-        "@opentui/solid",
+        "@clawtui/react",
+        "@clawtui/solid",
       ],
     },
     "packages/react": {
-      "name": "@opentui/react",
+      "name": "@clawtui/react",
       "version": "0.9.9",
       "dependencies": {
-        "@opentui/core": "workspace:*",
+        "@clawtui/core": "workspace:*",
         "react-reconciler": "^0.33.0",
       },
       "devDependencies": {
-        "@opentui/keymap": "workspace:*",
+        "@clawtui/keymap": "workspace:*",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
         "@types/react": "^19.2.0",
@@ -146,18 +146,18 @@
       ],
     },
     "packages/solid": {
-      "name": "@opentui/solid",
+      "name": "@clawtui/solid",
       "version": "0.9.9",
       "dependencies": {
         "@babel/core": "7.29.7",
         "@babel/preset-typescript": "7.27.1",
-        "@opentui/core": "workspace:*",
+        "@clawtui/core": "workspace:*",
         "babel-preset-solid": "1.9.16",
         "entities": "7.0.1",
         "s-js": "^0.4.9",
       },
       "devDependencies": {
-        "@opentui/keymap": "workspace:*",
+        "@clawtui/keymap": "workspace:*",
         "@types/babel__core": "7.20.5",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
@@ -169,24 +169,24 @@
       },
     },
     "packages/solid/examples": {
-      "name": "@opentui/solid-examples",
+      "name": "@clawtui/solid-examples",
       "dependencies": {
-        "@opentui/core": "workspace:*",
-        "@opentui/solid": "workspace:*",
-        "@opentui/three": "workspace:*",
+        "@clawtui/core": "workspace:*",
+        "@clawtui/solid": "workspace:*",
+        "@clawtui/three": "workspace:*",
         "solid-js": "1.9.16",
       },
     },
     "packages/ssh": {
-      "name": "@opentui/ssh",
+      "name": "@clawtui/ssh",
       "version": "0.9.9",
       "dependencies": {
         "ssh2": "^1.16.0",
       },
       "devDependencies": {
-        "@opentui/core": "workspace:*",
-        "@opentui/react": "workspace:*",
-        "@opentui/solid": "workspace:*",
+        "@clawtui/core": "workspace:*",
+        "@clawtui/react": "workspace:*",
+        "@clawtui/solid": "workspace:*",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
         "@types/react": "^19.2.0",
@@ -196,14 +196,14 @@
         "typescript": "^5",
       },
       "peerDependencies": {
-        "@opentui/core": "workspace:*",
+        "@clawtui/core": "workspace:*",
       },
     },
     "packages/three": {
-      "name": "@opentui/three",
+      "name": "@clawtui/three",
       "version": "0.9.9",
       "dependencies": {
-        "@opentui/core": "workspace:*",
+        "@clawtui/core": "workspace:*",
         "jimp": "1.6.1",
         "three": "0.177.0",
       },
@@ -221,16 +221,16 @@
       },
     },
     "packages/web": {
-      "name": "@opentui/web",
+      "name": "@clawtui/web",
       "version": "0.9.9",
       "dependencies": {
         "@astrojs/mdx": "^7.0.5",
-        "@opentui/core": "workspace:*",
-        "@opentui/keymap": "workspace:*",
+        "@clawtui/core": "workspace:*",
+        "@clawtui/keymap": "workspace:*",
         "astro": "^7.1.6",
       },
       "devDependencies": {
-        "@opentui/qrcode": "workspace:*",
+        "@clawtui/qrcode": "workspace:*",
         "@types/bun": "1.4.1",
         "@xterm/addon-unicode11": "^0.8.0",
         "@xterm/headless": "^5.5.0",
@@ -537,27 +537,27 @@
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.2", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || ^2.0.0-alpha.3", "@emnapi/runtime": "^1.7.1 || ^2.0.0-alpha.3" } }, "sha512-JfB4kuJQjaoHuCTseIINHtHWeJnvgEcxjwA5t/Y00ZgaOO1Crz3fjT/p8kT28zA/Caz7oiUMn3d6H2yOVCVwuw=="],
 
-    "@opentui/core": ["@opentui/core@workspace:packages/core"],
+    "@clawtui/core": ["@clawtui/core@workspace:packages/core"],
 
-    "@opentui/examples": ["@opentui/examples@workspace:packages/examples"],
+    "@clawtui/examples": ["@clawtui/examples@workspace:packages/examples"],
 
-    "@opentui/keymap": ["@opentui/keymap@workspace:packages/keymap"],
+    "@clawtui/keymap": ["@clawtui/keymap@workspace:packages/keymap"],
 
-    "@opentui/native": ["@opentui/native@workspace:packages/native"],
+    "@clawtui/native": ["@clawtui/native@workspace:packages/native"],
 
-    "@opentui/qrcode": ["@opentui/qrcode@workspace:packages/qrcode"],
+    "@clawtui/qrcode": ["@clawtui/qrcode@workspace:packages/qrcode"],
 
-    "@opentui/react": ["@opentui/react@workspace:packages/react"],
+    "@clawtui/react": ["@clawtui/react@workspace:packages/react"],
 
-    "@opentui/solid": ["@opentui/solid@workspace:packages/solid"],
+    "@clawtui/solid": ["@clawtui/solid@workspace:packages/solid"],
 
-    "@opentui/solid-examples": ["@opentui/solid-examples@workspace:packages/solid/examples"],
+    "@clawtui/solid-examples": ["@clawtui/solid-examples@workspace:packages/solid/examples"],
 
-    "@opentui/ssh": ["@opentui/ssh@workspace:packages/ssh"],
+    "@clawtui/ssh": ["@clawtui/ssh@workspace:packages/ssh"],
 
-    "@opentui/three": ["@opentui/three@workspace:packages/three"],
+    "@clawtui/three": ["@clawtui/three@workspace:packages/three"],
 
-    "@opentui/web": ["@opentui/web@workspace:packages/web"],
+    "@clawtui/web": ["@clawtui/web@workspace:packages/web"],
 
     "@oslojs/encoding": ["@oslojs/encoding@1.1.0", "", {}, "sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ=="],
 

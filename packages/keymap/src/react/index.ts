@@ -1,4 +1,4 @@
-import type { KeyEvent, Renderable } from "@opentui/core"
+import type { KeyEvent, Renderable } from "@clawtui/core"
 import {
   type ActiveKey,
   type ActiveKeyOptions,
@@ -22,12 +22,12 @@ import {
   type ReactNode,
 } from "react"
 
-type OpenTuiKeymap = Keymap<Renderable, KeyEvent>
+type ClawTuiKeymap = Keymap<Renderable, KeyEvent>
 
-const KeymapContext = createContext<OpenTuiKeymap | null>(null)
+const KeymapContext = createContext<ClawTuiKeymap | null>(null)
 
 export interface KeymapProviderProps {
-  keymap: OpenTuiKeymap
+  keymap: ClawTuiKeymap
   children?: ReactNode
 }
 
@@ -51,7 +51,7 @@ function resolveBindingsTarget(targetRef: UseBindingsTargetRef | undefined): Ren
   return targetRef?.current ?? undefined
 }
 
-export const useKeymap = (): OpenTuiKeymap => {
+export const useKeymap = (): ClawTuiKeymap => {
   const keymap = useContext(KeymapContext)
 
   if (!keymap) {
@@ -63,7 +63,7 @@ export const useKeymap = (): OpenTuiKeymap => {
 
 // Use the batched `state` event for derived reads. Pending-sequence changes
 // already flow through `state`, so subscribing to both would duplicate work.
-function useKeymapStateVersion(keymap: OpenTuiKeymap): number {
+function useKeymapStateVersion(keymap: ClawTuiKeymap): number {
   const [version, bumpVersion] = useReducer((value: number) => value + 1, 0)
 
   useLayoutEffect(() => {

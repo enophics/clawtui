@@ -13,8 +13,8 @@ import {
   type CliRenderer,
   type RenderContext,
   BoxRenderable,
-} from "@opentui/core"
-import { VignetteEffect } from "@opentui/core"
+} from "@clawtui/core"
+import { VignetteEffect } from "@clawtui/core"
 
 type FullUnicodeDemoState = {
   keyHandler: (key: KeyEvent) => void

@@ -1,5 +1,5 @@
-import { render } from "@opentui/solid"
-import { ConsolePosition } from "@opentui/core"
+import { render } from "@clawtui/solid"
+import { ConsolePosition } from "@clawtui/core"
 import ExampleSelector from "./components/ExampleSelector.js"
 
 // Uncomment to debug solidjs reconciler

@@ -5,7 +5,7 @@ import {
   type BoxOptions,
   type OptimizedBuffer,
   type RenderContext,
-} from "@opentui/core"
+} from "@clawtui/core"
 import FFT from "fft.js"
 
 export const AUDIO_SPECTRUM_FFT_SIZE = 2048

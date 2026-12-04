@@ -1,20 +1,20 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import type { Renderable } from "@opentui/core"
-import { createTestRenderer, type TestRendererOptions } from "@opentui/core/testing"
-import * as addons from "@opentui/keymap/addons"
-import { KEYMAP_EXTENSION_CONTEXT, stringifyKeySequence } from "@opentui/keymap"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import type { Renderable } from "@clawtui/core"
+import { createTestRenderer, type TestRendererOptions } from "@clawtui/core/testing"
+import * as addons from "@clawtui/keymap/addons"
+import { KEYMAP_EXTENSION_CONTEXT, stringifyKeySequence } from "@clawtui/keymap"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
 import {
   KeymapProvider,
   reactiveMatcherFromSignal,
   useBindings,
   useKeymap,
   useKeymapSelector,
-} from "@opentui/keymap/solid"
-import { render, type JSX } from "@opentui/solid"
+} from "@clawtui/keymap/solid"
+import { render, type JSX } from "@clawtui/solid"
 import { Show, createSignal, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
-import { formatCommandBindings } from "@opentui/keymap/extras"
+import { formatCommandBindings } from "@clawtui/keymap/extras"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
 
 const diagnostics = createDiagnosticHarness()
@@ -27,7 +27,7 @@ async function testRender(node: () => JSX.Element, renderConfig: TestRendererOpt
     },
   })
 
-  const keymap = diagnostics.trackKeymap(createDefaultOpenTuiKeymap(testSetup.renderer))
+  const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
   await render(() => <KeymapProvider keymap={keymap}>{node()}</KeymapProvider>, testSetup.renderer)
 
   return testSetup
@@ -584,7 +584,7 @@ describe("solid keymap hooks", () => {
       },
     })
 
-    const keymap = diagnostics.trackKeymap(createDefaultOpenTuiKeymap(testSetup.renderer))
+    const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
     offLeader = addons.registerTimedLeader(keymap, {
       trigger: { name: "x", ctrl: true },
       timeoutMs: 1_000,
@@ -740,7 +740,7 @@ describe("solid keymap hooks", () => {
       },
     })
 
-    const keymap = diagnostics.trackKeymap(createDefaultOpenTuiKeymap(testSetup.renderer))
+    const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
     offLeader = addons.registerTimedLeader(keymap, {
       trigger: { name: "x", ctrl: true },
       timeoutMs: 1_000,

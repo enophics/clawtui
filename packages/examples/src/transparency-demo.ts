@@ -11,8 +11,8 @@ import {
   bold,
   underline,
   fg,
-} from "@opentui/core"
-import type { CliRenderer, RenderContext, ThemeMode } from "@opentui/core"
+} from "@clawtui/core"
+import type { CliRenderer, RenderContext, ThemeMode } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let nextZIndex = 101

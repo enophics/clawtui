@@ -16,7 +16,7 @@ import type { OptimizedBuffer } from "../buffer.js"
 import type { SyntaxStyle } from "../syntax-style.js"
 import type { NativeSceneEditorOptions } from "../zig.js"
 
-const BrandedEditBufferRenderable: unique symbol = Symbol.for("@opentui/core/EditBufferRenderable")
+const BrandedEditBufferRenderable: unique symbol = Symbol.for("@clawtui/core/EditBufferRenderable")
 
 const emptyVisualCursor: VisualCursor = Object.freeze({
   visualRow: 0,

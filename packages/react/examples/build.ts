@@ -62,61 +62,61 @@ const targets = buildAll ? ALL_TARGETS : [getHostTarget()]
 const workspaceAliasPlugin: BunPlugin = {
   name: "workspace-alias",
   setup(build) {
-    build.onResolve({ filter: /^@opentui\/react$/ }, () => {
+    build.onResolve({ filter: /^@clawtui\/react$/ }, () => {
       return {
         path: join(packageRoot, "src", "index.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/react\/runtime-plugin-support$/ }, () => {
+    build.onResolve({ filter: /^@clawtui\/react\/runtime-plugin-support$/ }, () => {
       return {
         path: join(packageRoot, "scripts", "runtime-plugin-support.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/react\/runtime-plugin-support\/configure$/ }, () => {
+    build.onResolve({ filter: /^@clawtui\/react\/runtime-plugin-support\/configure$/ }, () => {
       return {
         path: join(packageRoot, "scripts", "runtime-plugin-support-configure.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/react\/jsx-runtime$/ }, () => {
+    build.onResolve({ filter: /^@clawtui\/react\/jsx-runtime$/ }, () => {
       return {
         path: join(packageRoot, "jsx-runtime.js"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/react\/jsx-dev-runtime$/ }, () => {
+    build.onResolve({ filter: /^@clawtui\/react\/jsx-dev-runtime$/ }, () => {
       return {
         path: join(packageRoot, "jsx-dev-runtime.js"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/core$/ }, () => {
+    build.onResolve({ filter: /^@clawtui\/core$/ }, () => {
       return {
         path: join(packageRoot, "..", "core", "src", "index.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/core\/extras$/ }, () => {
+    build.onResolve({ filter: /^@clawtui\/core\/extras$/ }, () => {
       return {
         path: join(packageRoot, "..", "core", "src", "extras.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/core\/3d$/ }, () => {
+    build.onResolve({ filter: /^@clawtui\/core\/3d$/ }, () => {
       return {
         path: join(packageRoot, "..", "core", "src", "3d.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/core\/testing$/ }, () => {
+    build.onResolve({ filter: /^@clawtui\/core\/testing$/ }, () => {
       return {
         path: join(packageRoot, "..", "core", "src", "testing.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/core\/runtime-plugin$/ }, () => {
+    build.onResolve({ filter: /^@clawtui\/core\/runtime-plugin$/ }, () => {
       return {
         path: join(packageRoot, "..", "core", "src", "runtime-plugin.ts"),
       }
@@ -144,7 +144,7 @@ let successCount = 0
 let failCount = 0
 
 for (const { platform, arch } of targets) {
-  const exeName = platform === "windows" ? "opentui-react-examples.exe" : "opentui-react-examples"
+  const exeName = platform === "windows" ? "clawtui-react-examples.exe" : "clawtui-react-examples"
   const nullConfigPath = platform === "windows" ? "NUL" : "/dev/null"
   const outfile = join(distDir, `${platform}-${arch}`, exeName)
 
@@ -162,7 +162,7 @@ for (const { platform, arch } of targets) {
         target: `bun-${platform}-${arch}` as any,
         outfile,
         execArgv: [
-          `--user-agent=opentui-react-examples/${version}`,
+          `--user-agent=clawtui-react-examples/${version}`,
           `--config=${nullConfigPath}`,
           `--env-file=""`,
           "--",

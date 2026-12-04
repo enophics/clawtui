@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import { stringifyKeySequence } from "../index.js"
 import { getGraphSnapshot, type GraphSnapshot } from "../extras/graph.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type OpenTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput

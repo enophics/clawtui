@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import type { Renderable, TextareaRenderable } from "@opentui/core"
-import { createTestRenderer, type TestRendererOptions } from "@opentui/core/testing"
-import { registerCommaBindings, registerTimedLeader } from "@opentui/keymap/addons"
-import { registerManagedTextareaLayer } from "@opentui/keymap/addons/opentui"
-import { stringifyKeySequence } from "@opentui/keymap"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
-import { KeymapProvider, reactiveMatcherFromSignal, useBindings } from "@opentui/keymap/solid"
-import { render, type JSX } from "@opentui/solid"
+import type { Renderable, TextareaRenderable } from "@clawtui/core"
+import { createTestRenderer, type TestRendererOptions } from "@clawtui/core/testing"
+import { registerCommaBindings, registerTimedLeader } from "@clawtui/keymap/addons"
+import { registerManagedTextareaLayer } from "@clawtui/keymap/addons/clawtui"
+import { stringifyKeySequence } from "@clawtui/keymap"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { KeymapProvider, reactiveMatcherFromSignal, useBindings } from "@clawtui/keymap/solid"
+import { render, type JSX } from "@clawtui/solid"
 import { createSignal } from "solid-js"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
 
@@ -16,7 +16,7 @@ async function testRender(
   node: () => JSX.Element,
   renderConfig: TestRendererOptions = {},
   options?: {
-    setupKeymap?: (keymap: ReturnType<typeof createDefaultOpenTuiKeymap>, renderer: typeof testSetup.renderer) => void
+    setupKeymap?: (keymap: ReturnType<typeof createDefaultClawTuiKeymap>, renderer: typeof testSetup.renderer) => void
   },
 ) {
   const testSetup = await createTestRenderer({
@@ -26,7 +26,7 @@ async function testRender(
     },
   })
 
-  const keymap = diagnostics.trackKeymap(createDefaultOpenTuiKeymap(testSetup.renderer))
+  const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
   options?.setupKeymap?.(keymap, testSetup.renderer)
   await render(() => <KeymapProvider keymap={keymap}>{node()}</KeymapProvider>, testSetup.renderer)
 

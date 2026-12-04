@@ -5,19 +5,19 @@ import {
   type CliRenderer,
   type KeyEvent,
   type ProgramStatus,
-} from "@opentui/core"
+} from "@clawtui/core"
 
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 const reports: Record<string, { label: string; status: ProgramStatus }> = {
-  "1": { label: "idle", status: { state: "idle", app: "opentui-demo", message: "Waiting for input" } },
-  "2": { label: "working 40%", status: { state: "working", app: "opentui-demo", progress: 40, message: "Building" } },
+  "1": { label: "idle", status: { state: "idle", app: "clawtui-demo", message: "Waiting for input" } },
+  "2": { label: "working 40%", status: { state: "working", app: "clawtui-demo", progress: 40, message: "Building" } },
   "3": {
     label: "blocked on permission",
-    status: { state: "blocked", kind: "permission", app: "opentui-demo", message: "Deploy to production?" },
+    status: { state: "blocked", kind: "permission", app: "clawtui-demo", message: "Deploy to production?" },
   },
-  "4": { label: "done", status: { state: "done", app: "opentui-demo", message: "Build finished" } },
-  "5": { label: "error", status: { state: "error", app: "opentui-demo", message: "Build failed" } },
+  "4": { label: "done", status: { state: "done", app: "clawtui-demo", message: "Build finished" } },
+  "5": { label: "error", status: { state: "error", app: "clawtui-demo", message: "Build failed" } },
   "6": { label: "clear", status: { state: "clear" } },
 }
 

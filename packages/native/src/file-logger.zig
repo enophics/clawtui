@@ -19,7 +19,7 @@ fn ensureInit() void {
 
     const timestamp = std.Io.Clock.now(.real, io).toSeconds();
     var filename_buf: [128]u8 = undefined;
-    const filename = std.fmt.bufPrint(&filename_buf, "opentui_debug_{d}.log", .{timestamp}) catch return;
+    const filename = std.fmt.bufPrint(&filename_buf, "clawtui_debug_{d}.log", .{timestamp}) catch return;
 
     log_file = std.Io.Dir.cwd().createFile(io, filename, .{ .truncate = true }) catch return;
 

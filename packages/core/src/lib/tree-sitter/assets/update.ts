@@ -177,11 +177,11 @@ async function generateDefaultParsersFile(parsers: GeneratedParser[], outputPath
     )
     .join("\n")
   const parserImports = isDefaultOutput
-    ? `import { resolveDefaultParserAsset } from "#opentui/runtime-assets"
+    ? `import { resolveDefaultParserAsset } from "#clawtui/runtime-assets"
 
 import type { FiletypeParserOptions, InjectionMapping } from "./types.js"`
-    : `import { resolveBundledFilePath } from "@opentui/core"
-import type { FiletypeParserOptions, InjectionMapping } from "@opentui/core"`
+    : `import { resolveBundledFilePath } from "@clawtui/core"
+import type { FiletypeParserOptions, InjectionMapping } from "@clawtui/core"`
   const parserAssetLoaders = isDefaultOutput
     ? ""
     : `interface FileImportModule {
@@ -282,10 +282,10 @@ ${bundledAssetLoaderEntries}
 export function resolveBundledDefaultParserAsset(relativePath: string, fallbackPath: URL): Promise<string> {
   const loadBundledFile = bundledAssetLoaders[relativePath]
   if (!loadBundledFile) {
-    throw new Error(\`Unknown OpenTUI default parser asset: \${JSON.stringify(relativePath)}\`)
+    throw new Error(\`Unknown ClawTUI default parser asset: \${JSON.stringify(relativePath)}\`)
   }
   return resolveBundledFilePath(
-    \`@opentui/core/\${relativePath}\`,
+    \`@clawtui/core/\${relativePath}\`,
     loadBundledFile,
     fallbackPath,
     import.meta.url,
@@ -398,7 +398,7 @@ Options:
   --help           Show this help message
 
 Examples:
-  # Use default paths (for OpenTUI core development)
+  # Use default paths (for ClawTUI core development)
   bun ${command}
 
   # Use custom paths (for application integration)

@@ -7,10 +7,10 @@ import {
   TextRenderable,
   KeyEvent,
   type ExtmarksController,
-} from "@opentui/core"
+} from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { SyntaxStyle } from "@opentui/core"
-import { RGBA } from "@opentui/core"
+import { SyntaxStyle } from "@clawtui/core"
+import { RGBA } from "@clawtui/core"
 
 const initialContent = `Welcome to the Extmarks Demo!
 

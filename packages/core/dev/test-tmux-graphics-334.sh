@@ -13,7 +13,7 @@
 
 set -e
 
-SESSION_NAME="opentui-test-334-$$"
+SESSION_NAME="clawtui-test-334-$$"
 EXPECTED_TITLE="test-title"
 
 cleanup() {

@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test"
-import { BoxRenderable, StyledText, TextAttributes, TextRenderable } from "@opentui/core"
-import { ManualClock } from "@opentui/core/testing"
+import { BoxRenderable, StyledText, TextAttributes, TextRenderable } from "@clawtui/core"
+import { ManualClock } from "@clawtui/core/testing"
 import { act, useEffect, useState } from "react"
 import { testRender } from "../src/test-utils.js"
 

@@ -85,31 +85,31 @@ jobs:
           echo "Packages that would be published:"
           echo ""
 
-          echo "📦 Checking @opentui/core..."
+          echo "📦 Checking @clawtui/core..."
           cd packages/core/dist && npm pack --dry-run
 
           echo ""
-          echo "📦 Checking @opentui/three..."
+          echo "📦 Checking @clawtui/three..."
           cd ../../three/dist && npm pack --dry-run
 
           echo ""
-          echo "📦 Checking @opentui/qrcode..."
+          echo "📦 Checking @clawtui/qrcode..."
           cd ../../qrcode/dist && npm pack --dry-run
 
           echo ""
-          echo "📦 Checking @opentui/react..."
+          echo "📦 Checking @clawtui/react..."
           cd ../../react/dist && npm pack --dry-run
 
           echo ""
-          echo "📦 Checking @opentui/solid..."
+          echo "📦 Checking @clawtui/solid..."
           cd ../../solid/dist && npm pack --dry-run
 
           echo ""
-          echo "📦 Checking @opentui/keymap..."
+          echo "📦 Checking @clawtui/keymap..."
           cd ../../keymap/dist && npm pack --dry-run
 
           echo ""
-          echo "📦 Checking @opentui/ssh..."
+          echo "📦 Checking @clawtui/ssh..."
           cd ../../ssh/dist && npm pack --dry-run
 
           echo ""

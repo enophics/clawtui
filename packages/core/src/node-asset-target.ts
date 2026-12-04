@@ -11,25 +11,25 @@ export interface NativeAssetDescriptor {
 }
 
 const NATIVE_FILE_NAMES = {
-  darwin: "libopentui.dylib",
-  linux: "libopentui.so",
-  win32: "opentui.dll",
+  darwin: "libclawtui.dylib",
+  linux: "libclawtui.so",
+  win32: "clawtui.dll",
 } as const
 
 export function getNativeAssetDescriptor(target: NodeAssetTarget): NativeAssetDescriptor {
   if (!Object.hasOwn(NATIVE_FILE_NAMES, target.platform) || (target.arch !== "arm64" && target.arch !== "x64")) {
-    throw new Error(`Unsupported OpenTUI Node asset target: ${String(target.platform)}-${String(target.arch)}`)
+    throw new Error(`Unsupported ClawTUI Node asset target: ${String(target.platform)}-${String(target.arch)}`)
   }
 
   if (target.libc !== undefined && target.libc !== "glibc" && target.libc !== "musl") {
-    throw new Error(`Unsupported libc for OpenTUI Node assets: ${String(target.libc)}`)
+    throw new Error(`Unsupported libc for ClawTUI Node assets: ${String(target.libc)}`)
   }
   if (target.platform !== "linux" && target.libc !== undefined) {
-    throw new Error(`OpenTUI Node asset target libc is only supported on Linux, got ${target.platform}`)
+    throw new Error(`ClawTUI Node asset target libc is only supported on Linux, got ${target.platform}`)
   }
 
   const libcSuffix = target.platform === "linux" && target.libc === "musl" ? "-musl" : ""
-  const packageName = `@opentui/core-${target.platform}-${target.arch}${libcSuffix}`
+  const packageName = `@clawtui/core-${target.platform}-${target.arch}${libcSuffix}`
   const fileName = NATIVE_FILE_NAMES[target.platform]
   return {
     key: `${packageName}/${fileName}`,
@@ -39,9 +39,9 @@ export function getNativeAssetDescriptor(target: NodeAssetTarget): NativeAssetDe
 }
 
 export function getCurrentNodeAssetTarget(): NodeAssetTarget {
-  const libc = process.env.OPENTUI_LIBC
+  const libc = process.env.CLAWTUI_LIBC
   if (process.platform === "linux" && libc !== undefined && libc !== "" && libc !== "glibc" && libc !== "musl") {
-    throw new Error(`On Linux, OPENTUI_LIBC must be unset, empty, "glibc", or "musl", got ${JSON.stringify(libc)}`)
+    throw new Error(`On Linux, CLAWTUI_LIBC must be unset, empty, "glibc", or "musl", got ${JSON.stringify(libc)}`)
   }
 
   return {

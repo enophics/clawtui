@@ -11,7 +11,7 @@ pub fn build(b: *std.Build) void {
     }
     const target = b.standardTargetOptions(.{ .default_target = default_target });
     const optimize = b.standardOptimizeOption(.{});
-    const opentui = b.dependency("opentui", .{
+    const clawtui = b.dependency("clawtui", .{
         .target = target,
         .optimize = optimize,
     });
@@ -21,10 +21,10 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
-    module.addImport("opentui", opentui.module("opentui"));
+    module.addImport("clawtui", clawtui.module("clawtui"));
 
     const executable = b.addExecutable(.{
-        .name = "opentui-hello",
+        .name = "clawtui-hello",
         .root_module = module,
     });
     b.installArtifact(executable);
@@ -39,7 +39,7 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
-    test_module.addImport("opentui", opentui.module("opentui"));
+    test_module.addImport("clawtui", clawtui.module("clawtui"));
     const tests = b.addTest(.{
         .root_module = test_module,
         .filters = if (b.option([]const u8, "test-filter", "Skip tests that do not match filter")) |f| &.{f} else &.{},

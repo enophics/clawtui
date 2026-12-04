@@ -1,6 +1,6 @@
-import type { RuntimeModuleEntry } from "@opentui/core/runtime-plugin"
-import * as threeRuntime from "@opentui/three"
+import type { RuntimeModuleEntry } from "@clawtui/core/runtime-plugin"
+import * as threeRuntime from "@clawtui/three"
 
 export const runtimeModules = {
-  "@opentui/three": threeRuntime,
+  "@clawtui/three": threeRuntime,
 } satisfies Record<string, RuntimeModuleEntry>

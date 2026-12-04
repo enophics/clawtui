@@ -1,4 +1,4 @@
-// Benches compiled as their own unit and linked into `opentui-bench`, which calls them through the
+// Benches compiled as their own unit and linked into `clawtui-bench`, which calls them through the
 // exports below. Inlining and code placement in a unit depend on all of its code, so in the shared
 // unit a change to another bench could move these rows by about 15%. The exports are page-aligned,
 // so the unit's code keeps its offsets within a page when the code before it grows.
@@ -31,7 +31,7 @@ fn unitFn(comptime bench: type) bench_utils.UnitFn {
 }
 
 comptime {
-    @export(unitFn(renderer_image_bench), .{ .name = "opentui_bench_renderer_image" });
-    @export(unitFn(buffer_cell_drawing_bench), .{ .name = "opentui_bench_buffer_cell_drawing" });
-    @export(unitFn(buffer_image_overlap_bench), .{ .name = "opentui_bench_buffer_image_overlap" });
+    @export(unitFn(renderer_image_bench), .{ .name = "clawtui_bench_renderer_image" });
+    @export(unitFn(buffer_cell_drawing_bench), .{ .name = "clawtui_bench_buffer_cell_drawing" });
+    @export(unitFn(buffer_image_overlap_bench), .{ .name = "clawtui_bench_buffer_image_overlap" });
 }

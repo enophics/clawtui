@@ -1,4 +1,4 @@
-import { createCliRenderer, decodePasteBytes } from "@opentui/core"
+import { createCliRenderer, decodePasteBytes } from "@clawtui/core"
 import {
   createRoot,
   useBlur,
@@ -9,7 +9,7 @@ import {
   useRenderer,
   useSelectionHandler,
   useTerminalDimensions,
-} from "@opentui/react"
+} from "@clawtui/react"
 import { useState } from "react"
 
 function App() {

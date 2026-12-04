@@ -422,7 +422,7 @@ test "parseXtversion - full ghostty response" {
 test "notifications - OSC99 query response enables OSC99 protocol" {
     var term = Terminal.init(.{});
 
-    term.processCapabilityResponse("\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always:u=0,1,2\x1b\\");
+    term.processCapabilityResponse("\x1b]99;i=clawtui-notifications:p=?;p=title,body:o=always:u=0,1,2\x1b\\");
 
     try testing.expect(term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.osc99, term.notification_protocol);
@@ -532,7 +532,7 @@ test "notifications - Zellij env suppresses inherited host notification heuristi
     try testing.expect(!term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.none, term.notification_protocol);
 
-    term.processCapabilityResponse("\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always\x1b\\");
+    term.processCapabilityResponse("\x1b]99;i=clawtui-notifications:p=?;p=title,body:o=always\x1b\\");
     try testing.expect(term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.osc99, term.notification_protocol);
 }
@@ -556,7 +556,7 @@ test "notifications - Zellij XTVERSION overrides inherited tmux and clears heuri
     try testing.expect(!term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.none, term.notification_protocol);
 
-    term.processCapabilityResponse("\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always\x1b\\");
+    term.processCapabilityResponse("\x1b]99;i=clawtui-notifications:p=?;p=title,body:o=always\x1b\\");
     try testing.expect(term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.osc99, term.notification_protocol);
 }
@@ -584,7 +584,7 @@ test "notifications - explicit disable blocks later queries" {
     try testing.expect(!term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.none, term.notification_protocol);
 
-    term.processCapabilityResponse("\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always\x1b\\");
+    term.processCapabilityResponse("\x1b]99;i=clawtui-notifications:p=?;p=title,body:o=always\x1b\\");
     try testing.expect(!term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.none, term.notification_protocol);
 }
@@ -1528,8 +1528,8 @@ test "writeNotification - text cannot end or redirect its OSC" {
     // with a digit gets a space first, so no OSC 9 parser reads it as a ConEmu subcommand. Invalid UTF-8 writes
     // nothing and consumes no ID. Null expects a rejection.
     for ([_]struct { Terminal.NotificationProtocol, []const u8, ?[]const u8, ?[]const u8 }{
-        .{ .osc99, "Body", "Title", "\x1b]99;i=opentui-1:p=title:e=1:d=0;VGl0bGU=\x1b\\\x1b]99;i=opentui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\" },
-        .{ .osc99, "Body", "", "\x1b]99;i=opentui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\" },
+        .{ .osc99, "Body", "Title", "\x1b]99;i=clawtui-1:p=title:e=1:d=0;VGl0bGU=\x1b\\\x1b]99;i=clawtui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\" },
+        .{ .osc99, "Body", "", "\x1b]99;i=clawtui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\" },
         .{ .osc777, "Bo;dy\n", "Ti;tle", "\x1b]777;notify;Ti tle;Bo dy \x1b\\" },
         .{ .osc777, "a\x00b\x1bc\x1fd\x7fe", null, "\x1b]777;notify;a b c d e;\x1b\\" },
         .{ .osc777, "Body", "", "\x1b]777;notify;;Body\x1b\\" },
@@ -1568,7 +1568,7 @@ test "writeNotification - writes raw OSC99 in Zellij" {
 
     var term = Terminal.init(.{ .env_map = &env });
     term.processCapabilityResponse("\x1bP>|Zellij(0.44.1)\x1b\\");
-    term.processCapabilityResponse("\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always\x1b\\");
+    term.processCapabilityResponse("\x1b]99;i=clawtui-notifications:p=?;p=title,body:o=always\x1b\\");
 
     var writer = TestWriter.init(testing.allocator);
     defer writer.deinit();
@@ -1577,7 +1577,7 @@ test "writeNotification - writes raw OSC99 in Zellij" {
 
     try testing.expect(ok);
     try testing.expect(!std.mem.startsWith(u8, writer.getWritten(), "\x1bPtmux;"));
-    try testing.expectEqualStrings("\x1b]99;i=opentui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\", writer.getWritten());
+    try testing.expectEqualStrings("\x1b]99;i=clawtui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\", writer.getWritten());
 }
 
 test "writeClipboard - supports different targets" {
@@ -1861,7 +1861,7 @@ test "multiplexer sets clipboard framing, OSC 52, widths and the graphics query,
         // as '4'; a C locale ends its DCS at the 9C in U+00DC), so there non-ASCII text becomes spaces.
         term.caps.notifications = true;
         for ([_]struct { Terminal.NotificationProtocol, []const u8, []const u8, ?[]const u8 }{
-            .{ .osc99, "test", "99;i=opentui-1:p=body:e=1:d=1;dGVzdA==", null },
+            .{ .osc99, "test", "99;i=clawtui-1:p=body:e=1:d=1;dGVzdA==", null },
             .{ .osc777, "dGVzdA==", "777;notify;dGVzdA==;", null },
             .{ .osc9, "42 tests", "9; 42 tests", null },
             .{ .osc9, "万丛]52;c;UFdORUQ=万", "9;万丛]52;c;UFdORUQ=万", "9;  ]52;c;UFdORUQ= " },
@@ -1889,7 +1889,7 @@ test "multiplexer sets clipboard framing, OSC 52, widths and the graphics query,
         const title: [162]u8 = @splat('x');
         try testing.expect(try term.writeNotification(testing.allocator, &writer, "test", &title));
         try testing.expect(std.mem.find(u8, writer.getWritten(), "\x1b\x1b\\") == null);
-        try testing.expect(std.mem.endsWith(u8, try forwardScreenDcs(writer.getWritten(), &forwarded), "\x07\x1b]99;i=opentui-10:p=body:e=1:d=1;dGVzdA==\x07"));
+        try testing.expect(std.mem.endsWith(u8, try forwardScreenDcs(writer.getWritten(), &forwarded), "\x07\x1b]99;i=clawtui-10:p=body:e=1:d=1;dGVzdA==\x07"));
     }
 }
 

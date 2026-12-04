@@ -1,4 +1,4 @@
-import { BaseRenderable, isTextNodeRenderable, Renderable, TextNodeRenderable, TextRenderable } from "@opentui/core"
+import { BaseRenderable, isTextNodeRenderable, Renderable, TextNodeRenderable, TextRenderable } from "@clawtui/core"
 
 class SlotBaseRenderable extends BaseRenderable {
   constructor(id: string) {

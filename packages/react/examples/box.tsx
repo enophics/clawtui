@@ -1,5 +1,5 @@
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@clawtui/core"
+import { createRoot } from "@clawtui/react"
 
 export const App = () => {
   return (

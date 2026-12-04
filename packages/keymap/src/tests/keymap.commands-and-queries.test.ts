@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer"
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { BoxRenderable, KeyEvent, type Renderable } from "@opentui/core"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
+import { BoxRenderable, KeyEvent, type Renderable } from "@clawtui/core"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import * as addons from "../addons/index.js"
 import { formatCommandBindings } from "../extras/index.js"
 import { getGraphSnapshot } from "../extras/graph.js"
@@ -20,12 +20,12 @@ import {
   type ReactiveMatcher,
   type WarningEvent,
 } from "../index.js"
-import { createDefaultOpenTuiKeymap, createOpenTuiKeymap } from "../opentui.js"
+import { createDefaultClawTuiKeymap, createClawTuiKeymap } from "../clawtui.js"
 import { createTestKeymap } from "../testing/index.js"
 import { createLayerSlot } from "../services/extension-context.js"
 import type { LayerService, LayerSlot } from "../services/layers.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type OpenTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput
@@ -48,7 +48,7 @@ const {
 
 type TestKeymap = ReturnType<typeof createTestKeymap>["keymap"]
 
-// A keymap without a renderer, with the default keys and fields of `createDefaultOpenTuiKeymap`.
+// A keymap without a renderer, with the default keys and fields of `createDefaultClawTuiKeymap`.
 function createFieldKeymap() {
   const harness = createTestKeymap({ defaultKeys: true })
   addons.registerEnabledFields(harness.keymap)
@@ -682,7 +682,7 @@ describe("keymap: commands and queries", () => {
       ],
     })
 
-    let queryResult: ReturnType<OpenTuiKeymap["getCommands"]> = []
+    let queryResult: ReturnType<ClawTuiKeymap["getCommands"]> = []
 
     expect(() => {
       queryResult = keymap.getCommands({

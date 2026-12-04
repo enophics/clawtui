@@ -8,8 +8,8 @@
 import { FlexDirection, MeasureMode } from "../../../yoga.js"
 import { resolveRenderLib } from "../../../zig.js"
 
-// OpenTUI: upstream's generated tests leave freeing to a FinalizationRegistry (facebook/yoga#1889), which
-// OpenTUI's bindings do not have. Each generated file keeps the live configs before each test and frees the
+// ClawTUI: upstream's generated tests leave freeing to a FinalizationRegistry (facebook/yoga#1889), which
+// ClawTUI's bindings do not have. Each generated file keeps the live configs before each test and frees the
 // nodes and configs the test created after it. Bun loads this module once for all files, so the hooks are
 // registered per file.
 const host = resolveRenderLib().getYogaHost()

@@ -1,5 +1,5 @@
-import { RGBA, rgbToHex } from "@opentui/core"
-import { createTestRenderer, type TestRendererSetup } from "@opentui/core/testing"
+import { RGBA, rgbToHex } from "@clawtui/core"
+import { createTestRenderer, type TestRendererSetup } from "@clawtui/core/testing"
 
 type Cleanup = () => void | Promise<void>
 

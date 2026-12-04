@@ -51,21 +51,21 @@ const abi: GeneratedAbi = {
 
 test("the header's declarations are features with the generated offsets and values", () => {
   expect(headerFeatures(header, abi)).toEqual([
-    "opentui.h: function ot_version(void): uint32_t",
-    "opentui.h: function ot_create(const ot_options *options, ot_context **out_context): ot_status",
-    "opentui.h: type ot_callback = void (*)(void *user_data, uint32_t event)",
-    "opentui.h: type ot_status = int32_t",
-    "opentui.h: type ot_context = struct ot_context",
-    "opentui.h: struct ot_handle",
-    "opentui.h: field ot_handle.context_id: uint64_t, offset 0",
-    "opentui.h: field ot_handle.slot: uint32_t, offset 8",
-    "opentui.h: field ot_handle.generation: uint32_t, offset 12",
-    "opentui.h: struct ot_options",
-    "opentui.h: field ot_options.struct_size: uint32_t, offset 0",
-    "opentui.h: field ot_options.name: const uint8_t *, offset 8",
-    "opentui.h: field ot_options.color: uint16_t[4], offset 16",
-    "opentui.h: const OT_OK = 0",
-    "opentui.h: const OT_LIMIT = 4",
+    "clawtui.h: function ot_version(void): uint32_t",
+    "clawtui.h: function ot_create(const ot_options *options, ot_context **out_context): ot_status",
+    "clawtui.h: type ot_callback = void (*)(void *user_data, uint32_t event)",
+    "clawtui.h: type ot_status = int32_t",
+    "clawtui.h: type ot_context = struct ot_context",
+    "clawtui.h: struct ot_handle",
+    "clawtui.h: field ot_handle.context_id: uint64_t, offset 0",
+    "clawtui.h: field ot_handle.slot: uint32_t, offset 8",
+    "clawtui.h: field ot_handle.generation: uint32_t, offset 12",
+    "clawtui.h: struct ot_options",
+    "clawtui.h: field ot_options.struct_size: uint32_t, offset 0",
+    "clawtui.h: field ot_options.name: const uint8_t *, offset 8",
+    "clawtui.h: field ot_options.color: uint16_t[4], offset 16",
+    "clawtui.h: const OT_OK = 0",
+    "clawtui.h: const OT_LIMIT = 4",
   ])
 })
 

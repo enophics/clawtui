@@ -9,13 +9,13 @@ import {
   TextRenderable,
   FrameBufferRenderable,
   type KeyEvent,
-} from "@opentui/core"
+} from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 import * as THREE from "three"
-import { SpriteAnimator, type TiledSprite, type SpriteDefinition, type AnimationDefinition } from "@opentui/three"
-import { SpriteResourceManager, type ResourceConfig } from "@opentui/three"
-import { SpriteParticleGenerator, type ParticleEffectParameters } from "@opentui/three"
-import { ThreeCliRenderer } from "@opentui/three"
+import { SpriteAnimator, type TiledSprite, type SpriteDefinition, type AnimationDefinition } from "@clawtui/three"
+import { SpriteResourceManager, type ResourceConfig } from "@clawtui/three"
+import { SpriteParticleGenerator, type ParticleEffectParameters } from "@clawtui/three"
+import { ThreeCliRenderer } from "@clawtui/three"
 
 // @ts-ignore
 import heartPath from "./assets/heart.png" with { type: "image/png" }

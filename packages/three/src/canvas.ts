@@ -1,5 +1,5 @@
 import { GPUCanvasContextMock } from "bun-webgpu"
-import { RGBA, type OptimizedBuffer } from "@opentui/core"
+import { RGBA, type OptimizedBuffer } from "@clawtui/core"
 import { SuperSampleType } from "./WGPURenderer.js"
 
 // @ts-ignore

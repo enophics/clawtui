@@ -1,4 +1,4 @@
-import type { KeyEvent, Renderable } from "@opentui/core"
+import type { KeyEvent, Renderable } from "@clawtui/core"
 import { type Keymap, type Layer, type ReactiveMatcher, type TargetMode } from "../index.js"
 import { createLayerSlot } from "../services/extension-context.js"
 import {
@@ -16,12 +16,12 @@ import {
   type JSX,
 } from "solid-js"
 
-type OpenTuiKeymap = Keymap<Renderable, KeyEvent>
+type ClawTuiKeymap = Keymap<Renderable, KeyEvent>
 
-const KeymapContext = createContext<OpenTuiKeymap>()
+const KeymapContext = createContext<ClawTuiKeymap>()
 
 export interface KeymapProviderProps {
-  keymap: OpenTuiKeymap
+  keymap: ClawTuiKeymap
   children: JSX.Element
 }
 
@@ -50,7 +50,7 @@ function resolveBindingsTarget(target: UseBindingsTarget | undefined): Renderabl
   return target?.() ?? undefined
 }
 
-export const useKeymap = (): OpenTuiKeymap => {
+export const useKeymap = (): ClawTuiKeymap => {
   const keymap = useContext(KeymapContext)
 
   if (!keymap) {
@@ -60,7 +60,7 @@ export const useKeymap = (): OpenTuiKeymap => {
   return keymap
 }
 
-function useKeymapStateVersion(keymap: OpenTuiKeymap): Accessor<number> {
+function useKeymapStateVersion(keymap: ClawTuiKeymap): Accessor<number> {
   const [version, setVersion] = createSignal(0)
   let dispose: (() => void) | undefined
 
@@ -83,7 +83,7 @@ function useKeymapStateVersion(keymap: OpenTuiKeymap): Accessor<number> {
  * Reactively derives any view from the current keymap by re-running `selector`
  * on each batched keymap state change.
  */
-export const useKeymapSelector = <T>(selector: (keymap: OpenTuiKeymap) => T): Accessor<T> => {
+export const useKeymapSelector = <T>(selector: (keymap: ClawTuiKeymap) => T): Accessor<T> => {
   const keymap = useKeymap()
   const version = useKeymapStateVersion(keymap)
 

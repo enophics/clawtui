@@ -1,4 +1,4 @@
-import { ResourceContext } from "@opentui/core"
+import { ResourceContext } from "@clawtui/core"
 
 let resourceContext: ResourceContext
 beforeEach(() => {
@@ -8,8 +8,8 @@ afterEach(() => resourceContext.destroy())
 
 import { describe, test, expect, beforeEach, afterEach, spyOn } from "bun:test"
 import { LayoutSlotRenderable, SlotRenderable, testRender } from "../index.js"
-import { SyntaxStyle } from "@opentui/core"
-import { MockTreeSitterClient } from "@opentui/core/testing"
+import { SyntaxStyle } from "@clawtui/core"
+import { MockTreeSitterClient } from "@clawtui/core/testing"
 import { createSignal, Show } from "solid-js"
 
 let testSetup: Awaited<ReturnType<typeof testRender>>

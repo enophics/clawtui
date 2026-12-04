@@ -1,5 +1,5 @@
-preload = ["@opentui/solid/preload"]
+preload = ["@clawtui/solid/preload"]
 
 [test]
-preload = ["@opentui/solid/preload"]
+preload = ["@clawtui/solid/preload"]
 root = "."

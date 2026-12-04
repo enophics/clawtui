@@ -1,23 +1,23 @@
 ---
 title: Serve over SSH
-description: Serve a Rust OpenTUI app to SSH clients with opentui-ssh, one app per session
+description: Serve a Rust ClawTUI app to SSH clients with clawtui-ssh, one app per session
 ---
 
 # Serve over SSH
 
-`opentui-ssh` serves your app to SSH clients.
+`clawtui-ssh` serves your app to SSH clients.
 Each client that connects gets its own copy of the app, running on its own thread.
 You write a handler that builds the app for one session, the same way `main` builds it for a local terminal:
 
 ```rust
-use opentui::prelude::*;
-use opentui_ssh::{Auth, HostKey, ServerConfig};
+use clawtui::prelude::*;
+use clawtui_ssh::{Auth, HostKey, ServerConfig};
 
-fn main() -> Result<(), opentui_ssh::Error> {
+fn main() -> Result<(), clawtui_ssh::Error> {
     let config = ServerConfig::new()
         .auth(Auth::empty().authorized_keys_file("authorized_keys")?)
         .host_key(HostKey::File("host_key".into()));
-    let server = opentui_ssh::serve("0.0.0.0:2222", config, |session| {
+    let server = clawtui_ssh::serve("0.0.0.0:2222", config, |session| {
         if session.user() == "root" {
             return session.deny("Log in as yourself.");
         }
@@ -50,10 +50,10 @@ It starts a chat room on port 2222, and every `ssh -p 2222 localhost` joins with
 
 ## Other transports
 
-`opentui-ssh` is built on `opentui::remote`, which works with any transport.
+`clawtui-ssh` is built on `clawtui::remote`, which works with any transport.
 A `RemoteTerminal` stands in for the client's terminal.
 Its `RemoteLink` takes in the client's input and size and hands out the app's output.
 Its buffers are bounded: a slow client holds the app back instead of losing bytes.
 `App::remote(terminal, options)` runs an app on a remote terminal without touching the local terminal, signals, or stderr.
 
-TypeScript apps serve SSH with [`@opentui/ssh`](/docs/reference/ssh).
+TypeScript apps serve SSH with [`@clawtui/ssh`](/docs/reference/ssh).

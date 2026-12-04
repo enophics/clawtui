@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
-import { BoxRenderable, type KeyEvent, type Renderable } from "@opentui/core"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
+import { BoxRenderable, type KeyEvent, type Renderable } from "@clawtui/core"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import * as addons from "./addons/index.js"
 import {
   createBindingLookup,
@@ -12,7 +12,7 @@ import {
   type SequenceBindingLike,
 } from "./extras/index.js"
 import { type BindingParser, type Keymap, type ReactiveMatcher } from "./index.js"
-import { createDefaultOpenTuiKeymap as getKeymap } from "./opentui.js"
+import { createDefaultClawTuiKeymap as getKeymap } from "./clawtui.js"
 
 // Defaults favor stable baseline comparisons over quick local smoke runs.
 // Override these from the CLI when iterating on benchmark code.
@@ -35,7 +35,7 @@ interface BenchmarkArgs {
 interface ScenarioResources {
   renderer: TestRenderer
   mockInput: MockInput
-  keymap: OpenTuiKeymap
+  keymap: ClawTuiKeymap
 }
 
 interface ScenarioInstance {
@@ -45,7 +45,7 @@ interface ScenarioInstance {
   cleanup: () => void
 }
 
-type OpenTuiKeymap = Keymap<Renderable, KeyEvent>
+type ClawTuiKeymap = Keymap<Renderable, KeyEvent>
 type BenchmarkKind =
   | "cache-hit"
   | "cache-miss"
@@ -342,7 +342,7 @@ function createBracketTokenParser(): BindingParser {
   }
 }
 
-function registerGlobalLayers(keymap: OpenTuiKeymap, count: number, cmd = "noop"): void {
+function registerGlobalLayers(keymap: ClawTuiKeymap, count: number, cmd = "noop"): void {
   for (let index = 0; index < count; index += 1) {
     keymap.registerLayer({
       priority: index % 3,
@@ -352,7 +352,7 @@ function registerGlobalLayers(keymap: OpenTuiKeymap, count: number, cmd = "noop"
 }
 
 function registerTargetLayer(
-  keymap: OpenTuiKeymap,
+  keymap: ClawTuiKeymap,
   target: BoxRenderable,
   index: number,
   key = createKey(index),
@@ -366,7 +366,7 @@ function registerTargetLayer(
   })
 }
 
-function registerModeBindingFields(keymap: OpenTuiKeymap): void {
+function registerModeBindingFields(keymap: ClawTuiKeymap): void {
   keymap.registerBindingFields({
     mode(value, ctx) {
       ctx.require("vim.mode", value)
@@ -377,7 +377,7 @@ function registerModeBindingFields(keymap: OpenTuiKeymap): void {
   })
 }
 
-function registerModeLayerFields(keymap: OpenTuiKeymap): void {
+function registerModeLayerFields(keymap: ClawTuiKeymap): void {
   keymap.registerLayerFields({
     mode(value, ctx) {
       ctx.require("vim.mode", value)
@@ -388,7 +388,7 @@ function registerModeLayerFields(keymap: OpenTuiKeymap): void {
   })
 }
 
-function registerModeCommandFields(keymap: OpenTuiKeymap): void {
+function registerModeCommandFields(keymap: ClawTuiKeymap): void {
   keymap.registerCommandFields({
     mode(value, ctx) {
       ctx.require("vim.mode", value)
@@ -412,7 +412,7 @@ function normalizeFlagKey(value: unknown, source: string): string {
   return trimmed
 }
 
-function registerNamedBindingFields(keymap: OpenTuiKeymap): void {
+function registerNamedBindingFields(keymap: ClawTuiKeymap): void {
   keymap.registerBindingFields({
     activeWhen(value, ctx) {
       ctx.require(normalizeFlagKey(value, "binding field activeWhen"), true)
@@ -420,7 +420,7 @@ function registerNamedBindingFields(keymap: OpenTuiKeymap): void {
   })
 }
 
-function registerNamedLayerFields(keymap: OpenTuiKeymap): void {
+function registerNamedLayerFields(keymap: ClawTuiKeymap): void {
   keymap.registerLayerFields({
     activeWhen(value, ctx) {
       ctx.require(normalizeFlagKey(value, "layer field activeWhen"), true)
@@ -487,7 +487,7 @@ function createFlagMatcher(store: FlagStore, key: string): ReactiveMatcher {
   }
 }
 
-function registerExternalBindingFields(keymap: OpenTuiKeymap, store: FlagStore): void {
+function registerExternalBindingFields(keymap: ClawTuiKeymap, store: FlagStore): void {
   keymap.registerBindingFields({
     activeExternally(value, ctx) {
       const key = normalizeFlagKey(value, "binding field activeExternally")
@@ -496,7 +496,7 @@ function registerExternalBindingFields(keymap: OpenTuiKeymap, store: FlagStore):
   })
 }
 
-function registerStateChangeNoopListener(keymap: OpenTuiKeymap): () => void {
+function registerStateChangeNoopListener(keymap: ClawTuiKeymap): () => void {
   let events = 0
 
   const offState = keymap.on("state", () => {
@@ -509,7 +509,7 @@ function registerStateChangeNoopListener(keymap: OpenTuiKeymap): () => void {
   }
 }
 
-function registerStateChangeReadListeners(keymap: OpenTuiKeymap): () => void {
+function registerStateChangeReadListeners(keymap: ClawTuiKeymap): () => void {
   let sink = 0
 
   const offActiveKeys = keymap.on("state", () => {
@@ -526,7 +526,7 @@ function registerStateChangeReadListeners(keymap: OpenTuiKeymap): () => void {
   }
 }
 
-function registerStateChangeMetadataListeners(keymap: OpenTuiKeymap): () => void {
+function registerStateChangeMetadataListeners(keymap: ClawTuiKeymap): () => void {
   let sink = 0
 
   const offActiveKeys = keymap.on("state", () => {
@@ -543,7 +543,7 @@ function registerStateChangeMetadataListeners(keymap: OpenTuiKeymap): () => void
   }
 }
 
-function registerStateChangeBindingListeners(keymap: OpenTuiKeymap): () => void {
+function registerStateChangeBindingListeners(keymap: ClawTuiKeymap): () => void {
   let sink = 0
 
   const offActiveKeys = keymap.on("state", () => {
@@ -560,7 +560,7 @@ function registerStateChangeBindingListeners(keymap: OpenTuiKeymap): () => void 
   }
 }
 
-function readActiveKeysRepeatedly(keymap: OpenTuiKeymap, count: number): void {
+function readActiveKeysRepeatedly(keymap: ClawTuiKeymap, count: number): void {
   for (let index = 0; index < count; index += 1) {
     consume(keymap.getActiveKeys())
   }
@@ -680,7 +680,7 @@ async function createScenarioResources(): Promise<ScenarioResources> {
   }
 }
 
-function registerDigitPattern(keymap: OpenTuiKeymap): void {
+function registerDigitPattern(keymap: ClawTuiKeymap): void {
   keymap.registerSequencePattern({
     name: "count",
     match(event) {

@@ -55,7 +55,7 @@ if (!packageJson.module) {
   process.exit(1)
 }
 
-console.log("Building @opentui/keymap library...")
+console.log("Building @clawtui/keymap library...")
 
 const distDir = join(rootDir, "dist")
 rmSync(distDir, { recursive: true, force: true })
@@ -72,10 +72,10 @@ const keymapEntrypoints = [
   join(rootDir, "src/extras/index.ts"),
   join(rootDir, "src/extras/graph.ts"),
   join(rootDir, "src/addons/index.ts"),
-  join(rootDir, "src/addons/opentui/index.ts"),
+  join(rootDir, "src/addons/clawtui/index.ts"),
   join(rootDir, "src/testing/index.ts"),
   join(rootDir, "src/html.ts"),
-  join(rootDir, "src/opentui.ts"),
+  join(rootDir, "src/clawtui.ts"),
   join(rootDir, "src/react/index.ts"),
   join(rootDir, "src/solid/index.ts"),
   join(rootDir, "src/runtime-modules.ts"),
@@ -89,10 +89,10 @@ function verifyHtmlBundleIsolation(bundlePath: string): void {
 
   const htmlBundle = readFileSync(bundlePath, "utf8")
   const forbiddenMarkers = [
-    "@opentui/core",
-    "@opentui/react",
-    "@opentui/solid",
-    "createOpenTuiKeymapHost",
+    "@clawtui/core",
+    "@clawtui/react",
+    "@clawtui/solid",
+    "createClawTuiKeymapHost",
     "registerManagedTextareaLayer",
     "registerEditBufferCommands",
     "createTextareaBindings",
@@ -103,12 +103,12 @@ function verifyHtmlBundleIsolation(bundlePath: string): void {
 
   if (foundMarkers.length > 0) {
     console.error(
-      `Error: dist/html.js must stay isolated from OpenTUI runtime entrypoints. Found: ${foundMarkers.join(", ")}`,
+      `Error: dist/html.js must stay isolated from ClawTUI runtime entrypoints. Found: ${foundMarkers.join(", ")}`,
     )
     process.exit(1)
   }
 
-  console.log("Verified html bundle stays isolated from OpenTUI runtime entrypoints")
+  console.log("Verified html bundle stays isolated from ClawTUI runtime entrypoints")
 }
 
 const buildResult = await Bun.build({
@@ -174,10 +174,10 @@ const exports = {
     import: "./src/addons/index.js",
     require: "./src/addons/index.js",
   },
-  "./addons/opentui": {
-    types: "./src/addons/opentui/index.d.ts",
-    import: "./src/addons/opentui/index.js",
-    require: "./src/addons/opentui/index.js",
+  "./addons/clawtui": {
+    types: "./src/addons/clawtui/index.d.ts",
+    import: "./src/addons/clawtui/index.js",
+    require: "./src/addons/clawtui/index.js",
   },
   "./testing": {
     types: "./src/testing/index.d.ts",
@@ -189,10 +189,10 @@ const exports = {
     import: "./src/html.js",
     require: "./src/html.js",
   },
-  "./opentui": {
-    types: "./src/opentui.d.ts",
-    import: "./src/opentui.js",
-    require: "./src/opentui.js",
+  "./clawtui": {
+    types: "./src/clawtui.d.ts",
+    import: "./src/clawtui.js",
+    require: "./src/clawtui.js",
   },
   "./react": {
     types: "./src/react/index.d.ts",
@@ -212,12 +212,12 @@ const exports = {
 }
 
 const processedDependencies = { ...packageJson.dependencies }
-if (processedDependencies["@opentui/core"] === "workspace:*") {
-  processedDependencies["@opentui/core"] = packageJson.version
+if (processedDependencies["@clawtui/core"] === "workspace:*") {
+  processedDependencies["@clawtui/core"] = packageJson.version
 }
 
 const processedPeerDependencies = { ...packageJson.peerDependencies }
-for (const dependencyName of ["@opentui/react", "@opentui/solid"]) {
+for (const dependencyName of ["@clawtui/react", "@clawtui/solid"]) {
   if (processedPeerDependencies[dependencyName] === "workspace:*") {
     processedPeerDependencies[dependencyName] = packageJson.version
   }

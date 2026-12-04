@@ -1,6 +1,6 @@
 ---
 title: Keymap hosts
-description: Connect Keymap to OpenTUI, HTML, or a custom input host
+description: Connect Keymap to ClawTUI, HTML, or a custom input host
 ---
 
 # Keymap hosts
@@ -8,8 +8,8 @@ description: Connect Keymap to OpenTUI, HTML, or a custom input host
 A host connects the shared Keymap engine to a runtime's targets, focus, keyboard events, metadata, and lifecycle.
 This page is the reference for `KeymapHost<TTarget, TEvent>` and the two built-in adapters.
 
-Use `@opentui/keymap/opentui` for terminal apps built on `CliRenderer` and `Renderable`.
-Use `@opentui/keymap/html` for browser UIs rooted in an `HTMLElement`.
+Use `@clawtui/keymap/clawtui` for terminal apps built on `CliRenderer` and `Renderable`.
+Use `@clawtui/keymap/html` for browser UIs rooted in an `HTMLElement`.
 
 Start with [Keymap](/docs/keymap/overview) if you need the register, dispatch, and query model first.
 
@@ -91,7 +91,7 @@ Host events must implement `KeymapEvent`:
 If a host supplies `onRawInput()`, it must call raw listeners before key parsing. It must stop when a listener returns
 `true`.
 
-See [Keyboard input](/docs/core-concepts/keyboard) for OpenTUI `KeyEvent` fields and terminal protocol behavior.
+See [Keyboard input](/docs/core-concepts/keyboard) for ClawTUI `KeyEvent` fields and terminal protocol behavior.
 
 ### Host cleanup
 
@@ -105,30 +105,30 @@ See [Lifecycle and cleanup](/docs/core-concepts/lifecycle) for renderer ownershi
 
 | Package                   | Host factory                        | Bare keymap factory             | Default keymap factory                 |
 | ------------------------- | ----------------------------------- | ------------------------------- | -------------------------------------- |
-| `@opentui/keymap/opentui` | `createOpenTuiKeymapHost(renderer)` | `createOpenTuiKeymap(renderer)` | `createDefaultOpenTuiKeymap(renderer)` |
-| `@opentui/keymap/html`    | `createHtmlKeymapHost(root)`        | `createHtmlKeymap(root)`        | `createDefaultHtmlKeymap(root)`        |
+| `@clawtui/keymap/clawtui` | `createClawTuiKeymapHost(renderer)` | `createClawTuiKeymap(renderer)` | `createDefaultClawTuiKeymap(renderer)` |
+| `@clawtui/keymap/html`    | `createHtmlKeymapHost(root)`        | `createHtmlKeymap(root)`        | `createDefaultHtmlKeymap(root)`        |
 
 A host factory returns `KeymapHost`. A bare keymap factory adds only the host.
 A default keymap factory also installs the small default addon set for that host.
 
-## OpenTUI adapter
+## ClawTUI adapter
 
-`@opentui/keymap/opentui` exports exactly these runtime helpers:
+`@clawtui/keymap/clawtui` exports exactly these runtime helpers:
 
-- `createOpenTuiKeymapHost(renderer)`
-- `createOpenTuiKeymap(renderer)`
-- `createDefaultOpenTuiKeymap(renderer)`
+- `createClawTuiKeymapHost(renderer)`
+- `createClawTuiKeymap(renderer)`
+- `createDefaultClawTuiKeymap(renderer)`
 
-The entry point uses `CliRenderer`, `Renderable`, and `KeyEvent` from `@opentui/core`.
+The entry point uses `CliRenderer`, `Renderable`, and `KeyEvent` from `@clawtui/core`.
 
-### Create an OpenTUI keymap
+### Create an ClawTUI keymap
 
 ```ts
-import { createCliRenderer } from "@opentui/core"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import { createCliRenderer } from "@clawtui/core"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
 
 const renderer = await createCliRenderer()
-const keymap = createDefaultOpenTuiKeymap(renderer)
+const keymap = createDefaultClawTuiKeymap(renderer)
 
 keymap.registerLayer({
   commands: [
@@ -143,12 +143,12 @@ keymap.registerLayer({
 })
 ```
 
-Use `createOpenTuiKeymap(renderer)` when you want to install every parser and addon yourself.
+Use `createClawTuiKeymap(renderer)` when you want to install every parser and addon yourself.
 Both keymap factories throw if the renderer is already destroyed.
 
-### OpenTUI behavior
+### ClawTUI behavior
 
-| Host behavior           | OpenTUI adapter                                                          |
+| Host behavior           | ClawTUI adapter                                                          |
 | ----------------------- | ------------------------------------------------------------------------ |
 | Root target             | `renderer.root`                                                          |
 | Focused target          | `renderer.currentFocusedRenderable` when it is focused and not destroyed |
@@ -164,12 +164,12 @@ Both keymap factories throw if the renderer is already destroyed.
 The adapter reports `ctrl`, `shift`, and `meta` as supported. It reports `super` and `hyper` as supported when the
 renderer detects Kitty keyboard support. Otherwise, it reports those capabilities as unknown.
 
-Press and release events keep all OpenTUI-specific `KeyEvent` fields. Addons can therefore read fields such as
+Press and release events keep all ClawTUI-specific `KeyEvent` fields. Addons can therefore read fields such as
 `baseCode`.
 
-### OpenTUI default set
+### ClawTUI default set
 
-`createDefaultOpenTuiKeymap(renderer)` installs these addons in order:
+`createDefaultClawTuiKeymap(renderer)` installs these addons in order:
 
 1. `registerDefaultKeys()`
 2. `registerEnabledFields()`
@@ -178,7 +178,7 @@ Press and release events keep all OpenTUI-specific `KeyEvent` fields. Addons can
 It does not install leader keys, ex commands, sequence disambiguation, warning analyzers, base-layout fallback, or
 textarea integration.
 
-`@opentui/keymap/addons/opentui` adds these OpenTUI integrations:
+`@clawtui/keymap/addons/clawtui` adds these ClawTUI integrations:
 
 - `registerBaseLayoutFallback()`
 - `createTextareaBindings()`
@@ -186,11 +186,11 @@ textarea integration.
 - `registerTextareaMappingSuspension()`
 - `registerManagedTextareaLayer()`
 
-See the complete [OpenTUI keymap example](https://github.com/enophics/opentui/blob/main/packages/examples/src/keymap-demo.ts).
+See the complete [ClawTUI keymap example](https://github.com/enophics/clawtui/blob/main/packages/examples/src/keymap-demo.ts).
 
 ## HTML adapter
 
-`@opentui/keymap/html` exports these runtime values and the `HtmlKeymapEvent` type:
+`@clawtui/keymap/html` exports these runtime values and the `HtmlKeymapEvent` type:
 
 - `normalizeHtmlKeyName(key)`
 - `createHtmlKeymapEvent(event?)`
@@ -207,7 +207,7 @@ Live demo: [HTML keymap demo](/demos/keymap-html/)
 ### Create an HTML keymap
 
 ```ts
-import { createDefaultHtmlKeymap } from "@opentui/keymap/html"
+import { createDefaultHtmlKeymap } from "@clawtui/keymap/html"
 
 const root = document.getElementById("app")!
 const keymap = createDefaultHtmlKeymap(root)
@@ -277,7 +277,7 @@ The prepend call makes the HTML candidates run before the shared canonical event
 Implement `KeymapHost` when neither built-in adapter matches your runtime:
 
 ```ts
-import { Keymap, type KeymapHost } from "@opentui/keymap"
+import { Keymap, type KeymapHost } from "@clawtui/keymap"
 
 function createCustomKeymap(host: KeymapHost<object>) {
   return new Keymap(host)
@@ -292,5 +292,5 @@ host cannot prove.
 - [Core keymap API](/docs/keymap/core) lists the host-independent engine methods.
 - [Built-in keymap addons](/docs/keymap/addons) lists the shipped parser and host integrations.
 - [Custom keymap addons](/docs/keymap/custom-addons) defines addon callbacks and cleanup rules.
-- [Keyboard input](/docs/core-concepts/keyboard) defines OpenTUI keyboard events.
+- [Keyboard input](/docs/core-concepts/keyboard) defines ClawTUI keyboard events.
 - [Lifecycle and cleanup](/docs/core-concepts/lifecycle) defines renderer shutdown ownership.

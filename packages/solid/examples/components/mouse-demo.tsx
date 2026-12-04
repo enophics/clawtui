@@ -8,7 +8,7 @@ import {
   underline,
   fg,
   type RenderContext,
-} from "@opentui/core"
+} from "@clawtui/core"
 import { useContext } from "solid-js"
 import { RendererContext } from "../../src/elements/hooks.js"
 

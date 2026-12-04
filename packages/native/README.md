@@ -1,27 +1,27 @@
 # Native API
 
-OpenTUI uses Context-owned scenes and Sessions for production rendering, including
+ClawTUI uses Context-owned scenes and Sessions for production rendering, including
 text, editors, custom paint hooks, images, detached surfaces, and split output.
 Standalone resources use the same checked ownership model without a terminal.
 
-Read [Resources and ownership](https://opentui.com/docs/native/resources) for
+Read [Resources and ownership](https://clawtui.com/docs/native/resources) for
 resource bindings, text copy units, and scoped framebuffer access.
-[Frames and output](https://opentui.com/docs/native/frames) defines mutation
+[Frames and output](https://clawtui.com/docs/native/frames) defines mutation
 admission, painted drafts, and transport completion.
-[How Core uses native](https://opentui.com/docs/native/core) explains TypeScript
+[How Core uses native](https://clawtui.com/docs/native/core) explains TypeScript
 staging and resource ownership.
-[Host I/O and time](https://opentui.com/docs/native/host-io-time) defines Context
+[Host I/O and time](https://clawtui.com/docs/native/host-io-time) defines Context
 file operations, Session deadlines, and native diagnostic clocks.
 
 ## API surfaces
 
-- [`src/opentui.zig`](src/opentui.zig) is the public Zig module. It exports the
+- [`src/clawtui.zig`](src/clawtui.zig) is the public Zig module. It exports the
   checked `Context` API and raw Zig primitives, including `NativeRenderable`,
   `OptimizedBuffer`, text buffers, and pools. Callers manage the lifetimes of raw
   primitives. Importing a raw primitive does not add Context checks to it. The
   `CliRenderer` type is exported, but a renderer exists only as a Session's:
   borrow it with `Context.raw().getSessionRenderer`.
-- [`include/opentui.h`](include/opentui.h) defines the checked `ot_*` C ABI for
+- [`include/clawtui.h`](include/clawtui.h) defines the checked `ot_*` C ABI for
   Contexts, Sessions, scenes, drawing, text, editors, styles, leases, clipboard,
   and diagnostics.
   The ABI is experimental and at version 2. Core renders through it.
@@ -59,9 +59,9 @@ alone is not enough, because it can drop callback calling-convention attributes 
 ignore `#pragma pack`.
 
 From `packages/native`, `bun run build` installs the header and libraries under
-`lib/<target>/` for the host target. Linux and macOS produce `libopentui.a` beside
-the shared library. Windows produces `opentui-static.lib`, `opentui.lib` for DLL
-imports, and `opentui.dll`. Static linkage also needs the platform libraries, and
+`lib/<target>/` for the host target. Linux and macOS produce `libclawtui.a` beside
+the shared library. Windows produces `clawtui-static.lib`, `clawtui.lib` for DLL
+imports, and `clawtui.dll`. Static linkage also needs the platform libraries, and
 on macOS the C++ runtime; the Linux archive carries its own, private libc++. The
 Windows archive is built for MinGW and carries the parts of Zig's MinGW runtime
 that MSVC lacks, among them libc++, so MSVC links it too: it also needs

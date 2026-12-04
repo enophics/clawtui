@@ -1,6 +1,6 @@
-import { Keymap } from "@opentui/keymap"
-import { registerDefaultKeys } from "@opentui/keymap/addons"
-import type { ErrorEvent, HostMetadata, KeymapEvent, KeymapHost, WarningEvent } from "@opentui/keymap"
+import { Keymap } from "@clawtui/keymap"
+import { registerDefaultKeys } from "@clawtui/keymap/addons"
+import type { ErrorEvent, HostMetadata, KeymapEvent, KeymapHost, WarningEvent } from "@clawtui/keymap"
 
 export type TestKeyModifierOptions = Partial<Pick<KeymapEvent, "ctrl" | "shift" | "meta" | "super" | "hyper">>
 

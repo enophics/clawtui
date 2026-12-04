@@ -1,5 +1,5 @@
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@clawtui/core"
+import { createRoot } from "@clawtui/react"
 
 export function App() {
   return (
@@ -33,8 +33,8 @@ export function App() {
       {"\n"}
       Hyperlinks:{"\n"}
       <u>
-        <a href="https://opentui.com" fg="blue">
-          opentui.com
+        <a href="https://github.com/enophics/clawtui" fg="blue">
+          https://github.com/enophics/clawtui
         </a>
       </u>{" "}
       - Click if your terminal supports OSC 8{"\n"}

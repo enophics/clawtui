@@ -6,7 +6,7 @@ import {
   type SlotPlaced,
   type SlotTree,
   type SlotTreeErrorEvent,
-} from "@opentui/core"
+} from "@clawtui/core"
 import {
   children,
   createComponent,

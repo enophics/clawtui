@@ -27,12 +27,12 @@ const qrcodeRoot = join(repoRoot, "packages", "qrcode")
 const threeRoot = join(repoRoot, "packages", "three")
 const examplesDir = join(packageRoot, "src")
 const args = process.argv.slice(2)
-const usePrebuiltArtifacts = process.env.OPENTUI_EXAMPLES_USE_PREBUILT_ARTIFACTS === "true"
-const skipBunWebgpuInstall = process.env.OPENTUI_EXAMPLES_SKIP_BUN_WEBGPU_INSTALL === "true"
+const usePrebuiltArtifacts = process.env.CLAWTUI_EXAMPLES_USE_PREBUILT_ARTIFACTS === "true"
+const skipBunWebgpuInstall = process.env.CLAWTUI_EXAMPLES_SKIP_BUN_WEBGPU_INSTALL === "true"
 const buildHostOnly = args.includes("--host")
 const canBuildLocalNativePackagesForAllTargets = process.platform === "darwin"
 
-// Supported platforms and architectures based on bun-webgpu and opentui native binaries.
+// Supported platforms and architectures based on bun-webgpu and clawtui native binaries.
 const targets: BuildTarget[] = [
   { platform: "darwin", arch: "x64" },
   { platform: "darwin", arch: "arm64" },
@@ -54,7 +54,7 @@ if (!bunWebgpuVersion) {
 const workspaceAliasPlugin: BunPlugin = {
   name: "workspace-alias",
   setup(build) {
-    build.onResolve({ filter: /^@opentui\/core-(?:darwin|linux|win32)-/ }, (args) => {
+    build.onResolve({ filter: /^@clawtui\/core-(?:darwin|linux|win32)-/ }, (args) => {
       if (existsSync(join(coreRoot, "node_modules", args.path))) return
 
       // Bun resolves unreachable dynamic imports while compiling. Keep absent
@@ -62,35 +62,35 @@ const workspaceAliasPlugin: BunPlugin = {
       return { path: args.path, external: true }
     })
 
-    build.onResolve({ filter: /^@opentui\/core$/ }, () => ({
+    build.onResolve({ filter: /^@clawtui\/core$/ }, () => ({
       path: join(coreRoot, "src", "index.ts"),
     }))
 
-    build.onResolve({ filter: /^@opentui\/three$/ }, () => ({
+    build.onResolve({ filter: /^@clawtui\/three$/ }, () => ({
       path: join(threeRoot, "src", "index.ts"),
     }))
 
-    build.onResolve({ filter: /^@opentui\/keymap$/ }, () => ({
+    build.onResolve({ filter: /^@clawtui\/keymap$/ }, () => ({
       path: join(keymapRoot, "src", "index.ts"),
     }))
 
-    build.onResolve({ filter: /^@opentui\/qrcode$/ }, () => ({
+    build.onResolve({ filter: /^@clawtui\/qrcode$/ }, () => ({
       path: join(qrcodeRoot, "src", "index.ts"),
     }))
 
-    build.onResolve({ filter: /^@opentui\/keymap\/addons\/opentui$/ }, () => ({
-      path: join(keymapRoot, "src", "addons", "opentui", "index.ts"),
+    build.onResolve({ filter: /^@clawtui\/keymap\/addons\/clawtui$/ }, () => ({
+      path: join(keymapRoot, "src", "addons", "clawtui", "index.ts"),
     }))
 
-    build.onResolve({ filter: /^@opentui\/keymap\/opentui$/ }, () => ({
-      path: join(keymapRoot, "src", "opentui.ts"),
+    build.onResolve({ filter: /^@clawtui\/keymap\/clawtui$/ }, () => ({
+      path: join(keymapRoot, "src", "clawtui.ts"),
     }))
   },
 }
 
 function getNativePackageDir(platform: string, arch: string): string {
   const packagePlatform = platform === "windows" ? "win32" : platform
-  return join(coreRoot, "node_modules", "@opentui", `core-${packagePlatform}-${arch}`)
+  return join(coreRoot, "node_modules", "@clawtui", `core-${packagePlatform}-${arch}`)
 }
 
 function getHostBuildTarget(): BuildTarget {
@@ -130,19 +130,19 @@ if (skipBunWebgpuInstall) {
 }
 
 if (usePrebuiltArtifacts) {
-  console.log("Using prebuilt native opentui packages from CI artifacts...")
+  console.log("Using prebuilt native clawtui packages from CI artifacts...")
   verifyNativePackages(buildTargets)
-  console.log("✅ Prebuilt native opentui packages verified")
+  console.log("✅ Prebuilt native clawtui packages verified")
 } else if (buildHostOnly) {
-  console.log("Refreshing the host native opentui package...")
+  console.log("Refreshing the host native clawtui package...")
   await Bun.$`bun run build:native`.cwd(coreRoot)
   verifyNativePackages(buildTargets)
   console.log("✅ Host native package refreshed")
 } else if (canBuildLocalNativePackagesForAllTargets) {
-  console.log("Building local native opentui packages for all platforms...")
+  console.log("Building local native clawtui packages for all platforms...")
   await Bun.$`bun ${join(coreRoot, "scripts", "build.ts")} --native --all`
   verifyNativePackages(buildTargets)
-  console.log("✅ Local native opentui packages refreshed")
+  console.log("✅ Local native clawtui packages refreshed")
 } else {
   throw new Error(
     "Full examples builds require macOS so current-source darwin native packages can be built. Use `bun run build:host` for a local host-only build.",
@@ -158,7 +158,7 @@ let successCount = 0
 let failCount = 0
 
 for (const { platform: targetPlatform, arch: targetArch } of buildTargets) {
-  const exeName = targetPlatform === "windows" ? "opentui-examples.exe" : "opentui-examples"
+  const exeName = targetPlatform === "windows" ? "clawtui-examples.exe" : "clawtui-examples"
   const outfile = join(distDir, `${targetPlatform}-${targetArch}`, exeName)
   const outDir = dirname(outfile)
 
@@ -174,7 +174,7 @@ for (const { platform: targetPlatform, arch: targetArch } of buildTargets) {
       compile: {
         target: `bun-${targetPlatform}-${targetArch}` as any,
         outfile,
-        execArgv: [`--user-agent=opentui-examples/${version}`, `--env-file=""`, `--`],
+        execArgv: [`--user-agent=clawtui-examples/${version}`, `--env-file=""`, `--`],
         windows: {},
       },
       entrypoints: [join(examplesDir, "index.ts")],

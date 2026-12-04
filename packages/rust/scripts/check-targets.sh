@@ -17,19 +17,19 @@ here=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 # rustup reads rust-toolchain.toml from the working directory.
 cd -- "$here"
 zig=${ZIG:-zig}
-# The bindings match this checkout's header, or OPENTUI_LIB_DIR's, which every platform's build shares.
-header=${OPENTUI_LIB_DIR:-$here/../native/include}/opentui.h
+# The bindings match this checkout's header, or CLAWTUI_LIB_DIR's, which every platform's build shares.
+header=${CLAWTUI_LIB_DIR:-$here/../native/include}/clawtui.h
 
 # Each Rust target, the Zig target its C code compiles for, and its row in build.rs: artifact directory and shared
 # library, and release archive platform. Zig has no MSVC headers, so both Windows targets use MinGW's; the objects are
 # never linked.
-targets='aarch64-apple-darwin aarch64-macos.13.0 aarch64-macos libopentui.dylib darwin-arm64
-x86_64-apple-darwin x86_64-macos.13.0 x86_64-macos libopentui.dylib darwin-x64
-aarch64-unknown-linux-gnu aarch64-linux-gnu.2.17 aarch64-linux libopentui.so linux-arm64
-x86_64-unknown-linux-musl x86_64-linux-musl x86_64-linux-musl libopentui.so linux-x64-musl
-aarch64-unknown-linux-musl aarch64-linux-musl aarch64-linux-musl libopentui.so linux-arm64-musl
-aarch64-pc-windows-msvc aarch64-windows-gnu aarch64-windows opentui.dll windows-arm64
-aarch64-pc-windows-gnullvm aarch64-windows-gnu aarch64-windows opentui.dll windows-arm64'
+targets='aarch64-apple-darwin aarch64-macos.13.0 aarch64-macos libclawtui.dylib darwin-arm64
+x86_64-apple-darwin x86_64-macos.13.0 x86_64-macos libclawtui.dylib darwin-x64
+aarch64-unknown-linux-gnu aarch64-linux-gnu.2.17 aarch64-linux libclawtui.so linux-arm64
+x86_64-unknown-linux-musl x86_64-linux-musl x86_64-linux-musl libclawtui.so linux-x64-musl
+aarch64-unknown-linux-musl aarch64-linux-musl aarch64-linux-musl libclawtui.so linux-arm64-musl
+aarch64-pc-windows-msvc aarch64-windows-gnu aarch64-windows clawtui.dll windows-arm64
+aarch64-pc-windows-gnullvm aarch64-windows-gnu aarch64-windows clawtui.dll windows-arm64'
 if [ -z "${CARGO_UNSTABLE_BUILD_STD:-}" ] && command -v rustup > /dev/null; then
     rustup target add $(printf '%s\n' "$targets" | cut -d' ' -f1)
 fi
@@ -38,24 +38,24 @@ export CARGO_TARGET_DIR="$here/target/check-targets"
 tools=$CARGO_TARGET_DIR/tools
 # build.rs only checks that the artifacts exist and that the header matches the bindings.
 mkdir -p "$tools/lib"
-cp "$header" "$tools/lib/opentui.h"
-for stub in libopentui.dylib libopentui.so libopentui.a opentui.dll opentui.lib opentui-static.lib; do
+cp "$header" "$tools/lib/clawtui.h"
+for stub in libclawtui.dylib libclawtui.so libclawtui.a clawtui.dll clawtui.lib clawtui-static.lib; do
     rm -f "$tools/lib/$stub"
     : > "$tools/lib/$stub"
 done
 # Read-only, as in a release or a Nix store: the static build below runs build.rs twice over its own copy.
-chmod a-w "$tools/lib/libopentui.a" "$tools/lib/opentui-static.lib"
+chmod a-w "$tools/lib/libclawtui.a" "$tools/lib/clawtui-static.lib"
 # cc-rs gives MSVC targets lib.exe's options.
 for archiver in ar lib; do
     printf '#!/bin/sh\nexec %s %s "$@"\n' "$zig" "$archiver" > "$tools/zig-$archiver"
     chmod +x "$tools/zig-$archiver"
 done
 
-export OPENTUI_LIB_DIR="$tools/lib"
+export CLAWTUI_LIB_DIR="$tools/lib"
 cargo=${CARGO:-cargo}
 while read -r target zig_target platform library release; do
-    # The stubs share one OPENTUI_LIB_DIR, so check build.rs's row and the native build's directory by name.
-    grep -Fq "(\"$target\", \"$platform\", \"$library\", \"$release\")," crates/opentui-sys/build.rs ||
+    # The stubs share one CLAWTUI_LIB_DIR, so check build.rs's row and the native build's directory by name.
+    grep -Fq "(\"$target\", \"$platform\", \"$library\", \"$release\")," crates/clawtui-sys/build.rs ||
         { echo "FAIL: build.rs does not map $target to $platform, $library and $release" >&2; exit 1; }
     grep -Fq ".output_name = \"$platform\"" ../native/build.zig ||
         { echo "FAIL: packages/native/build.zig builds no $platform" >&2; exit 1; }
@@ -76,8 +76,8 @@ exec $zig cc -target $zig_target "\$@"
 EOF
     chmod +x "$tools/cc-$target"
     # The static feature is a default one.
-    shared='--no-default-features --features opentui/tokio,opentui/log,opentui/tree-sitter'
-    static='--features opentui/tokio,opentui/log,opentui/tree-sitter'
+    shared='--no-default-features --features clawtui/tokio,clawtui/log,clawtui/tree-sitter'
+    static='--features clawtui/tokio,clawtui/log,clawtui/tree-sitter'
     archiver=ar
     rustflags=
     case $target in
@@ -86,14 +86,14 @@ EOF
         *-musl) rustflags='-C target-feature=-crt-static' ;;
     esac
     case $target in
-        # The Windows GNU targets link opentui.dll with or without the static feature.
+        # The Windows GNU targets link clawtui.dll with or without the static feature.
         *-windows-gnullvm) feature_sets="--no-default-features '$shared' '$static'" ;;
         *) feature_sets="--no-default-features '$shared' '$static' '$static'" ;;
     esac
     eval "set -- $feature_sets"
     for features do
         # A newer archive reruns build.rs, so the second static pass replaces the first one's copy.
-        touch "$tools/lib/libopentui.a" "$tools/lib/opentui-static.lib"
+        touch "$tools/lib/libclawtui.a" "$tools/lib/clawtui-static.lib"
         env "CC_$(printf %s "$target" | tr - _)=$tools/cc-$target" "AR_$(printf %s "$target" | tr - _)=$tools/zig-$archiver" \
             ${rustflags:+"RUSTFLAGS=$rustflags"} "$cargo" clippy --locked --target "$target" --manifest-path "$here/Cargo.toml" --workspace \
             --all-targets $features -- -D warnings < /dev/null
@@ -104,7 +104,7 @@ $targets
 EOF
 
 # A crt-static executable has no dynamic loader and would crash at start, so build.rs refuses to link it shared.
-if "$cargo" check --locked --target x86_64-unknown-linux-musl --manifest-path "$here/Cargo.toml" -p opentui-sys \
+if "$cargo" check --locked --target x86_64-unknown-linux-musl --manifest-path "$here/Cargo.toml" -p clawtui-sys \
     --no-default-features < /dev/null 2> "$tools/crt-static"; then
     echo 'FAIL: a crt-static musl build links the shared library' >&2
     exit 1
@@ -112,26 +112,26 @@ fi
 grep -Fq "RUSTFLAGS='-C target-feature=-crt-static'" "$tools/crt-static" || { cat "$tools/crt-static" >&2; exit 1; }
 echo 'PASS: build.rs refuses shared linking under crt-static'
 
-# Apple's linker takes libopentui.dylib over libopentui.a from one directory, so a static build must not search one
+# Apple's linker takes libclawtui.dylib over libclawtui.a from one directory, so a static build must not search one
 # that holds both. Rewriting the stubs reran each build script after the header copy, so -newer skips stale outputs.
-find "$CARGO_TARGET_DIR" -path '*-apple-darwin/debug/build/opentui-sys-*/output' -newer "$tools/lib/opentui.h" \
+find "$CARGO_TARGET_DIR" -path '*-apple-darwin/debug/build/clawtui-sys-*/output' -newer "$tools/lib/clawtui.h" \
     -exec grep -qx 'cargo:static=1' {} \; -print > "$tools/static-outputs"
 [ "$(wc -l < "$tools/static-outputs")" -eq 2 ] || { echo 'FAIL: no static build per macOS target' >&2; exit 1; }
 while IFS= read -r output; do
     sed -En 's/^cargo::?rustc-link-search=((native|all|crate|dependency|framework)=)?//p' "$output" > "$tools/dirs"
     archive=
     while IFS= read -r dir; do
-        [ ! -e "$dir/libopentui.dylib" ] || { echo "FAIL: the static build searches $dir" >&2; exit 1; }
-        [ ! -f "$dir/libopentui.a" ] || archive=1
+        [ ! -e "$dir/libclawtui.dylib" ] || { echo "FAIL: the static build searches $dir" >&2; exit 1; }
+        [ ! -f "$dir/libclawtui.a" ] || archive=1
     done < "$tools/dirs"
-    [ -n "$archive" ] || { echo "FAIL: the static build searches no libopentui.a: $output" >&2; exit 1; }
+    [ -n "$archive" ] || { echo "FAIL: the static build searches no libclawtui.a: $output" >&2; exit 1; }
 done < "$tools/static-outputs"
-echo 'PASS: static macOS builds search libopentui.a and no libopentui.dylib'
+echo 'PASS: static macOS builds search libclawtui.a and no libclawtui.dylib'
 
-# The Windows GNU targets link opentui.dll with the static feature too, though the stubs include the archives. MSVC
-# links opentui-static.lib with it.
-find "$CARGO_TARGET_DIR" -path "$CARGO_TARGET_DIR/*-pc-windows-*/debug/build/opentui-sys-*/output" \
-    -newer "$tools/lib/opentui.h" -print > "$tools/windows-outputs"
+# The Windows GNU targets link clawtui.dll with the static feature too, though the stubs include the archives. MSVC
+# links clawtui-static.lib with it.
+find "$CARGO_TARGET_DIR" -path "$CARGO_TARGET_DIR/*-pc-windows-*/debug/build/clawtui-sys-*/output" \
+    -newer "$tools/lib/clawtui.h" -print > "$tools/windows-outputs"
 msvc_static=0
 while IFS= read -r output; do
     case $output in
@@ -139,10 +139,10 @@ while IFS= read -r output; do
             grep -qx 'cargo:static=0' "$output" || { echo "FAIL: a Windows GNU build links an archive: $output" >&2; exit 1; } ;;
         *)
             grep -qx 'cargo:static=0' "$output" && continue
-            grep -qx 'cargo:rustc-link-lib=static=opentui-static' "$output" ||
-                { echo "FAIL: a static MSVC build links no opentui-static.lib: $output" >&2; exit 1; }
+            grep -qx 'cargo:rustc-link-lib=static=clawtui-static' "$output" ||
+                { echo "FAIL: a static MSVC build links no clawtui-static.lib: $output" >&2; exit 1; }
             msvc_static=$((msvc_static + 1)) ;;
     esac
 done < "$tools/windows-outputs"
 [ "$msvc_static" -eq 1 ] || { echo "FAIL: $msvc_static static MSVC builds, not 1" >&2; exit 1; }
-echo 'PASS: Windows GNU builds link opentui.dll, and static MSVC builds opentui-static.lib'
+echo 'PASS: Windows GNU builds link clawtui.dll, and static MSVC builds clawtui-static.lib'

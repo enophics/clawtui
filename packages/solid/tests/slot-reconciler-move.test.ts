@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test"
-import { BoxRenderable, LineNumberRenderable, TextRenderable } from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+import { BoxRenderable, LineNumberRenderable, TextRenderable } from "@clawtui/core"
+import { createTestRenderer } from "@clawtui/core/testing"
 import { batch, createRoot, createSignal } from "solid-js"
 import { createSlotNode, insert, insertNode } from "../index.js"
 import { LayoutSlotRenderable } from "../src/elements/slot.js"

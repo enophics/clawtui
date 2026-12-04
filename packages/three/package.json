@@ -1,11 +1,11 @@
 {
-  "name": "@opentui/three",
+  "name": "@clawtui/three",
   "version": "0.9.9",
-  "description": "Three.js WebGPU renderer for OpenTUI",
+  "description": "Three.js WebGPU renderer for ClawTUI",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/enophics/opentui",
+    "url": "https://github.com/enophics/clawtui",
     "directory": "packages/three"
   },
   "module": "src/index.ts",
@@ -14,7 +14,7 @@
   "type": "module",
   "scripts": {
     "build": "bun scripts/build.ts",
-    "publish": "bun ../../scripts/npm-publish.ts publish @opentui/three"
+    "publish": "bun ../../scripts/npm-publish.ts publish @clawtui/three"
   },
   "exports": {
     ".": {
@@ -27,7 +27,7 @@
     }
   },
   "dependencies": {
-    "@opentui/core": "workspace:*",
+    "@clawtui/core": "workspace:*",
     "jimp": "1.6.1",
     "three": "0.177.0"
   },

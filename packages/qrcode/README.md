@@ -1,15 +1,15 @@
-# @opentui/qrcode
+# @clawtui/qrcode
 
-QR code encoder and renderable for OpenTUI.
+QR code encoder and renderable for ClawTUI.
 
 ```ts
-import { createCliRenderer } from "@opentui/core"
-import { QRCodeRenderable } from "@opentui/qrcode"
+import { createCliRenderer } from "@clawtui/core"
+import { QRCodeRenderable } from "@clawtui/qrcode"
 
 const renderer = await createCliRenderer()
 renderer.root.add(
   new QRCodeRenderable(renderer, {
-    content: "https://opentui.com",
+    content: "https://github.com/enophics/clawtui",
     quietZone: 4,
     scale: 2,
   }),
@@ -19,7 +19,7 @@ renderer.root.add(
 React JSX support is registered explicitly:
 
 ```tsx
-import { registerQRCode } from "@opentui/qrcode/react"
+import { registerQRCode } from "@clawtui/qrcode/react"
 
 registerQRCode()
 ```
@@ -27,7 +27,7 @@ registerQRCode()
 Solid JSX support is registered explicitly:
 
 ```tsx
-import { registerQRCode } from "@opentui/qrcode/solid"
+import { registerQRCode } from "@clawtui/qrcode/solid"
 
 registerQRCode()
 ```

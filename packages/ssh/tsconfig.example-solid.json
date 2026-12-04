@@ -4,13 +4,13 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "preserve",
-    "jsxImportSource": "@opentui/solid",
+    "jsxImportSource": "@clawtui/solid",
     "baseUrl": ".",
     "paths": {
-      "@opentui/core": ["../core/dist"],
-      "@opentui/core/*": ["../core/dist/*"],
-      "@opentui/solid": ["../solid/dist"],
-      "@opentui/solid/*": ["../solid/dist/*"]
+      "@clawtui/core": ["../core/dist"],
+      "@clawtui/core/*": ["../core/dist/*"],
+      "@clawtui/solid": ["../solid/dist"],
+      "@clawtui/solid/*": ["../solid/dist/*"]
     }
   },
   "include": ["examples/solid.tsx", "examples/solid-app.tsx", "src/**/*.ts"],

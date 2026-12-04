@@ -1,6 +1,6 @@
-import { SyntaxStyle, RGBA, RenderableEvents, type CodeRenderable } from "@opentui/core"
+import { SyntaxStyle, RGBA, RenderableEvents, type CodeRenderable } from "@clawtui/core"
 import { onCleanup } from "solid-js"
-import { useRenderer } from "@opentui/solid"
+import { useRenderer } from "@clawtui/solid"
 
 export function CodeDemo() {
   const renderer = useRenderer()

@@ -1,11 +1,11 @@
 const std = @import("std");
-const opentui = @import("opentui");
+const clawtui = @import("clawtui");
 
 var io_threaded: std.Io.Threaded = .init_single_threaded;
 pub const io = io_threaded.io();
 
 pub fn main(init: std.process.Init) !void {
-    const context = try opentui.Context.init(init.gpa, io, .{
+    const context = try clawtui.Context.init(init.gpa, io, .{
         .object_capacity = 8,
         .render_cells_max = 36,
     });
@@ -36,7 +36,7 @@ pub fn main(init: std.process.Init) !void {
     try context.beginSessionClose(session);
 }
 
-fn write_frame(context: *opentui.Context, session: opentui.context.Handle, path: []const u8) !void {
+fn write_frame(context: *clawtui.Context, session: clawtui.context.Handle, path: []const u8) !void {
     const file = try std.Io.Dir.cwd().createFile(io, path, .{});
     defer file.close(io);
 

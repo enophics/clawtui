@@ -1,5 +1,5 @@
-import type { InputRenderable } from "@opentui/core"
-import { usePaste, useRenderer } from "@opentui/solid"
+import type { InputRenderable } from "@clawtui/core"
+import { usePaste, useRenderer } from "@clawtui/solid"
 import { createSignal, onMount } from "solid-js"
 
 const InputScene = () => {

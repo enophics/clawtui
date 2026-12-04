@@ -28,5 +28,5 @@ macOS with `bun scripts/build-ffmpeg.ts --target=x86_64-windows` and copy
 `ffmpeg-x86_64-windows` artifact of a Build Core CI run. Without it, Windows builds have no video and native video
 tests fail.
 
-The FFmpeg source is unmodified; OpenTUI integrates it only through `src/video-shim.c`. The OpenTUI source, the build
-script, and the pinned FFmpeg source provide what is needed to rebuild and relink `libopentui` with a modified FFmpeg.
+The FFmpeg source is unmodified; ClawTUI integrates it only through `src/video-shim.c`. The ClawTUI source, the build
+script, and the pinned FFmpeg source provide what is needed to rebuild and relink `libclawtui` with a modified FFmpeg.

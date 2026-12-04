@@ -1,11 +1,11 @@
 {
-  "name": "@opentui/react",
+  "name": "@clawtui/react",
   "version": "0.9.9",
-  "description": "React renderer for building terminal user interfaces using OpenTUI core",
+  "description": "React renderer for building terminal user interfaces using ClawTUI core",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/enophics/opentui",
+    "url": "https://github.com/enophics/clawtui",
     "directory": "packages/react"
   },
   "module": "src/index.ts",
@@ -42,11 +42,11 @@
     "build": "bun run scripts/build.ts",
     "build:examples": "bun examples/build.ts",
     "build:dev": "bun run scripts/build.ts --dev",
-    "publish": "bun ../../scripts/npm-publish.ts publish @opentui/react",
+    "publish": "bun ../../scripts/npm-publish.ts publish @clawtui/react",
     "test": "bun test"
   },
   "devDependencies": {
-    "@opentui/keymap": "workspace:*",
+    "@clawtui/keymap": "workspace:*",
     "@types/bun": "1.4.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
@@ -71,7 +71,7 @@
     }
   },
   "dependencies": {
-    "@opentui/core": "workspace:*",
+    "@clawtui/core": "workspace:*",
     "react-reconciler": "^0.33.0"
   }
 }

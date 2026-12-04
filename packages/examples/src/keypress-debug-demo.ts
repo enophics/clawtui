@@ -8,10 +8,10 @@ import {
   type KeyEvent,
   type PasteEvent,
   decodePasteBytes,
-} from "@opentui/core"
-import { ScrollBoxRenderable } from "@opentui/core"
+} from "@clawtui/core"
+import { ScrollBoxRenderable } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { env, registerEnvVar } from "@opentui/core"
+import { env, registerEnvVar } from "@clawtui/core"
 import { writeFile } from "node:fs/promises"
 
 registerEnvVar({

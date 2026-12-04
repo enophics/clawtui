@@ -7,14 +7,14 @@ import {
   TextAttributes,
   type Renderable,
   type TextareaRenderable,
-} from "@opentui/core"
-import { type ActiveKey, type Command } from "@opentui/keymap"
-import * as addons from "@opentui/keymap/addons/opentui"
-import type { ExCommandPayload } from "@opentui/keymap/addons/opentui"
-import { formatKeySequence } from "@opentui/keymap/extras"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
-import { KeymapProvider, useBindings, useKeymap, useKeymapSelector } from "@opentui/keymap/solid"
-import { render, useRenderer } from "@opentui/solid"
+} from "@clawtui/core"
+import { type ActiveKey, type Command } from "@clawtui/keymap"
+import * as addons from "@clawtui/keymap/addons/clawtui"
+import type { ExCommandPayload } from "@clawtui/keymap/addons/clawtui"
+import { formatKeySequence } from "@clawtui/keymap/extras"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { KeymapProvider, useBindings, useKeymap, useKeymapSelector } from "@clawtui/keymap/solid"
+import { render, useRenderer } from "@clawtui/solid"
 import { createMemo, createSignal, For, onCleanup, onMount, Show, type Accessor, type JSX } from "solid-js"
 
 const palette = {
@@ -46,8 +46,8 @@ const KEY_FORMAT_OPTIONS = {
 } as const
 const LEADER_TRIGGER_LABEL = KEY_FORMAT_OPTIONS.tokenDisplay[LEADER_TOKEN]
 
-function createDemoKeymap(renderer: CliRenderer): ReturnType<typeof createDefaultOpenTuiKeymap> {
-  return createDefaultOpenTuiKeymap(renderer)
+function createDemoKeymap(renderer: CliRenderer): ReturnType<typeof createDefaultClawTuiKeymap> {
+  return createDefaultClawTuiKeymap(renderer)
 }
 
 type PanelId = "alpha" | "beta"

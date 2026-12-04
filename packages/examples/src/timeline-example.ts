@@ -1,5 +1,5 @@
-import { getTimelineEngine, type JSAnimation, Timeline } from "@opentui/core"
-import { CliRenderer, createCliRenderer, TextRenderable, BoxRenderable, type KeyEvent } from "@opentui/core"
+import { getTimelineEngine, type JSAnimation, Timeline } from "@clawtui/core"
+import { CliRenderer, createCliRenderer, TextRenderable, BoxRenderable, type KeyEvent } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 class TimelineExample {

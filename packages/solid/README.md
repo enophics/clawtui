@@ -1,11 +1,11 @@
-# @opentui/solid
+# @clawtui/solid
 
-Solid.js support for [OpenTUI](https://github.com/enophics/opentui).
+Solid.js support for [ClawTUI](https://github.com/enophics/clawtui).
 
 ## Installation
 
 ```bash
-bun install solid-js@^1.9 @opentui/solid
+bun install solid-js@^1.9 @clawtui/solid
 ```
 
 ## Usage
@@ -16,7 +16,7 @@ bun install solid-js@^1.9 @opentui/solid
 {
   "compilerOptions": {
     "jsx": "preserve",
-    "jsxImportSource": "@opentui/solid"
+    "jsxImportSource": "@clawtui/solid"
   }
 }
 ```
@@ -24,23 +24,23 @@ bun install solid-js@^1.9 @opentui/solid
 2. Add preload script to bunfig.toml:
 
 ```toml
-preload = ["@opentui/solid/preload"]
+preload = ["@clawtui/solid/preload"]
 ```
 
 3. Add render function to index.tsx:
 
 ```tsx
-import { render } from "@opentui/solid"
+import { render } from "@clawtui/solid"
 
 render(() => <text>Hello, World!</text>)
 ```
 
 4. Run with `bun index.tsx`.
 
-5. To build use [Bun.build](https://bun.com/docs/bundler) ([source](https://github.com/enophics/opentui/issues/122)):
+5. To build use [Bun.build](https://bun.com/docs/bundler) ([source](https://github.com/enophics/clawtui/issues/122)):
 
 ```ts
-import solidPlugin from "@opentui/solid/bun-plugin"
+import solidPlugin from "@clawtui/solid/bun-plugin"
 
 await Bun.build({
   entrypoints: ["./index.tsx"],
@@ -76,7 +76,7 @@ await Bun.build({
 
 ### Components
 
-OpenTUI Solid exposes intrinsic JSX elements that map to OpenTUI renderables:
+ClawTUI Solid exposes intrinsic JSX elements that map to ClawTUI renderables:
 
 - **Layout & Display:** `text`, `box`, `scrollbox`, `ascii_font`
 - **Input:** `input`, `textarea`, `select`, `tab_select`
@@ -90,7 +90,7 @@ OpenTUI Solid exposes intrinsic JSX elements that map to OpenTUI renderables:
 Render a Solid component tree into a CLI renderer. If you omit `rendererOrConfig`, `render()` creates a renderer with default options. `render()` returns a promise that resolves after the initial mount. Destroying the renderer disposes the Solid root.
 
 ```tsx
-import { render } from "@opentui/solid"
+import { render } from "@clawtui/solid"
 
 render(() => <App />)
 ```
@@ -105,7 +105,7 @@ render(() => <App />)
 Create a test renderer for snapshots and interaction tests.
 
 ```tsx
-import { testRender } from "@opentui/solid"
+import { testRender } from "@clawtui/solid"
 
 const testSetup = await testRender(() => <App />, { width: 40, height: 10 })
 ```
@@ -115,7 +115,7 @@ const testSetup = await testRender(() => <App />, { width: 40, height: 10 })
 Register custom renderables as JSX intrinsic elements.
 
 ```tsx
-import { extend } from "@opentui/solid"
+import { extend } from "@clawtui/solid"
 
 extend({ customBox: CustomBoxRenderable })
 ```
@@ -144,7 +144,7 @@ Returns the current component catalogue that powers JSX tag lookup.
 Render children into a different mount node. Use it for overlays and tooltips.
 
 ```tsx
-import { Portal } from "@opentui/solid"
+import { Portal } from "@clawtui/solid"
 ;<Portal mount={renderer.root}>
   <box border>Overlay</box>
 </Portal>
@@ -155,7 +155,7 @@ import { Portal } from "@opentui/solid"
 Render arbitrary intrinsic elements or components dynamically.
 
 ```tsx
-import { Dynamic } from "@opentui/solid"
+import { Dynamic } from "@clawtui/solid"
 ;<Dynamic component={isMultiline() ? "textarea" : "input"} />
 ```
 
@@ -168,7 +168,7 @@ import { Dynamic } from "@opentui/solid"
 - `scrollbox`: scrollable container
 - `ascii_font`: ASCII art text renderer
 
-For QR codes, call `registerQRCode()` from `@opentui/qrcode/solid`. It registers the `qr_code` element.
+For QR codes, call `registerQRCode()` from `@clawtui/qrcode/solid`. It registers the `qr_code` element.
 
 ### Input
 

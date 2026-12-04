@@ -10,7 +10,7 @@ import {
   type ASCIIFontName,
   type OptimizedBuffer,
   type KeyEvent,
-} from "@opentui/core"
+} from "@clawtui/core"
 import {
   Scene as ThreeScene,
   Mesh as ThreeMesh,
@@ -31,7 +31,7 @@ import {
   Quaternion,
   ConeGeometry,
 } from "three"
-import { ThreeCliRenderer } from "@opentui/three"
+import { ThreeCliRenderer } from "@clawtui/three"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 interface StarParticle {
@@ -497,17 +497,17 @@ export async function run(renderer: CliRenderer): Promise<void> {
   renderer.root.add(gradientBand)
 
   function updateGradientBand() {
-    const opentuiHeight = opentuiContainer.height
+    const clawtuiHeight = clawtuiContainer.height
     const fiveKHeight = fiveKContainer.height
 
-    if (opentuiHeight === 0 || fiveKHeight === 0) {
+    if (clawtuiHeight === 0 || fiveKHeight === 0) {
       return
     }
 
-    const opentuiAbsY = overlayContainer.y + opentuiContainer.y
+    const clawtuiAbsY = overlayContainer.y + clawtuiContainer.y
     const fiveKAbsY = overlayContainer.y + fiveKContainer.y
 
-    const bandTop = Math.max(0, opentuiAbsY - bandPadding)
+    const bandTop = Math.max(0, clawtuiAbsY - bandPadding)
     const bandBottom = fiveKAbsY + fiveKHeight + bandPadding
     const bandHeight = Math.max(1, bandBottom - bandTop)
     const bandWidth = renderer.terminalWidth
@@ -559,7 +559,7 @@ export async function run(renderer: CliRenderer): Promise<void> {
         movingLight3.color.setRGB(1.0, 0.5, 0.0)
         movingLight4.color.setRGB(1.0, 0.8, 0.0)
 
-        for (const char of opentuiChars) {
+        for (const char of clawtuiChars) {
           char.color = [RGBA.fromInts(255, 40, 0, 255), RGBA.fromInts(200, 0, 0, 255)]
         }
         for (const char of fiveKChars) {
@@ -581,7 +581,7 @@ export async function run(renderer: CliRenderer): Promise<void> {
         movingLight3.color.setRGB(0.6, 0.3, 1.0)
         movingLight4.color.setRGB(1.0, 0.85, 0.2)
 
-        for (const char of opentuiChars) {
+        for (const char of clawtuiChars) {
           char.color = [RGBA.fromInts(255, 80, 120, 255), RGBA.fromInts(255, 60, 215, 255)]
         }
         for (const char of fiveKChars) {
@@ -610,28 +610,28 @@ export async function run(renderer: CliRenderer): Promise<void> {
   })
   renderer.root.add(overlayContainer)
 
-  const opentuiChars: ASCIIFontRenderable[] = []
-  const opentuiContainer = new BoxRenderable(renderer, {
-    id: "opentuiContainer",
+  const clawtuiChars: ASCIIFontRenderable[] = []
+  const clawtuiContainer = new BoxRenderable(renderer, {
+    id: "clawtuiContainer",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "flex-end",
     zIndex: 101,
   })
-  overlayContainer.add(opentuiContainer)
+  overlayContainer.add(clawtuiContainer)
 
-  const opentuiText = "opentui"
-  for (let i = 0; i < opentuiText.length; i++) {
+  const clawtuiText = "clawtui"
+  for (let i = 0; i < clawtuiText.length; i++) {
     const char = new ASCIIFontRenderable(renderer, {
-      id: `opentui-char-${i}`,
-      text: opentuiText[i],
+      id: `clawtui-char-${i}`,
+      text: clawtuiText[i],
       font: "block" as ASCIIFontName,
       color: [RGBA.fromInts(255, 80, 120, 255), RGBA.fromInts(255, 60, 215, 255)],
       backgroundColor: RGBA.fromInts(0, 0, 0, 0),
       zIndex: 101,
     })
-    opentuiContainer.add(char)
-    opentuiChars.push(char)
+    clawtuiContainer.add(char)
+    clawtuiChars.push(char)
   }
 
   const fiveKChars: ASCIIFontRenderable[] = []
@@ -659,11 +659,11 @@ export async function run(renderer: CliRenderer): Promise<void> {
     fiveKChars.push(char)
   }
 
-  opentuiContainer.onSizeChange = updateGradientBand
+  clawtuiContainer.onSizeChange = updateGradientBand
   fiveKContainer.onSizeChange = updateGradientBand
   overlayContainer.onSizeChange = updateGradientBand
 
-  for (const char of opentuiChars) {
+  for (const char of clawtuiChars) {
     char.onSizeChange = updateGradientBand
   }
   for (const char of fiveKChars) {
@@ -691,7 +691,7 @@ export async function run(renderer: CliRenderer): Promise<void> {
   const waveWaitTime = 1.0
   const charJumpDuration = 0.5
   const charDelay = 0.1
-  const charRandomOffsets: number[] = [...opentuiChars, ...fiveKChars].map(() => Math.random() * 0.1 - 0.05)
+  const charRandomOffsets: number[] = [...clawtuiChars, ...fiveKChars].map(() => Math.random() * 0.1 - 0.05)
   let nextRandomRefresh = elapsedTime + 3.0
 
   interface LightningStrike {
@@ -900,7 +900,7 @@ export async function run(renderer: CliRenderer): Promise<void> {
       }
     }
 
-    const allChars = [...opentuiChars, ...fiveKChars]
+    const allChars = [...clawtuiChars, ...fiveKChars]
     const jumpHeight = 3
 
     for (let i = 0; i < allChars.length; i++) {

@@ -1,6 +1,6 @@
-# OpenTUI Benchmarks
+# ClawTUI Benchmarks
 
-This directory contains benchmarks for the OpenTUI core library.
+This directory contains benchmarks for the ClawTUI core library.
 
 ## Running Benchmarks
 

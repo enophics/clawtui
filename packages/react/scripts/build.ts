@@ -84,7 +84,7 @@ if (missingRequired.length > 0) {
   process.exit(1)
 }
 
-console.log(`Building @opentui/react library${isDev ? " (dev mode)" : ""}...`)
+console.log(`Building @clawtui/react library${isDev ? " (dev mode)" : ""}...`)
 
 const distDir = join(rootDir, "dist")
 rmSync(distDir, { recursive: true, force: true })
@@ -213,8 +213,8 @@ const exports = {
 }
 
 const processedDependencies = { ...packageJson.dependencies }
-if (processedDependencies["@opentui/core"] === "workspace:*") {
-  processedDependencies["@opentui/core"] = packageJson.version
+if (processedDependencies["@clawtui/core"] === "workspace:*") {
+  processedDependencies["@clawtui/core"] = packageJson.version
 }
 
 writeFileSync(

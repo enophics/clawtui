@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } fr
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { plugin as registerPlugin } from "bun"
-import * as coreRuntime from "@opentui/core"
+import * as coreRuntime from "@clawtui/core"
 import * as solidJsRuntime from "solid-js"
 import { createStore } from "solid-js/store"
 import * as solidRuntime from "../index.js"
@@ -15,9 +15,9 @@ const source = [
   'export { probe as local } from "./local.ts"',
   'export { probe as linked, engine, extend, privateMarker } from "linked/owner"',
   'export { probe as view } from "linked/view"',
-  'import * as solid from "@opentui/solid"',
-  'import * as core from "@opentui/core"',
-  'import * as coreTesting from "@opentui/core/testing"',
+  'import * as solid from "@clawtui/solid"',
+  'import * as core from "@clawtui/core"',
+  'import * as coreTesting from "@clawtui/core/testing"',
   'import { createSignal } from "solid-js"',
   "const [value] = createSignal('ok')",
   "export const makeNode = () => <text>{value()}</text>",
@@ -26,7 +26,7 @@ const source = [
 
 writeFileSync(entryPath, source)
 
-const coreTesting = await import("@opentui/core/testing")
+const coreTesting = await import("@clawtui/core/testing")
 
 registerPlugin.clearAll()
 resetSolidTransformPluginState()
@@ -58,15 +58,15 @@ try {
   writeFileSync(
     join(lib, "owner.ts"),
     `${probe}
-    export { engine } from "@opentui/core"
-    export { extend } from "@opentui/solid"
+    export { engine } from "@clawtui/core"
+    export { extend } from "@clawtui/solid"
     import { decodeHTML } from "entities"
     export const privateMarker = decodeHTML("&amp;")`,
   )
 
   if (process.argv[2] === "preserve") {
     const { ensureRuntimePluginSupport } = await import("../scripts/runtime-plugin-support-configure.js")
-    const preserve = ["@opentui/core", "@opentui/solid"]
+    const preserve = ["@clawtui/core", "@clawtui/solid"]
     registerPlugin({
       name: "earlier-host",
       setup(build) {
@@ -74,7 +74,7 @@ try {
           build.module(name, () => ({ exports: { engine: "earlier", extend: "earlier" }, loader: "object" }))
       },
     })
-    ensureRuntimePluginSupport({ core: coreRuntime, additional: { "@opentui/solid": solidRuntime }, preserve })
+    ensureRuntimePluginSupport({ core: coreRuntime, additional: { "@clawtui/solid": solidRuntime }, preserve })
   } else {
     await import("../scripts/runtime-plugin-support.js")
   }

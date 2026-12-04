@@ -6,10 +6,10 @@ import {
   BoxRenderable,
   TextRenderable,
   type ParsedKey,
-} from "@opentui/core"
+} from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { parseColor, type RGBA } from "@opentui/core"
-import { SyntaxStyle } from "@opentui/core"
+import { parseColor, type RGBA } from "@clawtui/core"
+import { SyntaxStyle } from "@clawtui/core"
 
 interface DiffTheme {
   name: string

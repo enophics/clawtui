@@ -10,7 +10,7 @@ import {
   type MouseEvent,
   OptimizedBuffer,
   type RenderContext,
-} from "@opentui/core"
+} from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let titleText: TextRenderable | null = null

@@ -1,8 +1,8 @@
-import type { RenderableOptions } from "@opentui/core"
-import { RGBA } from "@opentui/core"
-import { FrameBufferRenderable, type FrameBufferOptions } from "@opentui/core"
-import type { RenderContext } from "@opentui/core"
-import { TextAttributes } from "@opentui/core"
+import type { RenderableOptions } from "@clawtui/core"
+import { RGBA } from "@clawtui/core"
+import { FrameBufferRenderable, type FrameBufferOptions } from "@clawtui/core"
+import type { RenderContext } from "@clawtui/core"
+import { TextAttributes } from "@clawtui/core"
 
 export interface HexListOptions extends Omit<RenderableOptions<HexListRenderable>, "width" | "height"> {
   colors: string[]

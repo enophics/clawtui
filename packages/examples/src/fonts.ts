@@ -6,8 +6,8 @@ import {
   RGBA,
   TextRenderable,
   type KeyEvent,
-} from "@opentui/core"
-import { renderFontToFrameBuffer } from "@opentui/core"
+} from "@clawtui/core"
+import { renderFontToFrameBuffer } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let scrollY = 0

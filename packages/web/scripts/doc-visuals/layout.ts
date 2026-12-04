@@ -1,5 +1,5 @@
-import { BoxRenderable, RGBA, TextRenderable } from "@opentui/core"
-import type { TestRendererSetup } from "@opentui/core/testing"
+import { BoxRenderable, RGBA, TextRenderable } from "@clawtui/core"
+import type { TestRendererSetup } from "@clawtui/core/testing"
 import type { DocVisualFixture } from "./shared"
 
 const foreground = RGBA.defaultForeground()

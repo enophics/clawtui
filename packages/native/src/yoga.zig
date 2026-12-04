@@ -187,7 +187,7 @@ pub const Config = struct {
     }
 };
 
-/// Process-lifetime config for standalone OpenTUI nodes. Heap-owned configs from
+/// Process-lifetime config for standalone ClawTUI nodes. Heap-owned configs from
 /// yogaConfigCreate remain independently created and destroyed.
 var default_config: Config = undefined;
 var default_config_ready = false;

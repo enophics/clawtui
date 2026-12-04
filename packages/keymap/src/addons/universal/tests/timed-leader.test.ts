@@ -3,10 +3,10 @@ import { join } from "node:path"
 import { createInterface } from "node:readline"
 import { Readable } from "node:stream"
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
-import { registerTimedLeader } from "@opentui/keymap/addons"
-import { createBindingLookup } from "@opentui/keymap/extras"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
+import { registerTimedLeader } from "@clawtui/keymap/addons"
+import { createBindingLookup } from "@clawtui/keymap/extras"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
@@ -14,7 +14,7 @@ let mockInput: MockInput
 const diagnostics = createDiagnosticHarness()
 
 function getKeymap(renderer: TestRenderer) {
-  return diagnostics.trackKeymap(createDefaultOpenTuiKeymap(renderer))
+  return diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
 }
 
 describe("timed leader addon", () => {

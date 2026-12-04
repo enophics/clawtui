@@ -1,10 +1,10 @@
-/** @jsxImportSource @opentui/react */
+/** @jsxImportSource @clawtui/react */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import type { Renderable } from "@opentui/core"
-import { createTestRenderer, type TestRendererOptions } from "@opentui/core/testing"
-import { KEYMAP_EXTENSION_CONTEXT, stringifyKeySequence } from "@opentui/keymap"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import type { Renderable } from "@clawtui/core"
+import { createTestRenderer, type TestRendererOptions } from "@clawtui/core/testing"
+import { KEYMAP_EXTENSION_CONTEXT, stringifyKeySequence } from "@clawtui/keymap"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
 import {
   KeymapProvider,
   reactiveMatcherFromStore,
@@ -12,8 +12,8 @@ import {
   useBindings,
   useKeymap,
   usePendingSequence,
-} from "@opentui/keymap/react"
-import { createRoot, type Root } from "@opentui/react"
+} from "@clawtui/keymap/react"
+import { createRoot, type Root } from "@clawtui/react"
 import { act, type ReactNode } from "react"
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
@@ -41,7 +41,7 @@ async function testRender(node: ReactNode, testRendererOptions: TestRendererOpti
     },
   })
 
-  const keymap = diagnostics.trackKeymap(createDefaultOpenTuiKeymap(testSetup.renderer))
+  const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
   root = createRoot(testSetup.renderer)
   act(() => {
     root?.render(<KeymapProvider keymap={keymap}>{node}</KeymapProvider>)
@@ -214,7 +214,7 @@ describe("React keymap hooks", () => {
     await act(async () => {
       testSetup = await testRender(<App />, { width: 20, height: 6 })
     })
-    second = diagnostics.trackKeymap(createDefaultOpenTuiKeymap(testSetup.renderer))
+    second = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
     act(() => {
       setSecond(true)
     })

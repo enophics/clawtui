@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
-import { registerNeovimDisambiguation } from "@opentui/keymap/addons"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
+import { registerNeovimDisambiguation } from "@clawtui/keymap/addons"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
 import { stringifyKeySequence } from "../../../index.js"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 
@@ -18,7 +18,7 @@ function createRunSignal(): { promise: Promise<void>; resolve: () => void } {
 }
 
 function getKeymap(renderer: TestRenderer) {
-  return diagnostics.trackKeymap(createDefaultOpenTuiKeymap(renderer))
+  return diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
 }
 
 describe("neovim disambiguation addon", () => {

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "bun:test"
-import { Renderable, TextAttributes, TextRenderable, getLinkId, parseColor, type OptimizedBuffer } from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+import { Renderable, TextAttributes, TextRenderable, getLinkId, parseColor, type OptimizedBuffer } from "@clawtui/core"
+import { createTestRenderer } from "@clawtui/core/testing"
 import { onCleanup } from "solid-js"
 import { createScrollbackWriter, useRenderer, useTerminalDimensions, writeSolidToScrollback } from "../index.js"
 

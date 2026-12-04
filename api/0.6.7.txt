@@ -1,15 +1,15 @@
 base 0.6.6
-+ @opentui/core: interface DiffGutterOptions
-+ @opentui/core: interface GutterLayout
-+ @opentui/core: method LineNumberRenderable.getGutterLayout(): GutterLayout
-+ @opentui/core: method LineNumberRenderable.setGutterLayout(layout: GutterLayout): void
-+ @opentui/core: property DiffGutterOptions.minDigits?: number
-+ @opentui/core: property DiffGutterOptions.paddingLeft?: number
-+ @opentui/core: property DiffGutterOptions.paddingRight?: number
-+ @opentui/core: property DiffRenderable.gutter: DiffGutterOptions
-+ @opentui/core: property DiffRenderableOptions.gutter?: DiffGutterOptions
-+ @opentui/core: property GutterLayout.minAfterWidth: number
-+ @opentui/core: property GutterLayout.minDigits: number
-+ @opentui/core: property GutterLayout.minWidth: number
-+ @opentui/core: property GutterLayout.paddingLeft: number
-+ @opentui/core: property GutterLayout.paddingRight: number
++ @clawtui/core: interface DiffGutterOptions
++ @clawtui/core: interface GutterLayout
++ @clawtui/core: method LineNumberRenderable.getGutterLayout(): GutterLayout
++ @clawtui/core: method LineNumberRenderable.setGutterLayout(layout: GutterLayout): void
++ @clawtui/core: property DiffGutterOptions.minDigits?: number
++ @clawtui/core: property DiffGutterOptions.paddingLeft?: number
++ @clawtui/core: property DiffGutterOptions.paddingRight?: number
++ @clawtui/core: property DiffRenderable.gutter: DiffGutterOptions
++ @clawtui/core: property DiffRenderableOptions.gutter?: DiffGutterOptions
++ @clawtui/core: property GutterLayout.minAfterWidth: number
++ @clawtui/core: property GutterLayout.minDigits: number
++ @clawtui/core: property GutterLayout.minWidth: number
++ @clawtui/core: property GutterLayout.paddingLeft: number
++ @clawtui/core: property GutterLayout.paddingRight: number

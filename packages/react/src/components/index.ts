@@ -13,7 +13,7 @@ import {
   TextareaRenderable,
   TextRenderable,
   VideoRenderable,
-} from "@opentui/core"
+} from "@clawtui/core"
 import type { RenderableConstructor } from "../types/components.js"
 import {
   BoldSpanRenderable,

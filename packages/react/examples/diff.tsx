@@ -1,5 +1,5 @@
-import { createCliRenderer, DiffRenderable, parseColor, RenderableEvents, SyntaxStyle } from "@opentui/core"
-import { createRoot, useKeyboard, useRenderer } from "@opentui/react"
+import { createCliRenderer, DiffRenderable, parseColor, RenderableEvents, SyntaxStyle } from "@clawtui/core"
+import { createRoot, useKeyboard, useRenderer } from "@clawtui/react"
 import { useState, useLayoutEffect, useRef } from "react"
 
 interface DiffTheme {

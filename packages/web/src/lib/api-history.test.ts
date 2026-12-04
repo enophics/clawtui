@@ -18,7 +18,7 @@ import {
   type ApiKeyHistory,
 } from "./api-history"
 
-const M = "@opentui/core"
+const M = "@clawtui/core"
 
 describe("parseFeature", () => {
   const cases: Array<[string, string[], string, string, string]> = [
@@ -49,7 +49,7 @@ describe("parseFeature", () => {
     ],
     [`${M}: enum-member Color.Red = 0`, [], "enum-member", "Color.Red", " = 0"],
     [`${M}: namespace Yoga`, [], "namespace", "Yoga", ""],
-    [`@opentui/three: namespace THREE from "three"`, [], "namespace", "THREE", ' from "three"'],
+    [`@clawtui/three: namespace THREE from "three"`, [], "namespace", "THREE", ' from "three"'],
     [
       `${M}: method Yoga.Node.create(config?: Config): Node`,
       [],
@@ -66,17 +66,17 @@ describe("parseFeature", () => {
       "[index: number]: string",
     ],
     [`${M}: call Drawable(x: number): string`, [], "call", "Drawable", "(x: number): string"],
-    [`opentui.h: struct ot_handle`, [], "struct", "ot_handle", ""],
-    [`opentui.h: field ot_handle.slot: uint32_t, offset 8`, [], "field", "ot_handle.slot", ": uint32_t, offset 8"],
+    [`clawtui.h: struct ot_handle`, [], "struct", "ot_handle", ""],
+    [`clawtui.h: field ot_handle.slot: uint32_t, offset 8`, [], "field", "ot_handle.slot", ": uint32_t, offset 8"],
     [
-      `opentui.h: function ot_close(ot_context *, const ot_handle *node): ot_status`,
+      `clawtui.h: function ot_close(ot_context *, const ot_handle *node): ot_status`,
       [],
       "function",
       "ot_close",
       "(ot_context *, const ot_handle *node): ot_status",
     ],
     [
-      `opentui.h: type ot_callback = void (*)(void *user_data)`,
+      `clawtui.h: type ot_callback = void (*)(void *user_data)`,
       [],
       "type",
       "ot_callback",
@@ -90,8 +90,8 @@ describe("parseFeature", () => {
       "List.[Symbol.iterator]",
       '(): Iterator<"]">',
     ],
-    [`@opentui/react: reexport * from "react"`, [], "reexport", "*", ' from "react"'],
-    [`@opentui/react: reexport jsx from "react/jsx-runtime"`, [], "reexport", "jsx", ' from "react/jsx-runtime"'],
+    [`@clawtui/react: reexport * from "react"`, [], "reexport", "*", ' from "react"'],
+    [`@clawtui/react: reexport jsx from "react/jsx-runtime"`, [], "reexport", "jsx", ' from "react/jsx-runtime"'],
     [`${M}: const default: { name: string; }`, [], "const", "default", ": { name: string; }"],
     [`${M}: property $state.$value: number`, [], "property", "$state.$value", ": number"],
   ]

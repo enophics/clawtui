@@ -1,5 +1,5 @@
-import { BoxRenderable, type CliRenderer, createCliRenderer, TextRenderable, t, fg, bold } from "@opentui/core"
-import { ScrollBoxRenderable, CliRenderEvents, type KeyEvent } from "@opentui/core"
+import { BoxRenderable, type CliRenderer, createCliRenderer, TextRenderable, t, fg, bold } from "@clawtui/core"
+import { ScrollBoxRenderable, CliRenderEvents, type KeyEvent } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let scrollBox: ScrollBoxRenderable | null = null

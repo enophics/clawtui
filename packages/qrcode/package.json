@@ -1,11 +1,11 @@
 {
-  "name": "@opentui/qrcode",
+  "name": "@clawtui/qrcode",
   "version": "0.9.9",
-  "description": "QR code encoder and renderable for OpenTUI",
+  "description": "QR code encoder and renderable for ClawTUI",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/enophics/opentui",
+    "url": "https://github.com/enophics/clawtui",
     "directory": "packages/qrcode"
   },
   "module": "src/index.ts",
@@ -28,27 +28,27 @@
   },
   "scripts": {
     "build": "bun scripts/build.ts",
-    "publish": "bun ../../scripts/npm-publish.ts publish @opentui/qrcode",
+    "publish": "bun ../../scripts/npm-publish.ts publish @clawtui/qrcode",
     "test": "bun test"
   },
   "dependencies": {
-    "@opentui/core": "workspace:*"
+    "@clawtui/core": "workspace:*"
   },
   "peerDependencies": {
-    "@opentui/react": "workspace:*",
-    "@opentui/solid": "workspace:*"
+    "@clawtui/react": "workspace:*",
+    "@clawtui/solid": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@opentui/react": {
+    "@clawtui/react": {
       "optional": true
     },
-    "@opentui/solid": {
+    "@clawtui/solid": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@opentui/react": "workspace:*",
-    "@opentui/solid": "workspace:*",
+    "@clawtui/react": "workspace:*",
+    "@clawtui/solid": "workspace:*",
     "@types/bun": "1.4.1",
     "@types/node": "^24.0.0",
     "typescript": "^5"

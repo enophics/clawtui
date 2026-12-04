@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { KeyEvent } from "@opentui/core"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
+import { KeyEvent } from "@clawtui/core"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import { stringifyKeySequence, type DispatchEvent } from "../index.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type OpenTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput
 const diagnostics = createDiagnosticHarness()
 const { createFocusableBox, getKeymap } = createKeymapTestHelpers(diagnostics, () => renderer)
 
-function collectDispatchEvents(keymap: OpenTuiKeymap): DispatchEvent[] {
+function collectDispatchEvents(keymap: ClawTuiKeymap): DispatchEvent[] {
   const events: DispatchEvent[] = []
   keymap.on("dispatch", (event) => {
     events.push(event)

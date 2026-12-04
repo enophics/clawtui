@@ -136,7 +136,7 @@ const firstNodeRound = firstResult.rawProcessRounds.node[0]!
 
 const payload = {
   schemaVersion: 1,
-  benchmark: "opentui-ffi-fast-path",
+  benchmark: "clawtui-ffi-fast-path",
   runId: new Date().toISOString(),
   suite,
   environment: {
@@ -189,7 +189,7 @@ function buildNodeBenchmark(): void {
       childSource,
       "--target=node",
       `--outdir=${buildDir}`,
-      "--external=@opentui/core-*",
+      "--external=@clawtui/core-*",
       "--external=web-tree-sitter",
     ],
     { cwd: packageRoot, encoding: "utf8" },
@@ -199,7 +199,7 @@ function buildNodeBenchmark(): void {
 }
 
 function runChild(runtime: RuntimeName, scenario: string, round: number): ProcessRoundSample {
-  const resultPath = join(tmpdir(), `opentui-ffi-fast-${process.pid}-${runtime}-${round}-${scenario}.json`)
+  const resultPath = join(tmpdir(), `clawtui-ffi-fast-${process.pid}-${runtime}-${round}-${scenario}.json`)
   rmSync(resultPath, { force: true })
   const command =
     runtime === "bun"

@@ -167,7 +167,7 @@ test("late Ghostty capability detection emits OSC 8 for compact Markdown links",
 
   renderer.root.add(
     new MarkdownRenderable(renderer, {
-      content: "| Link |\n| --- |\n| [OpenTUI](https://github.com/enophics/opentui) |\n| https://example.com/path |",
+      content: "| Link |\n| --- |\n| [ClawTUI](https://github.com/enophics/clawtui) |\n| https://example.com/path |",
       syntaxStyle,
       tableOptions: { style: "columns", widthMode: "content" },
     }),
@@ -176,7 +176,7 @@ test("late Ghostty capability detection emits OSC 8 for compact Markdown links",
   await flushWritable(stdout)
 
   const initialFrame = new TextDecoder().decode(renderer.currentRenderBuffer.getRealCharBytes(true))
-  expect(initialFrame).toContain("OpenTUI (https://github.com/enophics/opentui)")
+  expect(initialFrame).toContain("ClawTUI (https://github.com/enophics/clawtui)")
   expect(initialFrame.match(/https:\/\/example\.com\/path/g)).toHaveLength(1)
   expect(stdout.bytes().toString("binary")).not.toContain("\x1b]8;id=")
 
@@ -188,10 +188,10 @@ test("late Ghostty capability detection emits OSC 8 for compact Markdown links",
   const finalFrame = new TextDecoder().decode(renderer.currentRenderBuffer.getRealCharBytes(true))
   const output = stdout.bytes().toString("binary")
   expect(renderer.capabilities?.hyperlinks).toBe(true)
-  expect(finalFrame).toContain("OpenTUI")
-  expect(finalFrame).not.toContain("github.com/enophics/opentui")
+  expect(finalFrame).toContain("ClawTUI")
+  expect(finalFrame).not.toContain("github.com/enophics/clawtui")
   expect(finalFrame.match(/https:\/\/example\.com\/path/g)).toHaveLength(1)
-  expect(output).toContain(";https://github.com/enophics/opentui\x1b\\")
+  expect(output).toContain(";https://github.com/enophics/clawtui\x1b\\")
   expect(output).toContain(";https://example.com/path\x1b\\")
   expect(output).toContain("\x1b]8;;\x1b\\")
 })
@@ -262,7 +262,7 @@ test("unidentified truecolor terminals preserve the visible Markdown link fallba
     destroyFns.push(() => syntaxStyle.destroy())
     renderer.root.add(
       new MarkdownRenderable(renderer, {
-        content: "| Link |\n|---|\n| [OpenTUI](https://example.com/docs) |",
+        content: "| Link |\n|---|\n| [ClawTUI](https://example.com/docs) |",
         syntaxStyle,
         tableOptions: { style: "columns", widthMode: "content" },
       }),
@@ -274,7 +274,7 @@ test("unidentified truecolor terminals preserve the visible Markdown link fallba
     expect(renderer.capabilities?.rgb).toBe(true)
     expect(renderer.capabilities?.hyperlinks).toBe(false)
     expect(new TextDecoder().decode(renderer.currentRenderBuffer.getRealCharBytes(true))).toContain(
-      "OpenTUI (https://example.com/docs)",
+      "ClawTUI (https://example.com/docs)",
     )
     expect(stdout.bytes().toString("binary")).not.toContain("\x1b]8;id=")
   } finally {

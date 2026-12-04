@@ -11,8 +11,8 @@ import {
   underline,
   italic,
   type KeyEvent,
-} from "@opentui/core"
-import { ScrollBoxRenderable } from "@opentui/core"
+} from "@clawtui/core"
+import { ScrollBoxRenderable } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let scrollBox: ScrollBoxRenderable | null = null

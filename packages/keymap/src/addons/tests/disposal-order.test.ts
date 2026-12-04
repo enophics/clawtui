@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { TextareaRenderable } from "@opentui/core"
-import { createTestRenderer, type TestRenderer } from "@opentui/core/testing"
+import { TextareaRenderable } from "@clawtui/core"
+import { createTestRenderer, type TestRenderer } from "@clawtui/core/testing"
 import {
   registerAliasesField,
   registerBackspacePopsPendingSequence,
@@ -15,16 +15,16 @@ import {
   registerMetadataFields,
   registerTimedLeader,
   registerUnresolvedCommandWarnings,
-} from "@opentui/keymap/addons"
-import { registerBaseLayoutFallback, registerManagedTextareaLayer } from "@opentui/keymap/addons/opentui"
-import { Keymap } from "@opentui/keymap"
-import { createDefaultOpenTuiKeymap, createOpenTuiKeymapHost } from "@opentui/keymap/opentui"
+} from "@clawtui/keymap/addons"
+import { registerBaseLayoutFallback, registerManagedTextareaLayer } from "@clawtui/keymap/addons/clawtui"
+import { Keymap } from "@clawtui/keymap"
+import { createDefaultClawTuiKeymap, createClawTuiKeymapHost } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
 
 const diagnostics = createDiagnosticHarness()
 
-function createDiagnosticsOpenTuiKeymap(renderer: TestRenderer) {
-  return new Keymap(createOpenTuiKeymapHost(renderer))
+function createDiagnosticsClawTuiKeymap(renderer: TestRenderer) {
+  return new Keymap(createClawTuiKeymapHost(renderer))
 }
 
 function permutations<T>(items: readonly T[]): T[][] {
@@ -48,7 +48,7 @@ function permutations<T>(items: readonly T[]): T[][] {
   return result
 }
 
-function assertLiveEngine(renderer: TestRenderer, keymap: ReturnType<typeof createDefaultOpenTuiKeymap>): void {
+function assertLiveEngine(renderer: TestRenderer, keymap: ReturnType<typeof createDefaultClawTuiKeymap>): void {
   expect(renderer.isDestroyed).toBe(false)
   expect(() => keymap.getCommands()).not.toThrow()
   expect(() => keymap.getActiveKeys({ includeMetadata: true })).not.toThrow()
@@ -56,7 +56,7 @@ function assertLiveEngine(renderer: TestRenderer, keymap: ReturnType<typeof crea
   expect(() => keymap.runCommand(":write")).not.toThrow()
 }
 
-function assertExpectedTeardownDiagnostics(keymap: ReturnType<typeof createDefaultOpenTuiKeymap>): void {
+function assertExpectedTeardownDiagnostics(keymap: ReturnType<typeof createDefaultClawTuiKeymap>): void {
   const capture = diagnostics.captureDiagnostics(keymap)
   const { warnings } = capture.takeWarnings()
   expect(
@@ -73,7 +73,7 @@ function assertExpectedTeardownDiagnostics(keymap: ReturnType<typeof createDefau
 async function createStatefulAddonScenario() {
   const testSetup = await createTestRenderer({ width: 60, height: 12, kittyKeyboard: true })
   const { renderer, mockInput } = testSetup
-  const keymap = diagnostics.trackKeymap(createDefaultOpenTuiKeymap(renderer))
+  const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
   const capture = diagnostics.captureDiagnostics(keymap)
   const editor = new TextareaRenderable(renderer, {
     width: 24,
@@ -137,7 +137,7 @@ async function createStatefulAddonScenario() {
 async function createHookScenario() {
   const testSetup = await createTestRenderer({ width: 40, height: 10 })
   const { renderer, mockInput } = testSetup
-  const keymap = diagnostics.trackKeymap(createDefaultOpenTuiKeymap(renderer))
+  const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
   const capture = diagnostics.captureDiagnostics(keymap)
 
   const offWarning = keymap.on("warning", () => {})
@@ -183,7 +183,7 @@ async function createHookScenario() {
 async function createInfrastructureScenario() {
   const testSetup = await createTestRenderer({ width: 40, height: 10 })
   const { renderer, mockInput } = testSetup
-  const keymap = diagnostics.trackKeymap(createDiagnosticsOpenTuiKeymap(renderer))
+  const keymap = diagnostics.trackKeymap(createDiagnosticsClawTuiKeymap(renderer))
   const capture = diagnostics.captureDiagnostics(keymap)
 
   const offDefaultKeys = registerDefaultKeys(keymap)
@@ -255,7 +255,7 @@ describe("addon teardown order", () => {
   test("singleton builtin addons are idempotent and reference counted", async () => {
     const testSetup = await createTestRenderer({ width: 40, height: 10 })
     const { renderer, mockInput } = testSetup
-    const keymap = diagnostics.trackKeymap(createDiagnosticsOpenTuiKeymap(renderer))
+    const keymap = diagnostics.trackKeymap(createDiagnosticsClawTuiKeymap(renderer))
     const capture = diagnostics.captureDiagnostics(keymap)
     const installSingletons = () => [
       registerDefaultKeys(keymap),

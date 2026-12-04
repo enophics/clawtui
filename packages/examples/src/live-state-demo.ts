@@ -15,8 +15,8 @@ import {
   blue,
   fg,
   parseColor,
-} from "@opentui/core"
-import type { BoxOptions } from "@opentui/core"
+} from "@clawtui/core"
+import type { BoxOptions } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let mainGroup: BoxRenderable | null = null

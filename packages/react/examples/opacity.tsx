@@ -1,5 +1,5 @@
-import { createCliRenderer } from "@opentui/core"
-import { createRoot, useKeyboard } from "@opentui/react"
+import { createCliRenderer } from "@clawtui/core"
+import { createRoot, useKeyboard } from "@clawtui/react"
 import { useState, useEffect } from "react"
 
 export default function App() {

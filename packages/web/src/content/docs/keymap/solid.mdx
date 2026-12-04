@@ -1,16 +1,16 @@
 ---
 title: Solid keymap integration
-description: Register OpenTUI key bindings and read Keymap state from Solid
+description: Register ClawTUI key bindings and read Keymap state from Solid
 ---
 
 # Solid keymap integration
 
-`@opentui/keymap/solid` puts a pre-created OpenTUI keymap in Solid context and connects keymap state to Solid signals.
+`@clawtui/keymap/solid` puts a pre-created ClawTUI keymap in Solid context and connects keymap state to Solid signals.
 
-These bindings require `Keymap<Renderable, KeyEvent>` from `@opentui/keymap/opentui`.
+These bindings require `Keymap<Renderable, KeyEvent>` from `@clawtui/keymap/clawtui`.
 They do not create or wrap the HTML adapter for browser Solid apps.
 
-Read [Solid bindings](/docs/bindings/solid) for OpenTUI Solid setup.
+Read [Solid bindings](/docs/bindings/solid) for ClawTUI Solid setup.
 Read [Keymap hosts](/docs/keymap/hosts) for keymap construction.
 
 ## Exports
@@ -19,7 +19,7 @@ The entry point exports these runtime values:
 
 | Export                                            | Purpose                                          |
 | ------------------------------------------------- | ------------------------------------------------ |
-| `KeymapProvider`                                  | Put an existing OpenTUI keymap in Solid context. |
+| `KeymapProvider`                                  | Put an existing ClawTUI keymap in Solid context. |
 | `useKeymap()`                                     | Read that keymap.                                |
 | `useKeymapSelector(selector)`                     | Derive an accessor from keymap state.            |
 | `useBindings(createLayer)`                        | Register a layer for the current reactive scope. |
@@ -36,13 +36,13 @@ It also exports these types:
 ## Basic setup
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
-import { KeymapProvider, useBindings } from "@opentui/keymap/solid"
-import { render } from "@opentui/solid"
+import { createCliRenderer } from "@clawtui/core"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { KeymapProvider, useBindings } from "@clawtui/keymap/solid"
+import { render } from "@clawtui/solid"
 
 const renderer = await createCliRenderer()
-const keymap = createDefaultOpenTuiKeymap(renderer)
+const keymap = createDefaultClawTuiKeymap(renderer)
 
 function App() {
   useBindings(() => ({
@@ -70,7 +70,7 @@ await render(
 )
 ```
 
-The default OpenTUI factory installs the parser and standard field addons.
+The default ClawTUI factory installs the parser and standard field addons.
 The provider does not add features and does not own renderer cleanup.
 
 ## Provider behavior
@@ -173,13 +173,13 @@ Disposing the keymap layer disposes that root and stops signal updates.
 
 ## Test the integration
 
-Use `createTestRenderer()` for framework rendering and input. Create the OpenTUI keymap from its renderer, then render
+Use `createTestRenderer()` for framework rendering and input. Create the ClawTUI keymap from its renderer, then render
 the provider and drive `mockInput`.
 
-Use `@opentui/keymap/testing` for host-independent addon tests.
+Use `@clawtui/keymap/testing` for host-independent addon tests.
 See [Testing](/docs/core-concepts/testing) for renderer cleanup and input helpers.
 
-Complete example: [Solid keymap](https://github.com/enophics/opentui/blob/main/packages/solid/examples/components/keymap-demo.tsx)
+Complete example: [Solid keymap](https://github.com/enophics/clawtui/blob/main/packages/solid/examples/components/keymap-demo.tsx)
 
 ## Related pages
 

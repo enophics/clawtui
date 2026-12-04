@@ -1,16 +1,16 @@
 ---
 title: React keymap integration
-description: Register OpenTUI key bindings and read Keymap state from React
+description: Register ClawTUI key bindings and read Keymap state from React
 ---
 
 # React keymap integration
 
-`@opentui/keymap/react` puts a pre-created OpenTUI keymap in React context and connects keymap state to React renders.
+`@clawtui/keymap/react` puts a pre-created ClawTUI keymap in React context and connects keymap state to React renders.
 
-These bindings require `Keymap<Renderable, KeyEvent>` from `@opentui/keymap/opentui`.
+These bindings require `Keymap<Renderable, KeyEvent>` from `@clawtui/keymap/clawtui`.
 They do not create or wrap the HTML adapter for browser React apps.
 
-Read [React bindings](/docs/bindings/react) for OpenTUI React setup.
+Read [React bindings](/docs/bindings/react) for ClawTUI React setup.
 Read [Keymap hosts](/docs/keymap/hosts) for keymap construction.
 
 ## Exports
@@ -19,7 +19,7 @@ The entry point exports these runtime values:
 
 | Export                                                         | Purpose                                                       |
 | -------------------------------------------------------------- | ------------------------------------------------------------- |
-| `KeymapProvider`                                               | Put an existing OpenTUI keymap in React context.              |
+| `KeymapProvider`                                               | Put an existing ClawTUI keymap in React context.              |
 | `useKeymap()`                                                  | Read that keymap.                                             |
 | `useActiveKeys(options?)`                                      | Read active press keys and update on keymap state changes.    |
 | `usePendingSequence()`                                         | Read the pending sequence and update on keymap state changes. |
@@ -37,15 +37,15 @@ It also exports these types:
 ## Basic setup
 
 ```tsx
-/** @jsxImportSource @opentui/react */
+/** @jsxImportSource @clawtui/react */
 
-import { createCliRenderer } from "@opentui/core"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
-import { KeymapProvider, useBindings } from "@opentui/keymap/react"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@clawtui/core"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { KeymapProvider, useBindings } from "@clawtui/keymap/react"
+import { createRoot } from "@clawtui/react"
 
 const renderer = await createCliRenderer()
-const keymap = createDefaultOpenTuiKeymap(renderer)
+const keymap = createDefaultClawTuiKeymap(renderer)
 
 function App() {
   useBindings(() => ({
@@ -70,7 +70,7 @@ createRoot(renderer).render(
 )
 ```
 
-The default OpenTUI factory installs the parser and standard field addons.
+The default ClawTUI factory installs the parser and standard field addons.
 The provider does not add features and does not own renderer cleanup.
 
 ## Provider behavior
@@ -172,13 +172,13 @@ function.
 
 ## Test the integration
 
-Use `createTestRenderer()` for framework rendering and input. Create the OpenTUI keymap from its renderer, then render
+Use `createTestRenderer()` for framework rendering and input. Create the ClawTUI keymap from its renderer, then render
 the provider and drive `mockInput`.
 
-Use `@opentui/keymap/testing` for host-independent addon tests.
+Use `@clawtui/keymap/testing` for host-independent addon tests.
 See [Testing](/docs/core-concepts/testing) for renderer cleanup and input helpers.
 
-Complete example: [React keymap](https://github.com/enophics/opentui/blob/main/packages/react/examples/keymap.tsx)
+Complete example: [React keymap](https://github.com/enophics/clawtui/blob/main/packages/react/examples/keymap.tsx)
 
 ## Related pages
 

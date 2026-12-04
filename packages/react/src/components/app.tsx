@@ -1,4 +1,4 @@
-import type { CliRenderer, KeyHandler } from "@opentui/core"
+import type { CliRenderer, KeyHandler } from "@clawtui/core"
 import { createContext, useContext } from "react"
 
 interface AppContext {

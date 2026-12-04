@@ -89,7 +89,7 @@ pub const Osc52Support = enum(u8) {
     unsupported,
 };
 
-const NOTIFICATION_QUERY_ID = "opentui-notifications";
+const NOTIFICATION_QUERY_ID = "clawtui-notifications";
 pub const SCREEN_PASSTHROUGH_CHUNK_SIZE = 252;
 pub const CLIPBOARD_PAYLOAD_SIZE_MAX = std.math.maxInt(u32);
 const OSC52_FRAMING_SIZE = "\x1b]52;c;".len + "\x1b\\".len;
@@ -103,7 +103,7 @@ pub const MouseLevel = enum {
     pixels, // pixel coordinates
 };
 
-/// Ordinals are opentui.h's OT_CURSOR_STYLE_* values.
+/// Ordinals are clawtui.h's OT_CURSOR_STYLE_* values.
 pub const CursorStyle = enum {
     block,
     line,
@@ -112,7 +112,7 @@ pub const CursorStyle = enum {
 
     comptime {
         for (.{ .{ .block, api.OT_CURSOR_STYLE_BLOCK }, .{ .line, api.OT_CURSOR_STYLE_LINE }, .{ .underline, api.OT_CURSOR_STYLE_UNDERLINE }, .{ .default, api.OT_CURSOR_STYLE_DEFAULT } }) |pair|
-            if (@backingInt(@as(CursorStyle, pair[0])) != pair[1]) @compileError("CursorStyle differs from opentui.h");
+            if (@backingInt(@as(CursorStyle, pair[0])) != pair[1]) @compileError("CursorStyle differs from clawtui.h");
     }
 };
 
@@ -199,7 +199,7 @@ pub const ClipboardTarget = enum(u8) {
 };
 
 pub const Options = struct {
-    // Kitty keyboard protocol flags (progressive enhancement), opentui.h's OT_KITTY_KEYBOARD_*:
+    // Kitty keyboard protocol flags (progressive enhancement), clawtui.h's OT_KITTY_KEYBOARD_*:
     // See: https://sw.kovidgoyal.net/kitty/keyboard-protocol/#progressive-enhancement
     // Add EVENT_TYPES for key release detection.
     kitty_keyboard_flags: u8 = api.OT_KITTY_KEYBOARD_DISAMBIGUATE | api.OT_KITTY_KEYBOARD_ALTERNATE_KEYS,
@@ -1278,7 +1278,7 @@ fn applyKnownGraphicsIdentity(self: *Terminal) void {
 /// What a terminal's identity says about its widths, before or beside its DECRPM 2027 reply.
 const WidthIdentity = enum { unknown, wcwidth, graphemes, ghostty };
 
-/// Chooses the width method from the strongest evidence: an OPENTUI_FORCE_* variable (applied over
+/// Chooses the width method from the strongest evidence: an CLAWTUI_FORCE_* variable (applied over
 /// SSH too: it configures the app, not the terminal), the multiplexer that draws the cells, the
 /// DECRPM 2027 reply, then the terminal's identity.
 fn selectWidthMethod(self: *Terminal) WidthMethod {
@@ -1720,7 +1720,7 @@ pub fn writeNotification(self: *Terminal, allocator: std.mem.Allocator, tty: any
     switch (self.notification_protocol) {
         .none => return false,
         .osc99 => {
-            const id = try std.fmt.allocPrint(allocator, "opentui-{d}", .{self.notification_id_counter});
+            const id = try std.fmt.allocPrint(allocator, "clawtui-{d}", .{self.notification_id_counter});
             defer allocator.free(id);
 
             if (notification_title.len > 0) try writeOsc99Payload(allocator, writer, id, "title", notification_title, false, end);

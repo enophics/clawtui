@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import { createTimeline, type Timeline } from "@opentui/core"
-import { ManualClock } from "@opentui/core/testing"
+import { createTimeline, type Timeline } from "@clawtui/core"
+import { ManualClock } from "@clawtui/core/testing"
 import { createSignal } from "solid-js"
 import { onAnimationTick, testRender, useTimeline } from "../index.js"
 

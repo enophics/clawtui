@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer"
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { BoxRenderable, KeyEvent, type Renderable } from "@opentui/core"
-import { createTestRenderer, setRendererCapabilities, type MockInput, type TestRenderer } from "@opentui/core/testing"
+import { BoxRenderable, KeyEvent, type Renderable } from "@clawtui/core"
+import { createTestRenderer, setRendererCapabilities, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import * as addons from "../addons/index.js"
 import {
   stringifyKeySequence,
@@ -15,9 +15,9 @@ import {
   type ReactiveMatcher,
   type WarningEvent,
 } from "../index.js"
-import { createDefaultOpenTuiKeymap, createOpenTuiKeymap } from "../opentui.js"
+import { createDefaultClawTuiKeymap, createClawTuiKeymap } from "../clawtui.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type OpenTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput
@@ -49,14 +49,14 @@ describe("keymap: core and commands", () => {
     renderer?.destroy()
     diagnostics.assertNoUnhandledDiagnostics()
   })
-  test("createOpenTuiKeymap returns a fresh keymap for each call", () => {
+  test("createClawTuiKeymap returns a fresh keymap for each call", () => {
     const first = createBareKeymap(renderer)
     const second = createBareKeymap(renderer)
 
     expect(first).not.toBe(second)
   })
 
-  test("OpenTUI host exposes platform and modifier metadata", () => {
+  test("ClawTUI host exposes platform and modifier metadata", () => {
     const keymap = createBareKeymap(renderer)
     const platform =
       process.platform === "darwin"
@@ -80,7 +80,7 @@ describe("keymap: core and commands", () => {
     })
   })
 
-  test("OpenTUI host marks super and hyper supported when terminal capabilities report Kitty keyboard", () => {
+  test("ClawTUI host marks super and hyper supported when terminal capabilities report Kitty keyboard", () => {
     setRendererCapabilities(renderer, { kitty_keyboard: true })
     const keymap = createBareKeymap(renderer)
 
@@ -89,13 +89,13 @@ describe("keymap: core and commands", () => {
   })
 
   test("throws when requesting a keymap for a destroyed renderer", () => {
-    createOpenTuiKeymap(renderer)
+    createClawTuiKeymap(renderer)
     renderer.destroy()
 
-    expect(() => createOpenTuiKeymap(renderer)).toThrow("Cannot create a keymap for a destroyed renderer")
+    expect(() => createClawTuiKeymap(renderer)).toThrow("Cannot create a keymap for a destroyed renderer")
   })
 
-  test("createOpenTuiKeymap stays bare until addons are installed", () => {
+  test("createClawTuiKeymap stays bare until addons are installed", () => {
     const keymap = createBareKeymap(renderer)
     const { takeErrors } = captureDiagnostics(keymap)
     const calls: string[] = []
@@ -131,7 +131,7 @@ describe("keymap: core and commands", () => {
     expect(calls).toEqual(["noop"])
   })
 
-  test("createDefaultOpenTuiKeymap installs metadata and enabled fields", () => {
+  test("createDefaultClawTuiKeymap installs metadata and enabled fields", () => {
     const keymap = getKeymap(renderer)
     const { warnings } = captureDiagnostics(keymap)
 

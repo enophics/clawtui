@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { BoxRenderable, TextareaRenderable, type Renderable } from "@opentui/core"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
-import { registerExCommands, registerLeader } from "@opentui/keymap/addons"
-import { registerManagedTextareaLayer } from "@opentui/keymap/addons/opentui"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import { BoxRenderable, TextareaRenderable, type Renderable } from "@clawtui/core"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
+import { registerExCommands, registerLeader } from "@clawtui/keymap/addons"
+import { registerManagedTextareaLayer } from "@clawtui/keymap/addons/clawtui"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
@@ -32,7 +32,7 @@ describe("keymap addon composition", () => {
   })
 
   test("leader, ex commands, managed textareas, passthrough typing, and focus traversal compose together", () => {
-    const keymap = diagnostics.trackKeymap(createDefaultOpenTuiKeymap(renderer))
+    const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
     const alpha = createFocusableBox("alpha")
     const beta = createFocusableBox("beta")
     const notes = new TextareaRenderable(renderer, {

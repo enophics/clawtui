@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer"
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { BoxRenderable, KeyEvent, type Renderable } from "@opentui/core"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
+import { BoxRenderable, KeyEvent, type Renderable } from "@clawtui/core"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import * as addons from "../addons/index.js"
 import {
   stringifyKeySequence,
@@ -15,10 +15,10 @@ import {
   type ReactiveMatcher,
   type WarningEvent,
 } from "../index.js"
-import { createDefaultOpenTuiKeymap, createOpenTuiKeymap } from "../opentui.js"
+import { createDefaultClawTuiKeymap, createClawTuiKeymap } from "../clawtui.js"
 import { getGraphSnapshot } from "../extras/graph.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type OpenTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput
@@ -529,7 +529,7 @@ describe("keymap: diagnostics and analyzers", () => {
   })
 
   test("falls back to console.warn when no warning listener is registered", () => {
-    const keymap = createDefaultOpenTuiKeymap(renderer)
+    const keymap = createDefaultClawTuiKeymap(renderer)
     const originalWarn = console.warn
     const warnings: unknown[][] = []
     console.warn = (...args: unknown[]) => {
@@ -549,7 +549,7 @@ describe("keymap: diagnostics and analyzers", () => {
   })
 
   test("falls back to console.error when no error listener is registered", () => {
-    const keymap = createDefaultOpenTuiKeymap(renderer)
+    const keymap = createDefaultClawTuiKeymap(renderer)
     const originalError = console.error
     const errors: unknown[][] = []
     console.error = (...args: unknown[]) => {
@@ -569,7 +569,7 @@ describe("keymap: diagnostics and analyzers", () => {
   })
 
   test("falls back to console.error with cause when no error listener is registered", () => {
-    const keymap = createDefaultOpenTuiKeymap(renderer)
+    const keymap = createDefaultClawTuiKeymap(renderer)
     const cause = new Error("filter boom")
     const originalError = console.error
     const errors: unknown[][] = []

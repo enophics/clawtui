@@ -1,9 +1,9 @@
 import { afterEach, expect, it, spyOn } from "bun:test"
-import { SlotTree, type SlotClaim } from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+import { SlotTree, type SlotClaim } from "@clawtui/core"
+import { createTestRenderer } from "@clawtui/core/testing"
 import { act, useEffect, type ReactNode } from "react"
 // The package entry, so the components share the app's react and their error boundaries catch.
-import { createTreeSlot } from "@opentui/react"
+import { createTreeSlot } from "@clawtui/react"
 import { createRoot, type Root } from "../src/reconciler/renderer.js"
 
 type Slots = { footer: { user: string }; "footer.status": {}; other: {} }

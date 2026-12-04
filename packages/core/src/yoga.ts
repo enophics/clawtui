@@ -458,7 +458,7 @@ export class Node {
     return Node.fromPointer(config.renderLib.yogaNodeCreateWithConfig(config.ptr), config.renderLib)
   }
 
-  static createForOpenTUI(): Node {
+  static createForClawTUI(): Node {
     const renderLib = resolveRenderLib()
     return Node.fromPointer(renderLib.yogaNodeCreateForOpenTUI(), renderLib)
   }

@@ -1,6 +1,6 @@
 // Benchmark Runner CLI
 //
-// This is the main entry point for running performance benchmarks for opentui core components.
+// This is the main entry point for running performance benchmarks for clawtui core components.
 //
 // Usage:
 //   zig build bench              - Run all benchmarks
@@ -68,9 +68,9 @@ const renderer_output_bench = @import("bench/renderer-output_bench.zig");
 const scene_frame_bench = @import("bench/scene-frame_bench.zig");
 
 // Only the names of these three are used here; `bench-isolated.zig` compiles their code as its own unit.
-extern fn opentui_bench_renderer_image(bool, bool, [*]const u8, usize) callconv(.c) bench_utils.UnitStatus;
-extern fn opentui_bench_buffer_cell_drawing(bool, bool, [*]const u8, usize) callconv(.c) bench_utils.UnitStatus;
-extern fn opentui_bench_buffer_image_overlap(bool, bool, [*]const u8, usize) callconv(.c) bench_utils.UnitStatus;
+extern fn clawtui_bench_renderer_image(bool, bool, [*]const u8, usize) callconv(.c) bench_utils.UnitStatus;
+extern fn clawtui_bench_buffer_cell_drawing(bool, bool, [*]const u8, usize) callconv(.c) bench_utils.UnitStatus;
+extern fn clawtui_bench_buffer_image_overlap(bool, bool, [*]const u8, usize) callconv(.c) bench_utils.UnitStatus;
 
 const BenchModule = struct {
     name: []const u8,
@@ -120,10 +120,10 @@ pub fn main(init: std.process.Init) !void {
         .{ .name = text_chunk_render_clusters_bench.benchName, .run = text_chunk_render_clusters_bench.run },
         .{ .name = editor_view_bench.benchName, .run = editor_view_bench.run },
         .{ .name = terminal_image_bench.benchName, .run = terminal_image_bench.run },
-        .{ .name = renderer_image_bench.benchName, .unit = opentui_bench_renderer_image },
-        .{ .name = buffer_cell_drawing_bench.benchName, .unit = opentui_bench_buffer_cell_drawing },
+        .{ .name = renderer_image_bench.benchName, .unit = clawtui_bench_renderer_image },
+        .{ .name = buffer_cell_drawing_bench.benchName, .unit = clawtui_bench_buffer_cell_drawing },
         .{ .name = renderer_overhead_bench.benchName, .run = renderer_overhead_bench.run },
-        .{ .name = buffer_image_overlap_bench.benchName, .unit = opentui_bench_buffer_image_overlap },
+        .{ .name = buffer_image_overlap_bench.benchName, .unit = clawtui_bench_buffer_image_overlap },
         .{ .name = image_operations_bench.benchName, .run = image_operations_bench.run },
         .{ .name = renderer_output_bench.benchName, .run = renderer_output_bench.run },
         .{ .name = scene_frame_bench.benchName, .run = scene_frame_bench.run },

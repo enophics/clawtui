@@ -1,0 +1,49 @@
+---
+id: clawtui-solid
+name: ClawTUI Solid
+summary: Solid renderer for building terminal user interfaces with ClawTUI Core.
+kind: renderer
+official: true
+source:
+  url: https://github.com/enophics/clawtui
+  directory: packages/solid
+surfaces:
+  - name: Solid
+    language: typescript
+    import: "@clawtui/solid"
+    docs: /docs/bindings/solid
+  - name: Components
+    language: typescript
+    import: "@clawtui/solid/components"
+distributions:
+  - type: npm
+    identifier: "@clawtui/solid"
+    install: bun add @clawtui/solid solid-js@^1.9
+links:
+  docs: /docs/bindings/solid
+categories:
+  - frameworks
+  - rendering
+---
+
+`@clawtui/solid` is a Solid renderer for ClawTUI. It supports Solid 1.x from `solid-js` 1.9.12 (`^1.9.12`).
+Use the latest 1.9.x release.
+
+Solid components run once. Signals update renderable properties without a virtual DOM.
+
+```tsx
+import { createCliRenderer } from "@clawtui/core"
+import { render } from "@clawtui/solid"
+
+const renderer = await createCliRenderer({ exitOnCtrlC: true })
+
+await render(() => <text>Hello, Solid!</text>, renderer)
+```
+
+`render()` adopts this renderer. The code that creates the renderer owns `renderer.destroy()`.
+
+Bun can transform Solid TSX through the package preload. Node.js requires compiled Solid TSX.
+
+Read the [Solid bindings](/docs/bindings/solid), [components overview](/docs/components),
+[runtime and platform support](/docs/getting-started/runtime-support), and
+[package entry points](/docs/reference/package-entrypoints).

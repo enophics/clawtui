@@ -151,7 +151,7 @@ describe("native handles", () => {
     }
   })
 
-  // OpenTUI 0.5 factories took no owner. Code built against 0.5 must learn what to pass.
+  // ClawTUI 0.5 factories took no owner. Code built against 0.5 must learn what to pass.
   test.each([
     ["SyntaxStyle.create()", () => (SyntaxStyle.create as Function)()],
     ["SyntaxStyle.fromStyles(styles)", () => (SyntaxStyle.fromStyles as Function)({})],
@@ -335,7 +335,7 @@ describe("native handles", () => {
 
   test("render library path cannot change after native use", () => {
     resolveRenderLib()
-    expect(() => setRenderLibPath("/tmp/opentui-unused-native-library.so")).toThrow(
+    expect(() => setRenderLibPath("/tmp/clawtui-unused-native-library.so")).toThrow(
       "setRenderLibPath() must be called before resolveRenderLib()",
     )
   })
@@ -375,7 +375,7 @@ describe("context diagnostics", () => {
 
   test("errors and warnings reach their console methods until a console handler destroys the Context", () => {
     const lib = resolveRenderLib()
-    const symbols = (lib as unknown as { opentui: { symbols: Record<string, unknown> } }).opentui.symbols
+    const symbols = (lib as unknown as { clawtui: { symbols: Record<string, unknown> } }).clawtui.symbols
     const context = lib.createContext({ objectCapacity: 1, renderCellsMax: 1 })
     const record = nativeLayouts.ot_diagnostic
     const fields = nativeLayouts.ot_diagnostic_drain.fields

@@ -4,13 +4,13 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "jsxImportSource": "@opentui/react",
+    "jsxImportSource": "@clawtui/react",
     "baseUrl": ".",
     "paths": {
-      "@opentui/core": ["../core/dist"],
-      "@opentui/core/*": ["../core/dist/*"],
-      "@opentui/react": ["../react/dist"],
-      "@opentui/react/*": ["../react/dist/*"]
+      "@clawtui/core": ["../core/dist"],
+      "@clawtui/core/*": ["../core/dist/*"],
+      "@clawtui/react": ["../react/dist"],
+      "@clawtui/react/*": ["../react/dist/*"]
     }
   },
   "include": ["examples/react.tsx", "src/**/*.ts"],

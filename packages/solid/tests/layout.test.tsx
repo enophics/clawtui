@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeEach, afterEach } from "bun:test"
-import { ASCIIFontRenderable, EditBufferRenderable, RGBA, SyntaxStyle } from "@opentui/core"
-import { MockTreeSitterClient } from "@opentui/core/testing"
+import { ASCIIFontRenderable, EditBufferRenderable, RGBA, SyntaxStyle } from "@clawtui/core"
+import { MockTreeSitterClient } from "@clawtui/core/testing"
 import { testRender, useRenderer } from "../index.js"
 import { createSignal, Show } from "solid-js"
 

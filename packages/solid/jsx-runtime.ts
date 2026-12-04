@@ -1,4 +1,4 @@
-import { createComponent, createElement, spread } from "@opentui/solid"
+import { createComponent, createElement, spread } from "@clawtui/solid"
 import type {
   AsciiFontProps,
   BoxProps,
@@ -7,7 +7,7 @@ import type {
   InputProps,
   LinkProps,
   MarkdownProps,
-  OpenTUIComponents,
+  ClawTUIComponents,
   ScrollBoxProps,
   SelectProps,
   SpanProps,
@@ -67,7 +67,7 @@ export function Fragment(props: { children?: unknown }): unknown {
 export namespace JSX {
   export type Element = SolidJSX.Element
 
-  export interface IntrinsicElements extends ExtendedIntrinsicElements<OpenTUIComponents> {
+  export interface IntrinsicElements extends ExtendedIntrinsicElements<ClawTUIComponents> {
     box: BoxProps
     text: TextProps
     span: SpanProps

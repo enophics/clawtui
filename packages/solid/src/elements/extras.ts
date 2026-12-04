@@ -1,4 +1,4 @@
-import { Renderable } from "@opentui/core"
+import { Renderable } from "@clawtui/core"
 import { createEffect, createMemo, getOwner, onCleanup, runWithOwner, splitProps, untrack } from "solid-js"
 import {
   createSlotNode,

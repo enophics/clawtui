@@ -1,8 +1,8 @@
-import { registerDefaultKeys } from "@opentui/keymap/addons"
-import { commandBindings } from "@opentui/keymap/extras"
-import { useKeymapSelector } from "@opentui/keymap/solid"
-import { stringifyKeyStroke } from "@opentui/keymap"
-import { ThreeRenderable } from "@opentui/three"
+import { registerDefaultKeys } from "@clawtui/keymap/addons"
+import { commandBindings } from "@clawtui/keymap/extras"
+import { useKeymapSelector } from "@clawtui/keymap/solid"
+import { stringifyKeyStroke } from "@clawtui/keymap"
+import { ThreeRenderable } from "@clawtui/three"
 import { createSignal } from "solid-js"
 
 type FixtureState = typeof globalThis & {

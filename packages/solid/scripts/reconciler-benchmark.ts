@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
-import { BoxRenderable, ImageRenderable } from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+import { BoxRenderable, ImageRenderable } from "@clawtui/core"
+import { createTestRenderer } from "@clawtui/core/testing"
 import { setProp } from "../src/reconciler.js"
 
 interface Scenario {

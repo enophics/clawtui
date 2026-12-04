@@ -8,9 +8,9 @@ import {
   TextRenderable,
   createCoreSlotRegistry,
   registerCorePlugin,
-} from "@opentui/core"
-import type { TestRendererSetup } from "@opentui/core/testing"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+} from "@clawtui/core"
+import type { TestRendererSetup } from "@clawtui/core/testing"
+import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
 import type { DocVisualFixture } from "./shared"
 
 const foreground = RGBA.defaultForeground()
@@ -222,7 +222,7 @@ export const scrollingVisuals: DocVisualFixture[] = [
     width: 18,
     height: 2,
     render({ renderer }) {
-      const keymap = createDefaultOpenTuiKeymap(renderer)
+      const keymap = createDefaultClawTuiKeymap(renderer)
 
       keymap.registerLayer({
         commands: [

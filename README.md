@@ -1,16 +1,16 @@
 <p align="center">
-  <a href="https://opentui.com">
-    <img alt="OpenTUI logo" src="https://opentui.com/opentui-logo-auto.svg" width="270" />
+  <a href="https://github.com/enophics/clawtui">
+    <img alt="ClawTUI logo" src="https://clawtui.com/clawtui-logo-auto.svg" width="270" />
   </a>
 </p>
 
 <div align="center">
-    <a href="https://www.npmjs.com/package/@opentui/core"><img alt="npm version" src="https://img.shields.io/npm/v/@opentui/core?style=flat-square" /></a>
-    <a href="https://github.com/enophics/opentui/actions/workflows/build-core.yml"><img alt="Core build status" src="https://img.shields.io/github/actions/workflow/status/enophics/opentui/build-core.yml?style=flat-square&branch=main" /></a>
+    <a href="https://www.npmjs.com/package/@clawtui/core"><img alt="npm version" src="https://img.shields.io/npm/v/@clawtui/core?style=flat-square" /></a>
+    <a href="https://github.com/enophics/clawtui/actions/workflows/build-core.yml"><img alt="Core build status" src="https://img.shields.io/github/actions/workflow/status/enophics/clawtui/build-core.yml?style=flat-square&branch=main" /></a>
     <a href="https://claw.sc"><picture><source media="(prefers-color-scheme: dark)" srcset="https://claw.sc/brand/badges/claw-built-with-g-dark-20.svg"><img alt="Built with Claw" src="https://claw.sc/brand/badges/claw-built-with-g-light-20.svg" height="20" /></picture></a>
 </div>
 
-OpenTUI is a library to build terminal user interfaces.
+ClawTUI is a library to build terminal user interfaces.
 
 - It is written in Zig, with a C API.
 - You write Rust, TypeScript, React, or Solid.
@@ -18,40 +18,40 @@ OpenTUI is a library to build terminal user interfaces.
 - You add selects, inputs, and scroll boxes with keyboard and mouse controls.
 - You can play videos and sounds, show images, and render 3D graphics.
 
-Claw uses OpenTUI in production for millions of users.
+Claw uses ClawTUI in production for millions of users.
 
-[Website](https://opentui.com) | [Documentation](https://opentui.com/docs) | [Packages](https://opentui.com/packages)
+[Website](https://github.com/enophics/clawtui) | [Documentation](https://clawtui.com/docs) | [Packages](https://clawtui.com/packages)
 
 ## Packages
 
-- [`@opentui/core`](packages/core) - Native terminal UI library with TypeScript bindings.
-- [`@opentui/react`](packages/react) - React renderer for building terminal user interfaces with OpenTUI Core.
-- [`@opentui/solid`](packages/solid) - Solid renderer for building terminal user interfaces with OpenTUI Core.
-- [`@opentui/keymap`](packages/keymap) - Key binding and command routing library for terminal and browser applications.
-- [`@opentui/qrcode`](packages/qrcode) - QR code encoder and renderable with React and Solid surfaces.
-- [`@opentui/three`](packages/three) - Three.js WebGPU renderer for OpenTUI.
-- [`@opentui/ssh`](packages/ssh) - SSH server integration for OpenTUI applications.
+- [`@clawtui/core`](packages/core) - Native terminal UI library with TypeScript bindings.
+- [`@clawtui/react`](packages/react) - React renderer for building terminal user interfaces with ClawTUI Core.
+- [`@clawtui/solid`](packages/solid) - Solid renderer for building terminal user interfaces with ClawTUI Core.
+- [`@clawtui/keymap`](packages/keymap) - Key binding and command routing library for terminal and browser applications.
+- [`@clawtui/qrcode`](packages/qrcode) - QR code encoder and renderable with React and Solid surfaces.
+- [`@clawtui/three`](packages/three) - Three.js WebGPU renderer for ClawTUI.
+- [`@clawtui/ssh`](packages/ssh) - SSH server integration for ClawTUI applications.
 - [`packages/rust`](packages/rust) - Rust crates: a terminal UI framework on the native renderer, its C ABI bindings,
   and SSH serving. Depend on them through Git at a release tag and link that release's native archive; see the
-  [Rust guide](https://opentui.com/docs/bindings/rust).
+  [Rust guide](https://clawtui.com/docs/bindings/rust).
 
 **Private packages**
 
-- [`@opentui/native`](packages/native) - Private workspace with the Zig implementation, native tests, and benchmarks.
-- [`@opentui/examples`](packages/examples) - Private workspace with example applications and a standalone examples executable.
-- [`@opentui/web`](packages/web) - Private workspace with the documentation website and the AI agent skill.
+- [`@clawtui/native`](packages/native) - Private workspace with the Zig implementation, native tests, and benchmarks.
+- [`@clawtui/examples`](packages/examples) - Private workspace with example applications and a standalone examples executable.
+- [`@clawtui/web`](packages/web) - Private workspace with the documentation website and the AI agent skill.
 
 ## AI agent skill
 
-Install the OpenTUI documentation as a skill for your AI coding assistant with [`npx skills`](https://skills.sh):
+Install the ClawTUI documentation as a skill for your AI coding assistant with [`npx skills`](https://skills.sh):
 
 ```bash
-npx skills add https://opentui.com --skill opentui
+npx skills add https://github.com/enophics/clawtui --skill clawtui
 ```
 
 Add `-g` to install the skill globally. The skill matches the latest release, and `npx skills update` moves it to each
-new release. Install from `https://opentui.com/docs/next` to follow the main branch. A skill installed with
-`npx skills add enophics/opentui` follows the main branch; run the command above to switch it to releases.
+new release. Install from `https://clawtui.com/docs/next` to follow the main branch. A skill installed with
+`npx skills add enophics/clawtui` follows the main branch; run the command above to switch it to releases.
 
 ## Development
 
@@ -75,12 +75,12 @@ bun run lint
 ```
 
 To link the source packages into a Bun-managed project, install that project's dependencies, then run
-`./scripts/link-opentui-dev.sh /path/to/project` from the repository root. Add `--react` or `--solid` when needed.
+`./scripts/link-clawtui-dev.sh /path/to/project` from the repository root. Add `--react` or `--solid` when needed.
 
 ## Contributing
 
-OpenTUI is open for contributions.
+ClawTUI is open for contributions.
 
 ## License
 
-OpenTUI is licensed under the [MIT License](LICENSE).
+ClawTUI is licensed under the [MIT License](LICENSE).

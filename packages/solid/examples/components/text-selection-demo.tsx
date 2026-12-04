@@ -1,9 +1,9 @@
-import { Selection } from "@opentui/core"
-import { ConsolePosition } from "@opentui/core"
-import { render, useRenderer, useSelectionHandler, type TextProps } from "@opentui/solid"
+import { Selection } from "@clawtui/core"
+import { ConsolePosition } from "@clawtui/core"
+import { render, useRenderer, useSelectionHandler, type TextProps } from "@clawtui/solid"
 import { createEffect, createSignal, onCleanup, onMount } from "solid-js"
 
-const words = ["Hello", "World", "OpenTUI", "SolidJS", "ReactJS", "TypeScript", "JavaScript", "CSS", "HTML", "JSX"]
+const words = ["Hello", "World", "ClawTUI", "SolidJS", "ReactJS", "TypeScript", "JavaScript", "CSS", "HTML", "JSX"]
 
 export default function TextSelectionDemo() {
   const renderer = useRenderer()

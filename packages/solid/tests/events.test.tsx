@@ -1,10 +1,10 @@
 import { describe, expect, it, beforeEach, afterEach } from "bun:test"
 import { testRender } from "../index.js"
 import { createSignal } from "solid-js"
-import { decodePasteBytes } from "@opentui/core"
-import { createSpy } from "@opentui/core/testing"
+import { decodePasteBytes } from "@clawtui/core"
+import { createSpy } from "@clawtui/core/testing"
 import { onBlur, onFocus, usePaste, useKeyboard } from "../src/elements/hooks.js"
-import type { PasteEvent } from "@opentui/core"
+import type { PasteEvent } from "@clawtui/core"
 
 let testSetup: Awaited<ReturnType<typeof testRender>>
 

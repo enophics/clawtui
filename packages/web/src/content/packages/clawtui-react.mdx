@@ -1,0 +1,51 @@
+---
+id: clawtui-react
+name: ClawTUI React
+summary: React renderer for building terminal user interfaces with ClawTUI Core.
+kind: renderer
+official: true
+source:
+  url: https://github.com/enophics/clawtui
+  directory: packages/react
+surfaces:
+  - name: React
+    language: typescript
+    import: "@clawtui/react"
+    docs: /docs/bindings/react
+  - name: Test utilities
+    language: typescript
+    import: "@clawtui/react/test-utils"
+distributions:
+  - type: npm
+    identifier: "@clawtui/react"
+    install: bun add @clawtui/react react
+links:
+  docs: /docs/bindings/react
+categories:
+  - frameworks
+  - rendering
+---
+
+`@clawtui/react` is a React renderer for ClawTUI. It requires React `>=19.2.0`.
+
+```tsx
+import { createCliRenderer } from "@clawtui/core"
+import { createRoot } from "@clawtui/react"
+
+function App() {
+  return <text>Hello, world!</text>
+}
+
+const renderer = await createCliRenderer({ exitOnCtrlC: true })
+const root = createRoot(renderer)
+
+root.render(<App />)
+```
+
+`createRoot()` adopts the renderer. The code that creates the renderer owns `renderer.destroy()`.
+
+React hooks expose the renderer and terminal events through the React lifecycle.
+
+Read the [React bindings](/docs/bindings/react), [components overview](/docs/components),
+[runtime and platform support](/docs/getting-started/runtime-support), [testing](/docs/core-concepts/testing), and
+[package entry points](/docs/reference/package-entrypoints).

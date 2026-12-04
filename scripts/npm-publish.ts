@@ -27,7 +27,7 @@ interface PackageJson {
 
 export type PublishedState = "missing" | "identical" | "different"
 
-// npm served @opentui/three@0.5.15 25 minutes after `npm publish` succeeded.
+// npm served @clawtui/three@0.5.15 25 minutes after `npm publish` succeeded.
 const SERVED_TIMEOUT_MS = 30 * 60_000
 const SERVED_POLL_MS = 10_000
 
@@ -41,13 +41,13 @@ function releasePackage(directory: string, name: string, requiresCore?: boolean)
 
 // Release order. React and Solid come before qrcode and keymap, which list them as peers.
 export const RELEASE_PACKAGES: readonly ReleasePackage[] = [
-  releasePackage("core", "@opentui/core"),
-  releasePackage("react", "@opentui/react", true),
-  releasePackage("solid", "@opentui/solid", true),
-  releasePackage("three", "@opentui/three", true),
-  releasePackage("qrcode", "@opentui/qrcode", true),
-  releasePackage("keymap", "@opentui/keymap", true),
-  releasePackage("ssh", "@opentui/ssh"),
+  releasePackage("core", "@clawtui/core"),
+  releasePackage("react", "@clawtui/react", true),
+  releasePackage("solid", "@clawtui/solid", true),
+  releasePackage("three", "@clawtui/three", true),
+  releasePackage("qrcode", "@clawtui/qrcode", true),
+  releasePackage("keymap", "@clawtui/keymap", true),
+  releasePackage("ssh", "@clawtui/ssh"),
 ]
 
 export function readPackageJson(directory: string): PackageJson {

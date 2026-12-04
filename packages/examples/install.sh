@@ -1,10 +1,10 @@
 #!/bin/sh
 set -e
 
-# OpenTUI Examples Installation Script
-# Downloads and runs the latest opentui-examples binary
+# ClawTUI Examples Installation Script
+# Downloads and runs the latest clawtui-examples binary
 
-REPO="enophics/opentui"
+REPO="enophics/clawtui"
 GITHUB_API="https://api.github.com/repos/$REPO"
 
 RED='\033[0;31m'
@@ -39,8 +39,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-printf "${GREEN}OpenTUI Examples Installer${NC}\n"
-echo "Installing opentui-examples binary..."
+printf "${GREEN}ClawTUI Examples Installer${NC}\n"
+echo "Installing clawtui-examples binary..."
 echo ""
 
 # Detect platform
@@ -91,7 +91,7 @@ VERSION_NO_V="${VERSION#v}"
 printf "${BLUE}Version: $VERSION${NC}\n"
 
 # Construct download URL
-ASSET_NAME="opentui-examples-v${VERSION_NO_V}-${PLATFORM}.zip"
+ASSET_NAME="clawtui-examples-v${VERSION_NO_V}-${PLATFORM}.zip"
 DOWNLOAD_URL="https://github.com/$REPO/releases/download/${VERSION}/${ASSET_NAME}"
 
 echo "Download URL: $DOWNLOAD_URL"
@@ -118,26 +118,26 @@ fi
 
 # Make executable (if not on Windows)
 if [ "$OS" != "windows" ]; then
-  if [ -f "./opentui-examples" ]; then
-    chmod +x ./opentui-examples
-    EXEC_NAME="./opentui-examples"
-  elif [ -f "./opentui-examples.exe" ]; then
-    EXEC_NAME="./opentui-examples.exe"
+  if [ -f "./clawtui-examples" ]; then
+    chmod +x ./clawtui-examples
+    EXEC_NAME="./clawtui-examples"
+  elif [ -f "./clawtui-examples.exe" ]; then
+    EXEC_NAME="./clawtui-examples.exe"
   else
     printf "${RED}Error: Executable not found after extraction${NC}\n"
     ls -la
     exit 1
   fi
 else
-  EXEC_NAME="./opentui-examples.exe"
+  EXEC_NAME="./clawtui-examples.exe"
 fi
 
-printf "${GREEN}✓ OpenTUI Examples installed successfully!${NC}\n"
+printf "${GREEN}✓ ClawTUI Examples installed successfully!${NC}\n"
 echo ""
 printf "${BLUE}To run the examples, execute:${NC}\n"
 if [ "$OS" = "windows" ]; then
-  printf "  ${GREEN}.\\\\opentui-examples.exe${NC}\n"
+  printf "  ${GREEN}.\\\\clawtui-examples.exe${NC}\n"
 else
-  printf "  ${GREEN}./opentui-examples${NC}\n"
+  printf "  ${GREEN}./clawtui-examples${NC}\n"
 fi
 echo ""

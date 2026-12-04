@@ -1,5 +1,5 @@
-import { BoxRenderable, OptimizedBuffer, RGBA, type BoxOptions, type RenderContext } from "@opentui/core"
-import { extend } from "@opentui/solid"
+import { BoxRenderable, OptimizedBuffer, RGBA, type BoxOptions, type RenderContext } from "@clawtui/core"
+import { extend } from "@clawtui/solid"
 
 // Custom renderable that extends BoxRenderable
 class ConsoleButtonRenderable extends BoxRenderable {
@@ -37,8 +37,8 @@ class ConsoleButtonRenderable extends BoxRenderable {
 }
 
 // TypeScript module augmentation for proper typing
-declare module "@opentui/solid" {
-  interface OpenTUIComponents {
+declare module "@clawtui/solid" {
+  interface ClawTUIComponents {
     consoleButton: typeof ConsoleButtonRenderable
   }
 }

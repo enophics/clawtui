@@ -1,28 +1,28 @@
-import type { RuntimeModuleEntry, RuntimeModuleExports } from "@opentui/core/runtime-plugin"
-import * as keymap from "@opentui/keymap"
-import * as keymapExtras from "@opentui/keymap/extras"
-import * as keymapGraphExtra from "@opentui/keymap/extras/graph"
-import * as keymapAddons from "@opentui/keymap/addons"
-import * as keymapOpenTuiAddons from "@opentui/keymap/addons/opentui"
-import * as keymapHtml from "@opentui/keymap/html"
-import * as keymapOpenTui from "@opentui/keymap/opentui"
+import type { RuntimeModuleEntry, RuntimeModuleExports } from "@clawtui/core/runtime-plugin"
+import * as keymap from "@clawtui/keymap"
+import * as keymapExtras from "@clawtui/keymap/extras"
+import * as keymapGraphExtra from "@clawtui/keymap/extras/graph"
+import * as keymapAddons from "@clawtui/keymap/addons"
+import * as keymapClawTuiAddons from "@clawtui/keymap/addons/clawtui"
+import * as keymapHtml from "@clawtui/keymap/html"
+import * as keymapClawTui from "@clawtui/keymap/clawtui"
 
 const loadKeymapReact = async (): Promise<RuntimeModuleExports> => {
-  return (await import("@opentui/keymap/react")) as RuntimeModuleExports
+  return (await import("@clawtui/keymap/react")) as RuntimeModuleExports
 }
 
 const loadKeymapSolid = async (): Promise<RuntimeModuleExports> => {
-  return (await import("@opentui/keymap/solid")) as RuntimeModuleExports
+  return (await import("@clawtui/keymap/solid")) as RuntimeModuleExports
 }
 
 export const runtimeModules = {
-  "@opentui/keymap": keymap,
-  "@opentui/keymap/extras": keymapExtras,
-  "@opentui/keymap/extras/graph": keymapGraphExtra,
-  "@opentui/keymap/addons": keymapAddons,
-  "@opentui/keymap/addons/opentui": keymapOpenTuiAddons,
-  "@opentui/keymap/html": keymapHtml,
-  "@opentui/keymap/opentui": keymapOpenTui,
-  "@opentui/keymap/react": loadKeymapReact,
-  "@opentui/keymap/solid": loadKeymapSolid,
+  "@clawtui/keymap": keymap,
+  "@clawtui/keymap/extras": keymapExtras,
+  "@clawtui/keymap/extras/graph": keymapGraphExtra,
+  "@clawtui/keymap/addons": keymapAddons,
+  "@clawtui/keymap/addons/clawtui": keymapClawTuiAddons,
+  "@clawtui/keymap/html": keymapHtml,
+  "@clawtui/keymap/clawtui": keymapClawTui,
+  "@clawtui/keymap/react": loadKeymapReact,
+  "@clawtui/keymap/solid": loadKeymapSolid,
 } satisfies Record<string, RuntimeModuleEntry>

@@ -1,6 +1,6 @@
 import { EventEmitter } from "node:events"
 import { expect, test } from "bun:test"
-import type { TerminalCapabilities } from "@opentui/core"
+import type { TerminalCapabilities } from "@clawtui/core"
 import type { AuthContext, ClientInfo, Connection } from "ssh2"
 import type { AuthOutcome } from "../../auth.js"
 import { CLIENT_ENV_VALUE_BYTES_MAX } from "../../bridge.js"

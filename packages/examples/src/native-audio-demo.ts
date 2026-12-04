@@ -16,9 +16,9 @@ import {
   createCliRenderer,
   type KeyEvent,
   type SelectOption,
-} from "@opentui/core"
+} from "@clawtui/core"
 import FFT from "fft.js"
-import type { OptimizedBuffer } from "@opentui/core"
+import type { OptimizedBuffer } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 type SoundPreset = {

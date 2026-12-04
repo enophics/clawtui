@@ -23,13 +23,13 @@ function channelApi(since: Record<string, string>): ChannelApi {
 test("exports have labels after the module's first release, and struct fields are in layout order", async () => {
   const modules = await apiModules(
     channelApi({
-      "@opentui/core: class Box": "0.5.0",
-      "@opentui/core: function later(): void": "0.5.3",
-      "@opentui/core: function next(): void": UNRELEASED,
-      "opentui.h: struct ot_handle": UNRELEASED,
-      "opentui.h: field ot_handle.context_id: uint64_t, offset 0": UNRELEASED,
-      "opentui.h: field ot_handle.generation: uint32_t, offset 12": UNRELEASED,
-      "opentui.h: field ot_handle.slot: uint32_t, offset 8": UNRELEASED,
+      "@clawtui/core: class Box": "0.5.0",
+      "@clawtui/core: function later(): void": "0.5.3",
+      "@clawtui/core: function next(): void": UNRELEASED,
+      "clawtui.h: struct ot_handle": UNRELEASED,
+      "clawtui.h: field ot_handle.context_id: uint64_t, offset 0": UNRELEASED,
+      "clawtui.h: field ot_handle.generation: uint32_t, offset 12": UNRELEASED,
+      "clawtui.h: field ot_handle.slot: uint32_t, offset 8": UNRELEASED,
     }),
   )
   expect(

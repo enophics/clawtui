@@ -1,4 +1,4 @@
-#include "opentui.h"
+#include "clawtui.h"
 #include <assert.h>
 #include <math.h>
 #include <string.h>

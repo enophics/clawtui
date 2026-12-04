@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test"
-import { type CliRenderer, ScrollBoxRenderable, TextRenderable } from "@opentui/core"
-import { createTestRenderer, type TestRendererOptions } from "@opentui/core/testing"
+import { type CliRenderer, ScrollBoxRenderable, TextRenderable } from "@clawtui/core"
+import { createTestRenderer, type TestRendererOptions } from "@clawtui/core/testing"
 import { createComponent, onCleanup, onMount, type JSX } from "solid-js"
 import {
   RendererContext,

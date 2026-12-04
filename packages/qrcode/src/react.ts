@@ -1,8 +1,8 @@
-import { extend } from "@opentui/react"
+import { extend } from "@clawtui/react"
 import { QRCodeRenderable } from "./renderables/QRCode.js"
 
-declare module "@opentui/react" {
-  interface OpenTUIComponents {
+declare module "@clawtui/react" {
+  interface ClawTUIComponents {
     "qr-code": typeof QRCodeRenderable
   }
 }

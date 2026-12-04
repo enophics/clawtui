@@ -10,10 +10,10 @@ import {
   BoxRenderable,
   InputRenderable,
   InputRenderableEvents,
-} from "@opentui/core"
-import { ScrollBoxRenderable } from "@opentui/core"
+} from "@clawtui/core"
+import { ScrollBoxRenderable } from "@clawtui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import type { TerminalColors } from "@opentui/core"
+import type { TerminalColors } from "@clawtui/core"
 import { PaletteGridRenderable } from "./lib/PaletteGrid.js"
 import { HexListRenderable } from "./lib/HexList.js"
 
