@@ -252,7 +252,7 @@ describe("QRCodeRenderable (native)", () => {
       justifyContent: "center",
     })
     const qr = new QRCodeRenderable(testRenderer, {
-      content: "https://github.com/enophics/clawtui",
+      content: "clawtui.com",
       quietZone: 4,
       scale: 2,
       fallbackContent: "Resize for QR",

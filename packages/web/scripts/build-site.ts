@@ -25,7 +25,7 @@ import { publishSkill, readSkillFiles } from "./site/skill-archive"
 import { writeSitemap } from "./site/sitemap"
 import { listFiles, validateSite } from "./site/validate-site"
 
-const SITE = "https://github.com/enophics/clawtui"
+const SITE = "https://clawtui.com"
 const WEB = "packages/web"
 const CONTENT = `${WEB}/src/content`
 

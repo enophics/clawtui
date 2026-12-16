@@ -24,7 +24,7 @@ bun add @clawtui/qrcode
 ```typescript
 import { ErrorCorrectionLevel, QRCode } from "@clawtui/qrcode"
 
-const qr = QRCode.encodeText("https://github.com/enophics/clawtui", ErrorCorrectionLevel.M)
+const qr = QRCode.encodeText("https://clawtui.com", ErrorCorrectionLevel.M)
 
 console.log(`version=${qr.version} size=${qr.size} mask=${qr.mask}`)
 console.log(qr.toTerminalString({ ansi: true }))
@@ -260,7 +260,7 @@ For a text-to-SVG shortcut:
 ```typescript
 import { createQrSvg, ErrorCorrectionLevel } from "@clawtui/qrcode"
 
-const svg = createQrSvg("https://github.com/enophics/clawtui", {
+const svg = createQrSvg("https://clawtui.com", {
   ecl: ErrorCorrectionLevel.H,
   border: 4,
   moduleSize: 8,

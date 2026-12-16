@@ -92,7 +92,7 @@ function verifyHtmlBundleIsolation(bundlePath: string): void {
     "@clawtui/core",
     "@clawtui/react",
     "@clawtui/solid",
-    "createClawTuiKeymapHost",
+    "createClawtuiKeymapHost",
     "registerManagedTextareaLayer",
     "registerEditBufferCommands",
     "createTextareaBindings",

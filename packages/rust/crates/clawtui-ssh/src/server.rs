@@ -6,8 +6,9 @@ use crate::keys::{self, LoadedKey};
 use crate::{Auth, Error, ErrorReport, Identity, ServerConfig, Session};
 use bytes::Bytes;
 use clawtui::remote::{RemoteLink, RemoteOptions, RemoteTerminal};
-use russh::keys::PublicKey;
-use russh::server::{Auth as Verdict, ChannelOpenHandle, Handle, Msg, Session as SshSession};
+use russh::server::{
+    Auth as Verdict, ChannelOpenHandle, Handle, Msg, PublicKeyOffer, Session as SshSession, VerifiedPublicKey,
+};
 use russh::{Channel, ChannelId, ChannelOpenFailure, Disconnect, MethodSet, Pty};
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
@@ -32,7 +33,7 @@ const TERM_BYTES_MAX: usize = 256;
 const ENV_ENTRIES_MAX: usize = 64;
 const ENV_BYTES_MAX: usize = 4096;
 /// Client environment the renderer takes as terminal hints, along with the terminal type.
-const FORWARDED_ENV: [&str; 4] = ["COLORTERM", "OPENTUI_FORCE_TRUECOLOR", "TERM_PROGRAM", "TERM_PROGRAM_VERSION"];
+const FORWARDED_ENV: [&str; 4] = ["COLORTERM", "CLAWTUI_FORCE_TRUECOLOR", "TERM_PROGRAM", "TERM_PROGRAM_VERSION"];
 /// Channels one connection may have open.
 const CHANNELS_MAX: usize = 16;
 /// Output per channel write.
@@ -715,13 +716,13 @@ impl russh::server::Handler for Connection {
         Ok(self.verdict(identity))
     }
 
-    async fn auth_publickey_offered(&mut self, _user: &str, key: &PublicKey) -> Result<Verdict, Self::Error> {
-        Ok(if self.shared.auth.offers(key) { Verdict::Accept } else { Verdict::reject() })
+    async fn auth_publickey_offered(&mut self, _user: &str, offer: PublicKeyOffer<'_>) -> Result<Verdict, Self::Error> {
+        Ok(if self.shared.auth.offers(offer.public_key) { Verdict::Accept } else { Verdict::reject() })
     }
 
-    async fn auth_publickey(&mut self, user: &str, key: &PublicKey) -> Result<Verdict, Self::Error> {
+    async fn auth_publickey(&mut self, user: &str, key: VerifiedPublicKey<'_>) -> Result<Verdict, Self::Error> {
         let report = |error| self.shared.report(error, Some(self.peer), Some(user));
-        let identity = self.shared.auth.public_key_identity(user, key, report);
+        let identity = self.shared.auth.public_key_identity(user, key.public_key, report);
         Ok(self.verdict(identity))
     }
 

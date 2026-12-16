@@ -20,7 +20,7 @@ describe("Link Rendering Tests", () => {
     testSetup = await testRender(
       () => (
         <text>
-          Visit <a href="https://github.com/enophics/clawtui">https://github.com/enophics/clawtui</a> for more info
+          Visit <a href="https://clawtui.com">clawtui.com</a> for more info
         </text>
       ),
       {
@@ -32,7 +32,7 @@ describe("Link Rendering Tests", () => {
     await testSetup.renderOnce()
     const frame = testSetup.captureCharFrame()
 
-    expect(frame).toContain("Visit https://github.com/enophics/clawtui for more info")
+    expect(frame).toContain("Visit clawtui.com for more info")
   })
 
   it("should render styled link with underline", async () => {
@@ -40,8 +40,8 @@ describe("Link Rendering Tests", () => {
       () => (
         <text>
           <u>
-            <a href="https://github.com/enophics/clawtui" style={{ fg: "blue" }}>
-              https://github.com/enophics/clawtui
+            <a href="https://clawtui.com" style={{ fg: "blue" }}>
+              clawtui.com
             </a>
           </u>
         </text>
@@ -55,7 +55,7 @@ describe("Link Rendering Tests", () => {
     await testSetup.renderOnce()
     const frame = testSetup.captureCharFrame()
 
-    expect(frame).toContain("https://github.com/enophics/clawtui")
+    expect(frame).toContain("clawtui.com")
   })
 
   it("should render link inside text with other elements", async () => {
@@ -63,7 +63,7 @@ describe("Link Rendering Tests", () => {
       () => (
         <text>
           Check out <a href="https://github.com/enophics/clawtui">GitHub</a> and{" "}
-          <a href="https://github.com/enophics/clawtui">our website</a>
+          <a href="https://clawtui.com">our website</a>
         </text>
       ),
       {
@@ -83,7 +83,7 @@ describe("Link Rendering Tests", () => {
     testSetup = await testRender(
       () => (
         <text>
-          <a href="https://github.com/enophics/clawtui">
+          <a href="https://clawtui.com">
             <span style={{ fg: "blue", bold: true }}>styled text</span> default style
           </a>
         </text>
@@ -106,7 +106,7 @@ describe("Link Rendering Tests", () => {
       () => (
         <text>
           Visit{" "}
-          <a href="https://github.com/enophics/clawtui">
+          <a href="https://clawtui.com">
             <b>our</b> <i>awesome</i> <u>website</u>
           </a>{" "}
           today
@@ -170,7 +170,7 @@ describe("Link Rendering Tests", () => {
     testSetup = await testRender(
       () => (
         <text>
-          <a href="https://github.com/enophics/clawtui">
+          <a href="https://clawtui.com">
             <b>Bold</b> <i>Italic</i> <u>Underline</u> Normal
           </a>
         </text>
@@ -232,7 +232,7 @@ describe("Link Rendering Tests", () => {
       testSetup = await testRender(
         () => (
           <text>
-            <a href="https://github.com/enophics/clawtui">
+            <a href="https://clawtui.com">
               <span style={{ fg: "blue" }}>styled</span> plain
             </a>
           </text>
@@ -252,7 +252,7 @@ describe("Link Rendering Tests", () => {
         if (chunk.text.trim()) {
           // Skip empty chunks
           expect(chunk.link).toBeDefined()
-          expect(chunk.link?.url).toBe("https://github.com/enophics/clawtui")
+          expect(chunk.link?.url).toBe("https://clawtui.com")
         }
       }
     })
@@ -323,7 +323,7 @@ describe("Link Rendering Tests", () => {
       testSetup = await testRender(
         () => (
           <text>
-            <a href="https://github.com/enophics/clawtui">
+            <a href="https://clawtui.com">
               <b>Bold</b> <i>Italic</i> Plain
             </a>
           </text>
@@ -343,7 +343,7 @@ describe("Link Rendering Tests", () => {
       expect(textChunks.length).toBeGreaterThan(0)
 
       for (const chunk of textChunks) {
-        expect(chunk.link?.url).toBe("https://github.com/enophics/clawtui")
+        expect(chunk.link?.url).toBe("https://clawtui.com")
       }
     })
 

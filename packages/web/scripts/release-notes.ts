@@ -31,7 +31,7 @@ import { REPO_ROOT } from "../src/lib/repo-root"
 
 const NOTES_ROOT = join(REPO_ROOT, "packages/web/src/content/docs/releases")
 const API_ROOT = join(REPO_ROOT, "api")
-const SITE = "https://github.com/enophics/clawtui"
+const SITE = "https://clawtui.com"
 const PULL_REQUEST_BODY_LIMIT = 3000
 const DEFAULT_MODEL = "claw/claude-opus-5-5#high"
 const COMMANDS = ["draft", "context", "github"]

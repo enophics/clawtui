@@ -15,9 +15,9 @@ import {
   type ReactiveMatcher,
   type WarningEvent,
 } from "../index.js"
-import { createDefaultClawTuiKeymap, createClawTuiKeymap } from "../clawtui.js"
+import { createDefaultClawtuiKeymap, createClawtuiKeymap } from "../clawtui.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawtuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput
@@ -49,7 +49,7 @@ describe("keymap: core and commands", () => {
     renderer?.destroy()
     diagnostics.assertNoUnhandledDiagnostics()
   })
-  test("createClawTuiKeymap returns a fresh keymap for each call", () => {
+  test("createClawtuiKeymap returns a fresh keymap for each call", () => {
     const first = createBareKeymap(renderer)
     const second = createBareKeymap(renderer)
 
@@ -89,13 +89,13 @@ describe("keymap: core and commands", () => {
   })
 
   test("throws when requesting a keymap for a destroyed renderer", () => {
-    createClawTuiKeymap(renderer)
+    createClawtuiKeymap(renderer)
     renderer.destroy()
 
-    expect(() => createClawTuiKeymap(renderer)).toThrow("Cannot create a keymap for a destroyed renderer")
+    expect(() => createClawtuiKeymap(renderer)).toThrow("Cannot create a keymap for a destroyed renderer")
   })
 
-  test("createClawTuiKeymap stays bare until addons are installed", () => {
+  test("createClawtuiKeymap stays bare until addons are installed", () => {
     const keymap = createBareKeymap(renderer)
     const { takeErrors } = captureDiagnostics(keymap)
     const calls: string[] = []
@@ -131,7 +131,7 @@ describe("keymap: core and commands", () => {
     expect(calls).toEqual(["noop"])
   })
 
-  test("createDefaultClawTuiKeymap installs metadata and enabled fields", () => {
+  test("createDefaultClawtuiKeymap installs metadata and enabled fields", () => {
     const keymap = getKeymap(renderer)
     const { warnings } = captureDiagnostics(keymap)
 

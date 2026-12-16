@@ -716,7 +716,7 @@ fn controls_and_capabilities_follow_terminal_setup() -> Result<()> {
 }
 
 #[test]
-fn program_status_reports_encode_every_state_and_reject_bad_records() -> Result<()> {
+fn program_reports_encode_every_state_and_reject_bad_records() -> Result<()> {
     let context = context(1)?;
     let session = session(&context, 8, 2)?;
     session.setup_terminal(TerminalOptions::default())?;
@@ -747,6 +747,34 @@ fn program_status_reports_encode_every_state_and_reject_bad_records() -> Result<
     assert_eq!(status(report(ProgramStatus { id: "has space", ..Default::default() })), Status::InvalidArgument);
     let idle = ProgramStatus { progress: Some(5), ..Default::default() };
     assert_eq!(status(report(idle)), Status::InvalidArgument);
+    // OSC 7577 rev 0.6's examples and token. The third's POSIX cwd is relative on Windows, which gets a drive path.
+    let token = "dummy-token-replace-me";
+    let resume = |pid, argv, cwd, clear| ProgramResume { token, pid, time: 1_795_543_200, argv, cwd, clear };
+    let (cwd, cwd_mac) = if cfg!(windows) {
+        (
+            "C:\\Users\\me\\code",
+            "QzpcVXNlcnNcbWVcY29kZQ==:mac=19f1732b844b32e9a2723d95762aa79b24da39d45689ada3de9171374eceb8b9",
+        )
+    } else {
+        (
+            "/home/user/src/project",
+            "L2hvbWUvdXNlci9zcmMvcHJvamVjdA==:mac=35cb909805c380336efd3689a125acc774a9dec8422a1d21492ebec06ca758e1",
+        )
+    };
+    let nvim = ["nvim", "-S", "/home/user/.local/state/nvim/sessions/8f2c1d.vim"];
+    for (record, expected) in [
+        (resume(74877, &nvim[..], "", false), "pid=74877:time=1795543200:argv=bnZpbQ==,LVM=,L2hvbWUvdXNlci8ubG9jYWwvc3RhdGUvbnZpbS9zZXNzaW9ucy84ZjJjMWQudmlt:mac=9dbb99bfb856749a87563839d7ce9062818d78cf25909db93f309e0cd3b1909b".to_owned()),
+        (resume(74877, &[], "", true), "pid=74877:time=1795543200:clear=1:mac=c30603369f98fef581a4098be889175b0c74f0641e49f8b25f4326cb38f97c93".to_owned()),
+        (resume(74877, &["lazygit"], cwd, false), format!("pid=74877:time=1795543200:argv=bGF6eWdpdA==:cwd={cwd_mac}")),
+        (resume(90412, &["resume-wrap", "ssh", "devbox"], "", false), "pid=90412:time=1795543200:argv=cmVzdW1lLXdyYXA=,c3No,ZGV2Ym94:mac=e76149d0ba54a83570ffab0583867dacdfa23928ba9d18604f0badea88b62b65".to_owned()),
+    ] {
+        assert!(!format!("{:?}", Control::ProgramResume(record)).contains(token));
+        session.control(Control::ProgramResume(record))?;
+        let output = session.pump_until_quiet(&mut now_ns)?;
+        let wanted = format!("\x1b]7577;{expected}\x1b\\");
+        assert!(contains(&output, wanted.as_bytes()), "{:?}", String::from_utf8_lossy(&output));
+        assert!(!contains(&output, token.as_bytes()));
+    }
     Ok(())
 }
 
@@ -757,13 +785,13 @@ fn capabilities_name_width_methods_multiplexers_and_forced_image_protocols() -> 
     assert_eq!(capabilities.multiplexer, Multiplexer::None);
     assert_eq!(capabilities.image_protocol, ImageProtocol::Auto);
     let session = Session::new(&context, SessionOptions::default())?;
-    session.attach_renderer(4, 1, Remote::Remote, &[("TERM_PROGRAM", "tmux"), ("OPENTUI_IMAGE_PROTOCOL", "sixel")])?;
+    session.attach_renderer(4, 1, Remote::Remote, &[("TERM_PROGRAM", "tmux"), ("CLAWTUI_IMAGE_PROTOCOL", "sixel")])?;
     let capabilities = session.capabilities()?;
     assert_eq!(capabilities.multiplexer, Multiplexer::Tmux);
     assert_eq!(capabilities.width_method, WidthMethod::Wcwidth);
     assert_eq!(capabilities.image_protocol, ImageProtocol::Sixel);
     // A host forwards only FORWARDED_ENVIRONMENT, which must hold every key native code reads.
-    assert!(crate::host::FORWARDED_ENVIRONMENT.contains(&"OPENTUI_FORCE_TRUECOLOR"));
+    assert!(crate::host::FORWARDED_ENVIRONMENT.contains(&"CLAWTUI_FORCE_TRUECOLOR"));
     for (environment, hyperlinks) in [
         (&[("VTE_VERSION", "5202")][..], true),
         (&[("VTE_VERSION", "5000")], false),
@@ -784,7 +812,7 @@ fn capabilities_name_width_methods_multiplexers_and_forced_image_protocols() -> 
         (&[("XTERM_VERSION", "XTerm(411)"), ("KONSOLE_VERSION", "250400")], WidthMethod::Unicode),
         (&[("TERM_PROGRAM", "vscode")], WidthMethod::Wcwidth),
         (&[("TERM", "xterm-kitty"), ("TERM_PROGRAM", "ghostty")], WidthMethod::Unicode),
-        (&[("TERM", "xterm-256color"), ("OPENTUI_FORCE_WCWIDTH", "1")], WidthMethod::Wcwidth),
+        (&[("TERM", "xterm-256color"), ("CLAWTUI_FORCE_WCWIDTH", "1")], WidthMethod::Wcwidth),
     ] {
         let session = Session::new(&context, SessionOptions::default())?;
         session.attach_renderer(4, 1, Remote::Local, environment)?;

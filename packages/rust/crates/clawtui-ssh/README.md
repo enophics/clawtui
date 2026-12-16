@@ -1,6 +1,6 @@
 # clawtui-ssh
 
-Serve [ClawTUI](https://github.com/enophics/clawtui) apps over SSH, one app per session. Each
+Serve [ClawTUI](https://clawtui.com) apps over SSH, one app per session. Each
 session runs its app on a thread of its own, with input, output, and window
 size from the SSH channel.
 

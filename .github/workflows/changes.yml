@@ -41,7 +41,7 @@ permissions:
 jobs:
   changes:
     name: Changes
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     outputs:
       rust: ${{ steps.changes.outputs.rust }}
       rust_only: ${{ steps.changes.outputs.rust_only }}

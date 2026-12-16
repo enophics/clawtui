@@ -3,14 +3,14 @@ import { KeyEvent } from "@clawtui/core"
 import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import { stringifyKeySequence, type DispatchEvent } from "../index.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawtuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput
 const diagnostics = createDiagnosticHarness()
 const { createFocusableBox, getKeymap } = createKeymapTestHelpers(diagnostics, () => renderer)
 
-function collectDispatchEvents(keymap: ClawTuiKeymap): DispatchEvent[] {
+function collectDispatchEvents(keymap: ClawtuiKeymap): DispatchEvent[] {
   const events: DispatchEvent[] = []
   keymap.on("dispatch", (event) => {
     events.push(event)

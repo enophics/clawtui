@@ -20,12 +20,12 @@ import {
   type ReactiveMatcher,
   type WarningEvent,
 } from "../index.js"
-import { createDefaultClawTuiKeymap, createClawTuiKeymap } from "../clawtui.js"
+import { createDefaultClawtuiKeymap, createClawtuiKeymap } from "../clawtui.js"
 import { createTestKeymap } from "../testing/index.js"
 import { createLayerSlot } from "../services/extension-context.js"
 import type { LayerService, LayerSlot } from "../services/layers.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawtuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput
@@ -48,7 +48,7 @@ const {
 
 type TestKeymap = ReturnType<typeof createTestKeymap>["keymap"]
 
-// A keymap without a renderer, with the default keys and fields of `createDefaultClawTuiKeymap`.
+// A keymap without a renderer, with the default keys and fields of `createDefaultClawtuiKeymap`.
 function createFieldKeymap() {
   const harness = createTestKeymap({ defaultKeys: true })
   addons.registerEnabledFields(harness.keymap)
@@ -682,7 +682,7 @@ describe("keymap: commands and queries", () => {
       ],
     })
 
-    let queryResult: ReturnType<ClawTuiKeymap["getCommands"]> = []
+    let queryResult: ReturnType<ClawtuiKeymap["getCommands"]> = []
 
     expect(() => {
       queryResult = keymap.getCommands({

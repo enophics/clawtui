@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import { registerBackspacePopsPendingSequence } from "@clawtui/keymap/addons"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
@@ -9,7 +9,7 @@ let mockInput: MockInput
 const diagnostics = createDiagnosticHarness()
 
 function getKeymap(renderer: TestRenderer) {
-  return diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
+  return diagnostics.trackKeymap(createDefaultClawtuiKeymap(renderer))
 }
 
 describe("backspace pops pending sequence addon", () => {

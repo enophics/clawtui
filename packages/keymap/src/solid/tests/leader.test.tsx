@@ -4,7 +4,7 @@ import { createTestRenderer, type TestRendererOptions } from "@clawtui/core/test
 import { registerCommaBindings, registerTimedLeader } from "@clawtui/keymap/addons"
 import { registerManagedTextareaLayer } from "@clawtui/keymap/addons/clawtui"
 import { stringifyKeySequence } from "@clawtui/keymap"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { KeymapProvider, reactiveMatcherFromSignal, useBindings } from "@clawtui/keymap/solid"
 import { render, type JSX } from "@clawtui/solid"
 import { createSignal } from "solid-js"
@@ -16,7 +16,7 @@ async function testRender(
   node: () => JSX.Element,
   renderConfig: TestRendererOptions = {},
   options?: {
-    setupKeymap?: (keymap: ReturnType<typeof createDefaultClawTuiKeymap>, renderer: typeof testSetup.renderer) => void
+    setupKeymap?: (keymap: ReturnType<typeof createDefaultClawtuiKeymap>, renderer: typeof testSetup.renderer) => void
   },
 ) {
   const testSetup = await createTestRenderer({
@@ -26,7 +26,7 @@ async function testRender(
     },
   })
 
-  const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
+  const keymap = diagnostics.trackKeymap(createDefaultClawtuiKeymap(testSetup.renderer))
   options?.setupKeymap?.(keymap, testSetup.renderer)
   await render(() => <KeymapProvider keymap={keymap}>{node()}</KeymapProvider>, testSetup.renderer)
 

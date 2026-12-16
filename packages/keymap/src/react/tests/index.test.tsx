@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import type { Renderable } from "@clawtui/core"
 import { createTestRenderer, type TestRendererOptions } from "@clawtui/core/testing"
 import { KEYMAP_EXTENSION_CONTEXT, stringifyKeySequence } from "@clawtui/keymap"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import {
   KeymapProvider,
   reactiveMatcherFromStore,
@@ -41,7 +41,7 @@ async function testRender(node: ReactNode, testRendererOptions: TestRendererOpti
     },
   })
 
-  const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
+  const keymap = diagnostics.trackKeymap(createDefaultClawtuiKeymap(testSetup.renderer))
   root = createRoot(testSetup.renderer)
   act(() => {
     root?.render(<KeymapProvider keymap={keymap}>{node}</KeymapProvider>)
@@ -214,7 +214,7 @@ describe("React keymap hooks", () => {
     await act(async () => {
       testSetup = await testRender(<App />, { width: 20, height: 6 })
     })
-    second = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
+    second = diagnostics.trackKeymap(createDefaultClawtuiKeymap(testSetup.renderer))
     act(() => {
       setSecond(true)
     })

@@ -9,7 +9,7 @@
   "types": "src/index.ts",
   "module": "src/index.ts",
   "main": "src/index.ts",
-  "version": "0.9.9",
+  "version": "0.9.18",
   "type": "module",
   "imports": {
     "#clawtui/runtime-assets": {
@@ -78,14 +78,14 @@
     "web-tree-sitter": "0.25.10"
   },
   "optionalDependencies": {
-    "@clawtui/core-darwin-x64": "0.9.9",
-    "@clawtui/core-darwin-arm64": "0.9.9",
-    "@clawtui/core-linux-x64": "0.9.9",
-    "@clawtui/core-linux-arm64": "0.9.9",
-    "@clawtui/core-win32-x64": "0.9.9",
-    "@clawtui/core-win32-arm64": "0.9.9",
-    "@clawtui/core-linux-x64-musl": "0.9.9",
-    "@clawtui/core-linux-arm64-musl": "0.9.9"
+    "@clawtui/core-darwin-x64": "0.9.18",
+    "@clawtui/core-darwin-arm64": "0.9.18",
+    "@clawtui/core-linux-x64": "0.9.18",
+    "@clawtui/core-linux-arm64": "0.9.18",
+    "@clawtui/core-win32-x64": "0.9.18",
+    "@clawtui/core-win32-arm64": "0.9.18",
+    "@clawtui/core-linux-x64-musl": "0.9.18",
+    "@clawtui/core-linux-arm64-musl": "0.9.18"
   },
   "exports": {
     ".": {

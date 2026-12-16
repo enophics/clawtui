@@ -1,6 +1,6 @@
 # clawtui
 
-A terminal UI framework for Rust, built on [ClawTUI](https://github.com/enophics/clawtui)'s
+A terminal UI framework for Rust, built on [ClawTUI](https://clawtui.com)'s
 native renderer, without JavaScript: widgets, an event loop, focus, keyboard
 and mouse input, timers, and a test harness that needs no terminal.
 

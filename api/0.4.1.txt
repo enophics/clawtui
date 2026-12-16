@@ -616,7 +616,7 @@ base 0.4.0
 + @clawtui/core: property RenderLib.yogaNodeCalculateLayout: (node: Pointer, width: number, height: number, direction: number) => void
 + @clawtui/core: property RenderLib.yogaNodeCopyStyle: (dstNode: Pointer, srcNode: Pointer) => void
 + @clawtui/core: property RenderLib.yogaNodeCreate: () => Pointer
-+ @clawtui/core: property RenderLib.yogaNodeCreateForOpenTUI: () => Pointer
++ @clawtui/core: property RenderLib.yogaNodeCreateForClawTUI: () => Pointer
 + @clawtui/core: property RenderLib.yogaNodeCreateWithConfig: (config: Pointer) => Pointer
 + @clawtui/core: property RenderLib.yogaNodeFree: (node: Pointer) => void
 + @clawtui/core: property RenderLib.yogaNodeFreeRecursive: (node: Pointer) => void

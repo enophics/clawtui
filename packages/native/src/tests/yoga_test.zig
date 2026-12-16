@@ -824,7 +824,7 @@ test "Yoga checked host callback fallback remains recoverable and rejects layout
 
 test "ClawTUI default Yoga nodes are independent of Context and heap-owned configs" {
     const context = @import("../context.zig");
-    const first = yoga.yogaNodeCreateForOpenTUI();
+    const first = yoga.yogaNodeCreateForClawTUI();
     defer yoga.yogaNodeFree(first);
     const owner = try context.Context.init(std.testing.allocator, std.testing.io, .{
         .object_capacity = 1,
@@ -837,7 +837,7 @@ test "ClawTUI default Yoga nodes are independent of Context and heap-owned confi
     try std.testing.expect(!yoga.yogaConfigFree(owned));
     yoga.yogaNodeFree(node);
     try std.testing.expect(yoga.yogaConfigFree(owned));
-    const second = yoga.yogaNodeCreateForOpenTUI();
+    const second = yoga.yogaNodeCreateForClawTUI();
     defer yoga.yogaNodeFree(second);
     const shared = yoga.yogaNodeGetConfig(first);
     try std.testing.expect(shared == yoga.yogaNodeGetConfig(second));
@@ -860,12 +860,12 @@ test "ClawTUI default Yoga config links nodes from concurrent threads" {
                 const slot = &live[(index * 7) % live.len];
                 if (slot.* != null) self.status = yoga.yogaNodeFreeChecked(slot.*);
                 slot.* = null;
-                if (self.status == .ok) self.status = yoga.yogaNodeCreateForOpenTUIChecked(slot);
+                if (self.status == .ok) self.status = yoga.yogaNodeCreateForClawTUIChecked(slot);
                 if (self.status != .ok) return;
             }
         }
     };
-    const node = yoga.yogaNodeCreateForOpenTUI();
+    const node = yoga.yogaNodeCreateForClawTUI();
     const ref: yoga.YGConfigRef = @constCast(yoga.yogaNodeGetConfig(node));
     var gate: std.Io.Event = .unset;
     var workers: [4]Worker = undefined;

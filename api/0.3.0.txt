@@ -3388,33 +3388,33 @@ base none
 + @clawtui/keymap/html: function normalizeHtmlKeyName(key: string): string
 + @clawtui/keymap/html: interface HtmlKeymapEvent extends KeymapEvent
 + @clawtui/keymap/html: readonly property HtmlKeymapEvent.originalEvent?: KeyboardEvent
-+ @clawtui/keymap/clawtui: function createDefaultClawTuiKeymap(renderer: CliRenderer): Keymap<Renderable, KeyEvent>
-+ @clawtui/keymap/clawtui: function createClawTuiKeymap(renderer: CliRenderer): Keymap<Renderable, KeyEvent>
-+ @clawtui/keymap/clawtui: function createClawTuiKeymapHost(renderer: CliRenderer): KeymapHost<Renderable, KeyEvent>
++ @clawtui/keymap/clawtui: function createDefaultClawtuiKeymap(renderer: CliRenderer): Keymap<Renderable, KeyEvent>
++ @clawtui/keymap/clawtui: function createClawtuiKeymap(renderer: CliRenderer): Keymap<Renderable, KeyEvent>
++ @clawtui/keymap/clawtui: function createClawtuiKeymapHost(renderer: CliRenderer): KeymapHost<Renderable, KeyEvent>
 + @clawtui/keymap/react: const useActiveKeys: (options?: ActiveKeyOptions) => readonly ActiveKey[]
-+ @clawtui/keymap/react: const useKeymap: () => ClawTuiKeymap
++ @clawtui/keymap/react: const useKeymap: () => ClawtuiKeymap
 + @clawtui/keymap/react: const usePendingSequence: () => readonly KeySequencePart[]
-+ @clawtui/keymap/react: function KeymapProvider({ keymap, children }: KeymapProviderProps): FunctionComponentElement<ProviderProps<ClawTuiKeymap | null>>
++ @clawtui/keymap/react: function KeymapProvider({ keymap, children }: KeymapProviderProps): FunctionComponentElement<ProviderProps<ClawtuiKeymap | null>>
 + @clawtui/keymap/react: function reactiveMatcherFromStore<T>(subscribe: (onStoreChange: () => void) => () => void, getSnapshot: () => T, predicate?: (value: T) => boolean): ReactiveMatcher
 + @clawtui/keymap/react: function useBindings<TRenderable extends Renderable = Renderable>(createLayer: () => UseBindingsLayer<TRenderable>, deps?: DependencyList): void
 + @clawtui/keymap/react: interface KeymapProviderProps
 + @clawtui/keymap/react: interface UseBindingsLayer<TRenderable extends Renderable = Renderable> extends Omit<Layer<Renderable, KeyEvent>, "target" | "targetMode">
 + @clawtui/keymap/react: interface UseBindingsTargetRef<TRenderable extends Renderable = Renderable>
 + @clawtui/keymap/react: property KeymapProviderProps.children?: ReactNode
-+ @clawtui/keymap/react: property KeymapProviderProps.keymap: ClawTuiKeymap
++ @clawtui/keymap/react: property KeymapProviderProps.keymap: ClawtuiKeymap
 + @clawtui/keymap/react: property UseBindingsLayer.targetMode?: TargetMode
 + @clawtui/keymap/react: property UseBindingsLayer.targetRef?: UseBindingsTargetRef<TRenderable>
 + @clawtui/keymap/react: property UseBindingsTargetRef.current: TRenderable | null
-+ @clawtui/keymap/runtime-modules: const runtimeModules: { "@clawtui/keymap": typeof keymap; "@clawtui/keymap/extras": typeof keymapExtras; "@clawtui/keymap/extras/graph": typeof keymapGraphExtra; "@clawtui/keymap/addons": typeof keymapAddons; "@clawtui/keymap/addons/clawtui": typeof keymapClawTuiAddons; "@clawtui/keymap/html": typeof keymapHtml; "@clawtui/keymap/clawtui": typeof keymapClawTui; "@clawtui/keymap/react": typeof keymapReact; "@clawtui/keymap/solid": typeof keymapSolid; }
-+ @clawtui/keymap/solid: const useKeymap: () => ClawTuiKeymap
-+ @clawtui/keymap/solid: const useKeymapSelector: <T>(selector: (keymap: ClawTuiKeymap) => T) => Accessor<T>
++ @clawtui/keymap/runtime-modules: const runtimeModules: { "@clawtui/keymap": typeof keymap; "@clawtui/keymap/extras": typeof keymapExtras; "@clawtui/keymap/extras/graph": typeof keymapGraphExtra; "@clawtui/keymap/addons": typeof keymapAddons; "@clawtui/keymap/addons/clawtui": typeof keymapClawtuiAddons; "@clawtui/keymap/html": typeof keymapHtml; "@clawtui/keymap/clawtui": typeof keymapClawtui; "@clawtui/keymap/react": typeof keymapReact; "@clawtui/keymap/solid": typeof keymapSolid; }
++ @clawtui/keymap/solid: const useKeymap: () => ClawtuiKeymap
++ @clawtui/keymap/solid: const useKeymapSelector: <T>(selector: (keymap: ClawtuiKeymap) => T) => Accessor<T>
 + @clawtui/keymap/solid: function KeymapProvider(props: KeymapProviderProps): JSX.Element
 + @clawtui/keymap/solid: function reactiveMatcherFromSignal<T>(accessor: Accessor<T>, predicate?: (value: T) => boolean): ReactiveMatcher
 + @clawtui/keymap/solid: function useBindings<TRenderable extends Renderable = Renderable>(createLayer: () => UseBindingsLayer<TRenderable>): void
 + @clawtui/keymap/solid: interface KeymapProviderProps
 + @clawtui/keymap/solid: interface UseBindingsLayer<TRenderable extends Renderable = Renderable> extends Omit<Layer<Renderable, KeyEvent>, "target" | "targetMode">
 + @clawtui/keymap/solid: property KeymapProviderProps.children: JSX.Element
-+ @clawtui/keymap/solid: property KeymapProviderProps.keymap: ClawTuiKeymap
++ @clawtui/keymap/solid: property KeymapProviderProps.keymap: ClawtuiKeymap
 + @clawtui/keymap/solid: property UseBindingsLayer.target?: UseBindingsTarget<TRenderable>
 + @clawtui/keymap/solid: property UseBindingsLayer.targetMode?: TargetMode
 + @clawtui/keymap/solid: type UseBindingsTarget<TRenderable extends Renderable = Renderable> = () => TRenderable | null | undefined

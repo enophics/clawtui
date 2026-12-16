@@ -33,8 +33,8 @@ export function App() {
       {"\n"}
       Hyperlinks:{"\n"}
       <u>
-        <a href="https://github.com/enophics/clawtui" fg="blue">
-          https://github.com/enophics/clawtui
+        <a href="https://clawtui.com" fg="blue">
+          clawtui.com
         </a>
       </u>{" "}
       - Click if your terminal supports OSC 8{"\n"}

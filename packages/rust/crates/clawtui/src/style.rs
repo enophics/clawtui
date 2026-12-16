@@ -630,10 +630,10 @@ mod tests {
 
     #[test]
     fn spans_encode_skip_empty_runs_and_index_links() {
-        let spans = ["".into(), "Open".fg(Color::RED).bold(), "TUI".into_span().link("https://github.com/enophics/clawtui")];
+        let spans = ["".into(), "Open".fg(Color::RED).bold(), "TUI".into_span().link("https://clawtui.com")];
         let encoded = EncodedSpans::new(&spans);
         assert_eq!(encoded.bytes, b"ClawTUI");
-        assert_eq!(encoded.urls, b"https://github.com/enophics/clawtui");
+        assert_eq!(encoded.urls, b"https://clawtui.com");
         assert_eq!(encoded.chunks.len(), 2);
         assert_eq!(encoded.chunks[0].byte_count, 4);
         assert_eq!(encoded.chunks[0].flags, sys::OT_SCENE_TEXT_FOREGROUND);

@@ -2,7 +2,7 @@
 
 Native video statically links a minimal decode-only FFmpeg 9.0.2 build: MOV/MP4 demuxing, H.264 video decoding,
 AAC audio decoding, file I/O, libswscale, and libswresample. On macOS it also enables VideoToolbox H.264 hardware
-decoding, which playback uses only when the experimental `OPENTUI_EXPERIMENTAL_VIDEO_HWACCEL=1` is set. GPL and nonfree
+decoding, which playback uses only when the experimental `CLAWTUI_EXPERIMENTAL_VIDEO_HWACCEL=1` is set. GPL and nonfree
 components are disabled.
 
 - Source: https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz

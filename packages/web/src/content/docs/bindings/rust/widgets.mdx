@@ -51,6 +51,9 @@ The `Widget` trait has the layout methods:
 - alignment: `justify` and `align_items`
 - placement: `absolute` with `position`, and `visible`
 
+`App::on_layout_changed` calls back with the root's width and height in each frame whose layout changed, before the frame draws.
+That includes a widget added, removed, or resized, and a terminal resize, but not a scroll.
+
 ## Widgets
 
 | Widget         | What it is                                                                                         |
@@ -160,4 +163,5 @@ A widget's own `selection_colors` win per color: a color it leaves `None` takes 
 Existing widgets keep their other colors, so the handler also recolors or rebuilds them.
 
 Set `AppOptions::palette_size` to also read the terminal's color palette, which `App::palette` returns.
+The app asks for the palette only when the terminal reports its default colors, so a terminal that doesn't, such as the Windows 10 console, reports no palette.
 On terminals without true color, the renderer uses the palette to pick the closest colors.

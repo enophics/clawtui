@@ -260,7 +260,7 @@ app.run()
 +let width = painter.text_width(text);
 ```
 
-Read more at [https://github.com/enophics/clawtui](https://github.com/enophics/clawtui).
+Read more at [clawtui.com](https://clawtui.com).
 "#;
 
 fn docs_page(app: &App) -> View {
@@ -366,7 +366,7 @@ fn text_page(app: &App) -> View {
     );
     let link = Text::new(
         app,
-        vec!["Links work too: ".into(), "https://github.com/enophics/clawtui".fg(theme.focus).underline().link("https://github.com/enophics/clawtui")],
+        vec!["Links work too: ".into(), "clawtui.com".fg(theme.focus).underline().link("https://clawtui.com")],
     );
     let wide = Text::new(app, "Wide glyphs take two cells: 日本語のテキスト, and emoji too: 🦀✨").selectable(true);
     let picture = ImageView::new(app).image(gradient(app, 64, 32)).protocol(ImageProtocol::Blocks).size(32, 8);

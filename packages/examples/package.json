@@ -1,6 +1,6 @@
 {
   "name": "@clawtui/examples",
-  "version": "0.9.9",
+  "version": "0.9.18",
   "private": true,
   "description": "ClawTUI examples and standalone examples executable",
   "license": "MIT",

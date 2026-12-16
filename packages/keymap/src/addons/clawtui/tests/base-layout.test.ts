@@ -2,7 +2,7 @@ import { Buffer } from "node:buffer"
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { createTestRenderer, type TestRenderer } from "@clawtui/core/testing"
 import { registerBaseLayoutFallback } from "@clawtui/keymap/addons/clawtui"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 import {
   baseLayoutBindings,
@@ -14,7 +14,7 @@ let renderer: TestRenderer
 const diagnostics = createDiagnosticHarness()
 
 function getKeymap(renderer: TestRenderer) {
-  return diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
+  return diagnostics.trackKeymap(createDefaultClawtuiKeymap(renderer))
 }
 
 describe("base layout fallback addon", () => {

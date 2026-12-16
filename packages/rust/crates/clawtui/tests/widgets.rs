@@ -684,6 +684,18 @@ fn scroll_boxes_clip_scroll_and_show_scrollbars() {
     assert_eq!(scroll.scroll_position(), (0.0, 0.0));
     app.scroll(2, 1, false);
     assert_eq!(scroll.scroll_position(), (0.0, 0.0));
+    // A first child's top margin scrolls with it at every height, and scrolled to the end nothing leaks out of the box.
+    for (height, margin) in (1..5).flat_map(|height| (0..5).map(move |margin| (height, margin))) {
+        let app = TestApp::new(12, 6);
+        let scroll = ScrollBox::new(&app).height(height).shrink(0.0).margin_edge(Edge::Top, 1);
+        scroll.add(&View::new(&app).margin_edge(Edge::Top, margin).shrink(0.0).child(&Text::new(&app, "a\nb\nc")));
+        app.root().add(&scroll);
+        app.render();
+        scroll.scroll_to_bottom();
+        let lines = rows(&app);
+        let seen = (scroll.content_view().rect().height, lines[0].clone() + &lines[height as usize + 1]);
+        assert_eq!(seen, (height.max(margin + 3) as f32, String::new()), "height {height}, margin {margin}");
+    }
 }
 
 #[test]
@@ -826,42 +838,31 @@ fn scroll_into_view_reveals_children() {
 }
 
 #[test]
-fn scroll_moves_before_a_frame_add_up_and_clamp_once() {
-    // 10 lines in 4 rows scroll from 0 to 6. `F` renders a frame; a number scrolls by it; a key presses it.
-    let cases: &[(&str, &[&str], f64)] = &[
-        ("moves add up within the range", &["2", "3"], 5.0),
-        ("moves past the start add up", &["-5", "3"], 0.0),
-        ("a move back past the start", &["-5", "6"], 1.0),
-        ("a frame ends the sum at the start", &["-5", "F", "3"], 3.0),
-        ("moves past the end stop at it", &["5", "5", "-3"], 3.0),
-        ("a frame at the end", &["5", "5", "F", "-3"], 3.0),
-        ("a frame between moves within the range", &["2", "F", "3"], 5.0),
-        ("keys add up as moves do", &["home", "down"], 0.0),
-        ("a frame ends the sum of keys", &["home", "F", "down"], 1.0),
-        ("end then a key back", &["end", "up"], 5.0),
-        ("a wheel step ends the sum", &["-5", "wheel", "1"], 2.0),
-        ("a zero move keeps the sum", &["-5", "0", "3"], 0.0),
-    ];
-    for &(name, steps, expected) in cases {
+fn scroll_moves_before_a_frame_land_where_moves_a_frame_apart_do() {
+    // 10 lines in 4 rows scroll from 0 to 6. A number scrolls by it; a key presses it.
+    let steps = ["-5", "-1", "0", "3", "5", "home", "end", "up", "down", "wheel"];
+    let position = |moves: [&str; 3], frames: bool| {
         let app = TestApp::new(20, 4);
         let scroll = scroll_box_with_lines(&app, 10).scrollbars(false);
         scroll.focus();
         app.render();
-        for step in steps {
-            match *step {
-                "F" => {
-                    app.render();
-                }
+        for step in moves {
+            match step {
                 "wheel" => app.scroll(2, 1, true),
                 "home" | "end" | "up" | "down" => app.press(step),
-                delta => {
-                    scroll.scroll_by(0.0, delta.parse().unwrap());
-                }
+                delta => drop(scroll.scroll_by(0.0, delta.parse().unwrap())),
+            }
+            if frames {
+                app.render();
             }
         }
-        assert_eq!(scroll.scroll_position().1, expected, "{name}");
+        let before = scroll.scroll_position().1;
         app.render();
-        assert_eq!(scroll.scroll_position().1, expected, "{name}, after a frame");
+        (before, scroll.scroll_position().1)
+    };
+    for index in 0..steps.len().pow(3) {
+        let moves = [index / 100, index / 10 % 10, index % 10].map(|step| steps[step]);
+        assert_eq!(position(moves, false), position(moves, true), "{moves:?}");
     }
 }
 
@@ -882,7 +883,7 @@ fn scroll_moves_to_the_end_follow_content_added_before_the_frame() {
     assert_eq!(scroll.scroll_position().1, 3.0);
     // Content laid out at zero rows has no end yet, as in Core: a move past that layout's limits is a row, not the end.
     let app = TestApp::new(10, 12);
-    let content = View::new(&app).height(1).shrink(0.0);
+    let content = View::new(&app).height(0).shrink(0.0);
     let scroll = ScrollBox::new(&app).height(0).scrollbars(false).child(&content);
     app.root().add(&scroll);
     app.render();
@@ -1375,12 +1376,37 @@ fn resizing_relays_out_and_notifies() {
         let sizes = sizes.clone();
         move |_cx, width, height| sizes.borrow_mut().push((width, height))
     });
+    let layouts = Rc::new(RefCell::new(Vec::new()));
+    app.on_layout_changed({
+        let layouts = layouts.clone();
+        move |_cx, width, height| layouts.borrow_mut().push((width, height))
+    });
+    // The root's sizes in frames whose layout changed since the last call, once each.
+    let changed = || {
+        app.render();
+        let mut layouts = std::mem::take(&mut *layouts.borrow_mut());
+        layouts.dedup();
+        layouts
+    };
     app.root().add(&Text::new(&app, "a fairly long line"));
     assert_eq!(rows(&app), ["a fairly", "long line"]);
+    assert_eq!(changed(), [(10, 2)]);
     app.resize(20, 1);
     assert_eq!(rows(&app), ["a fairly long line"]);
     assert_eq!(*sizes.borrow(), [(20, 1)]);
     assert_eq!(app.size(), (20, 1));
+    assert_eq!(changed(), [(20, 1)]);
+    // As Core's `layout-changed`: not for a frame with the same layout or a scroll, and for a change without a resize.
+    assert_eq!(changed(), []);
+    let scroll = ScrollBox::new(&app).size(20, 1);
+    app.root().clear();
+    app.root().add(&scroll.add(&Text::new(&app, "1\n2\n3")));
+    assert_eq!(changed(), [(20, 1)]);
+    app.scroll(0, 0, true);
+    assert!(rows(&app)[0].starts_with('2'));
+    assert_eq!(changed(), []);
+    scroll.size(10, 1);
+    assert_eq!(changed(), [(20, 1)]);
 }
 
 #[test]
@@ -1494,7 +1520,7 @@ fn tables_return_their_columns_and_rows() {
 
 #[test]
 fn image_views_decode_and_present_images() {
-    use clawtui::native::{Image, ImageFit, ImageProtocol, SessionOptions};
+    use clawtui::native::{Crop, Image, ImageFit, ImageProtocol, SessionOptions};
     use clawtui::widget::ImageView;
     let app = TestApp::new(4, 2);
     let red = [255u8, 0, 0, 255];
@@ -1516,6 +1542,20 @@ fn image_views_decode_and_present_images() {
     view.image(None);
     assert_eq!(view.fitted_size(60, 40, 2.0), (0, 0));
     app.render();
+
+    // Core's `crop`, in image pixels, set before a red and blue image that fills the view. A crop with a zero side or
+    // outside the image keeps the previous one; `None` shows the whole image again.
+    let image = Image::from_rgba(app.session().context(), 2, 1, &[[255, 0, 0, 255], [0, 0, 255, 255]].concat());
+    let right = Crop { left: 1, top: 0, width: 1, height: 1 };
+    view.fit(ImageFit::Fill).crop(Some(right)).image(image.ok());
+    let colors = || app.render().cells.iter().map(|cell| if cell.bg.r == 255 { 'r' } else { 'b' }).collect::<String>();
+    view.crop(Some(Crop { width: 0, ..right })).crop(Some(Crop { left: 2, ..right }));
+    assert_eq!(colors(), "bbbbbbbb");
+    assert_eq!(view.fit(ImageFit::Contain).fitted_size(60, 40, 2.0), (60, 30));
+    view.crop(None);
+    assert_eq!(view.fitted_size(60, 40, 2.0), (60, 15));
+    view.fit(ImageFit::Fill);
+    assert_eq!(colors(), "rrbbrrbb");
 
     // Three Kitty uploads of noise, which compresses to nothing, are about 12 KB each and do not fit one frame of a
     // 32 KiB Session. A frame sends those that fit and asks for the next, until none wait.
@@ -2815,6 +2855,7 @@ fn moves_into_an_atomic_extmark_go_to_its_nearer_edge() {
     // not a stop; Up from the end of a wrapped mark does not stay there. The cursor is set before the marks.
     for (text, columns, marks, from, keys, to, after) in [
         ("xx @a@b@c yy", 20, &[(3, 5), (5, 7), (7, 9)][..], 2, &["right", "delete", "backspace"][..], 3, "xx @c yy"),
+        ("abab", 20, &[(1, 2), (2, 4)], 1, &["right"], 2, "abab"),
         ("abcdefghijklmno", 20, &[(1, 8), (3, 6)], 3, &["delete"], 3, "abcghijklmno"),
         ("abcdefghijklmno", 20, &[(1, 8), (3, 6)], 6, &["backspace"], 3, "abcghijklmno"),
         ("a日b", 20, &[], 2, &[], 1, "a日b"),

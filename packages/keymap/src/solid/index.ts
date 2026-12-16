@@ -16,12 +16,12 @@ import {
   type JSX,
 } from "solid-js"
 
-type ClawTuiKeymap = Keymap<Renderable, KeyEvent>
+type ClawtuiKeymap = Keymap<Renderable, KeyEvent>
 
-const KeymapContext = createContext<ClawTuiKeymap>()
+const KeymapContext = createContext<ClawtuiKeymap>()
 
 export interface KeymapProviderProps {
-  keymap: ClawTuiKeymap
+  keymap: ClawtuiKeymap
   children: JSX.Element
 }
 
@@ -50,7 +50,7 @@ function resolveBindingsTarget(target: UseBindingsTarget | undefined): Renderabl
   return target?.() ?? undefined
 }
 
-export const useKeymap = (): ClawTuiKeymap => {
+export const useKeymap = (): ClawtuiKeymap => {
   const keymap = useContext(KeymapContext)
 
   if (!keymap) {
@@ -60,7 +60,7 @@ export const useKeymap = (): ClawTuiKeymap => {
   return keymap
 }
 
-function useKeymapStateVersion(keymap: ClawTuiKeymap): Accessor<number> {
+function useKeymapStateVersion(keymap: ClawtuiKeymap): Accessor<number> {
   const [version, setVersion] = createSignal(0)
   let dispose: (() => void) | undefined
 
@@ -83,7 +83,7 @@ function useKeymapStateVersion(keymap: ClawTuiKeymap): Accessor<number> {
  * Reactively derives any view from the current keymap by re-running `selector`
  * on each batched keymap state change.
  */
-export const useKeymapSelector = <T>(selector: (keymap: ClawTuiKeymap) => T): Accessor<T> => {
+export const useKeymapSelector = <T>(selector: (keymap: ClawtuiKeymap) => T): Accessor<T> => {
   const keymap = useKeymap()
   const version = useKeymapStateVersion(keymap)
 

@@ -92,7 +92,7 @@ render(() => (
 
 ```typescript
 const qr = new QRCodeRenderable(renderer, {
-  content: "https://github.com/enophics/clawtui",
+  content: "clawtui.com",
   quietZone: 4,
   scale: 2,
   fit: "contain",
@@ -146,7 +146,7 @@ Set `errorCorrectionLevel` with the QR package error correction enum:
 import { ErrorCorrectionLevel, QRCodeRenderable } from "@clawtui/qrcode"
 
 const qr = new QRCodeRenderable(renderer, {
-  content: "https://github.com/enophics/clawtui",
+  content: "clawtui.com",
   errorCorrectionLevel: ErrorCorrectionLevel.H,
 })
 ```

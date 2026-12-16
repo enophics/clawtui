@@ -3,7 +3,7 @@ import { BoxRenderable, TextareaRenderable, type Renderable } from "@clawtui/cor
 import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import { registerExCommands, registerLeader } from "@clawtui/keymap/addons"
 import { registerManagedTextareaLayer } from "@clawtui/keymap/addons/clawtui"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
@@ -32,7 +32,7 @@ describe("keymap addon composition", () => {
   })
 
   test("leader, ex commands, managed textareas, passthrough typing, and focus traversal compose together", () => {
-    const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
+    const keymap = diagnostics.trackKeymap(createDefaultClawtuiKeymap(renderer))
     const alpha = createFocusableBox("alpha")
     const beta = createFocusableBox("beta")
     const notes = new TextareaRenderable(renderer, {

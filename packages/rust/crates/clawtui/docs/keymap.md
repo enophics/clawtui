@@ -44,7 +44,7 @@ compile error. A key that does not continue a pending sequence clears it and is 
 
 | `@clawtui/keymap`                                                                        | `clawtui::keymap`                                                                                           |
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `createDefaultClawTuiKeymap(renderer)`                                                   | `Keymap::new()`: default parser, default event matcher, `enabled` and metadata fields built in              |
+| `createDefaultClawtuiKeymap(renderer)`                                                   | `Keymap::new()`: default parser, default event matcher, `enabled` and metadata fields built in              |
 | `registerLayer(layer)`                                                                   | `keymap.register_layer(layer) -> Disposer`; dropping the `Disposer` unregisters, `forget()` keeps the layer |
 | `registerLayerFields({ mode })` + `setData`                                              | `Layer::require(name, value)` + `keymap.set_data(name, value)`                                              |
 | `registerToken`, `registerLeader`                                                        | `keymap.register_token(name, key)`, `addons::leader`                                                        |

@@ -1,6 +1,6 @@
 # clawtui-sys
 
-Raw FFI declarations for [ClawTUI](https://github.com/enophics/clawtui)'s checked C ABI
+Raw FFI declarations for [ClawTUI](https://clawtui.com)'s checked C ABI
 (`clawtui.h`), generated from the header. The safe API is
 [`clawtui`](https://crates.io/crates/clawtui); most apps never use this crate
 directly. Versions 0.9.4 and 0.9.5 were published as `enophics-clawtui-sys`.

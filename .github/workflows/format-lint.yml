@@ -14,11 +14,11 @@ concurrency:
 jobs:
   fmt:
     name: Format Check
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code
-        uses: useblacksmith/checkout@v1
+        uses: actions/checkout@v6
 
       - name: Restore Bun install cache
         uses: ./.github/actions/restore-bun-cache
@@ -43,11 +43,11 @@ jobs:
 
   lint:
     name: Lint Check
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code
-        uses: useblacksmith/checkout@v1
+        uses: actions/checkout@v6
 
       - name: Restore Bun install cache
         uses: ./.github/actions/restore-bun-cache
@@ -72,7 +72,7 @@ jobs:
   checks-complete:
     name: Format and Lint
     needs: [fmt, lint]
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     if: always()
 
     steps:

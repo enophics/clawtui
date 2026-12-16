@@ -1,5 +1,5 @@
 import { BoxRenderable, KeyEvent, type Renderable } from "@clawtui/core"
-import { createClawTuiKeymap, createDefaultClawTuiKeymap, createClawTuiKeymapHost } from "../clawtui.js"
+import { createClawtuiKeymap, createDefaultClawtuiKeymap, createClawtuiKeymapHost } from "../clawtui.js"
 import * as addons from "../addons/index.js"
 import {
   type ActiveKey,
@@ -15,7 +15,7 @@ import {
 import { type TestRenderer } from "@clawtui/core/testing"
 import { type DiagnosticHarness } from "./diagnostic-harness.js"
 
-export type ClawTuiKeymap = Keymap<Renderable, KeyEvent>
+export type ClawtuiKeymap = Keymap<Renderable, KeyEvent>
 
 export interface ReactiveBoolean extends ReactiveMatcher {
   set(next: boolean): void
@@ -34,32 +34,32 @@ export function createKeymapTestHelpers(diagnostics: DiagnosticHarness, getRende
     })
   }
 
-  function getActiveKey(keymap: ClawTuiKeymap, name: string, options?: ActiveKeyOptions): ActiveKey | undefined {
+  function getActiveKey(keymap: ClawtuiKeymap, name: string, options?: ActiveKeyOptions): ActiveKey | undefined {
     return keymap.getActiveKeys(options).find((candidate) => candidate.stroke.name === name)
   }
 
-  function getActiveKeyNames(keymap: ClawTuiKeymap): string[] {
+  function getActiveKeyNames(keymap: ClawtuiKeymap): string[] {
     return keymap
       .getActiveKeys()
       .map((candidate) => candidate.stroke.name)
       .sort()
   }
 
-  function getParserKeymap(): ClawTuiKeymap {
-    const keymap: ClawTuiKeymap = createClawTuiKeymap(getRenderer())
+  function getParserKeymap(): ClawtuiKeymap {
+    const keymap: ClawtuiKeymap = createClawtuiKeymap(getRenderer())
     diagnostics.trackKeymap(keymap)
     addons.registerDefaultKeys(keymap)
     return keymap
   }
 
-  function getKeymap(renderer: TestRenderer): ClawTuiKeymap {
-    const keymap: ClawTuiKeymap = createDefaultClawTuiKeymap(renderer)
+  function getKeymap(renderer: TestRenderer): ClawtuiKeymap {
+    const keymap: ClawtuiKeymap = createDefaultClawtuiKeymap(renderer)
     diagnostics.trackKeymap(keymap)
     return keymap
   }
 
-  function getGraphKeymap(renderer: TestRenderer): ClawTuiKeymap {
-    const keymap = new Keymap(createClawTuiKeymapHost(renderer))
+  function getGraphKeymap(renderer: TestRenderer): ClawtuiKeymap {
+    const keymap = new Keymap(createClawtuiKeymapHost(renderer))
     addons.registerDefaultKeys(keymap)
     addons.registerEnabledFields(keymap)
     addons.registerMetadataFields(keymap)
@@ -67,29 +67,29 @@ export function createKeymapTestHelpers(diagnostics: DiagnosticHarness, getRende
     return keymap
   }
 
-  function createBareKeymap(renderer: TestRenderer): ClawTuiKeymap {
-    const keymap: ClawTuiKeymap = createClawTuiKeymap(renderer)
+  function createBareKeymap(renderer: TestRenderer): ClawtuiKeymap {
+    const keymap: ClawtuiKeymap = createClawtuiKeymap(renderer)
     diagnostics.trackKeymap(keymap)
     return keymap
   }
 
-  function getCommand(keymap: ClawTuiKeymap, name: string) {
+  function getCommand(keymap: ClawtuiKeymap, name: string) {
     return keymap.getCommands().find((candidate) => candidate.name === name)
   }
 
-  function getCommandEntry(keymap: ClawTuiKeymap, name: string) {
+  function getCommandEntry(keymap: ClawtuiKeymap, name: string) {
     return keymap.getCommandEntries().find((candidate) => candidate.command.name === name)
   }
 
   function getActiveKeyDisplay(
-    keymap: ClawTuiKeymap,
+    keymap: ClawtuiKeymap,
     display: string,
     options?: ActiveKeyOptions,
   ): ActiveKey | undefined {
     return keymap.getActiveKeys(options).find((candidate) => candidate.display === display)
   }
 
-  function captureDiagnostics(keymap: ClawTuiKeymap): {
+  function captureDiagnostics(keymap: ClawtuiKeymap): {
     warningEvents: WarningEvent[]
     errorEvents: ErrorEvent[]
     warnings: string[]

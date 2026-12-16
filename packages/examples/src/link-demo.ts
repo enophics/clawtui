@@ -166,7 +166,7 @@ export function run(renderer: CliRenderer): void {
     t`${bold(fg("#f472b6")("♥ Project Info"))}
 
 ${fg("#e2e8f0")("Source:")} ${link("https://github.com/enophics/clawtui")(fg("#38bdf8")("GitHub Repository"))}
-${fg("#e2e8f0")("Web:")}    ${link("https://github.com/enophics/clawtui")(fg("#34d399")("Official Website"))}
+${fg("#e2e8f0")("Web:")}    ${link("https://clawtui.com")(fg("#34d399")("Official Website"))}
 ${fg("#e2e8f0")("License:")} ${link("https://github.com/enophics/clawtui/blob/main/LICENSE")(fg("#fbbf24")("MIT"))}`,
   )
 

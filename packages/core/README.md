@@ -1,7 +1,7 @@
-<!-- Keep the project introduction aligned with the repository README and https://github.com/enophics/clawtui. -->
+<!-- Keep the project introduction aligned with the repository README and clawtui.com. -->
 
 <p align="center">
-  <a href="https://github.com/enophics/clawtui">
+  <a href="https://clawtui.com">
     <img alt="ClawTUI logo" src="https://clawtui.com/clawtui-logo-auto.svg" width="270" />
   </a>
 </p>
@@ -21,7 +21,7 @@ ClawTUI is a library to build terminal user interfaces.
 
 Claw uses ClawTUI in production for millions of users.
 
-[Website](https://github.com/enophics/clawtui) | [Documentation](https://clawtui.com/docs) | [Packages](https://clawtui.com/packages)
+[Website](https://clawtui.com) | [Documentation](https://clawtui.com/docs) | [Packages](https://clawtui.com/packages)
 
 ## ClawTUI Core
 
@@ -62,7 +62,7 @@ surfaces, not application APIs.
 Install the ClawTUI documentation as a skill for your AI coding assistant with [`npx skills`](https://skills.sh):
 
 ```bash
-npx skills add https://github.com/enophics/clawtui --skill clawtui
+npx skills add https://clawtui.com --skill clawtui
 ```
 
 Add `-g` to install the skill globally. The skill matches the latest release, and `npx skills update` moves it to each

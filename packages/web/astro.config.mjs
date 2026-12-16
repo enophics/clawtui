@@ -123,7 +123,7 @@ const codeCobalt = {
 // scripts/build-site.ts writes the sitemap after it merges the channels.
 export default defineConfig({
   integrations: [mdx()],
-  site: "https://github.com/enophics/clawtui",
+  site: "https://clawtui.com",
   build: {
     // The release channel's build keeps its assets under /docs so its tree can be merged into the main build.
     assets: process.env.CLAWTUI_ASTRO_ASSETS || "_astro",

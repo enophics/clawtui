@@ -105,7 +105,7 @@ See [Lifecycle and cleanup](/docs/core-concepts/lifecycle) for renderer ownershi
 
 | Package                   | Host factory                        | Bare keymap factory             | Default keymap factory                 |
 | ------------------------- | ----------------------------------- | ------------------------------- | -------------------------------------- |
-| `@clawtui/keymap/clawtui` | `createClawTuiKeymapHost(renderer)` | `createClawTuiKeymap(renderer)` | `createDefaultClawTuiKeymap(renderer)` |
+| `@clawtui/keymap/clawtui` | `createClawtuiKeymapHost(renderer)` | `createClawtuiKeymap(renderer)` | `createDefaultClawtuiKeymap(renderer)` |
 | `@clawtui/keymap/html`    | `createHtmlKeymapHost(root)`        | `createHtmlKeymap(root)`        | `createDefaultHtmlKeymap(root)`        |
 
 A host factory returns `KeymapHost`. A bare keymap factory adds only the host.
@@ -115,9 +115,9 @@ A default keymap factory also installs the small default addon set for that host
 
 `@clawtui/keymap/clawtui` exports exactly these runtime helpers:
 
-- `createClawTuiKeymapHost(renderer)`
-- `createClawTuiKeymap(renderer)`
-- `createDefaultClawTuiKeymap(renderer)`
+- `createClawtuiKeymapHost(renderer)`
+- `createClawtuiKeymap(renderer)`
+- `createDefaultClawtuiKeymap(renderer)`
 
 The entry point uses `CliRenderer`, `Renderable`, and `KeyEvent` from `@clawtui/core`.
 
@@ -125,10 +125,10 @@ The entry point uses `CliRenderer`, `Renderable`, and `KeyEvent` from `@clawtui/
 
 ```ts
 import { createCliRenderer } from "@clawtui/core"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 
 const renderer = await createCliRenderer()
-const keymap = createDefaultClawTuiKeymap(renderer)
+const keymap = createDefaultClawtuiKeymap(renderer)
 
 keymap.registerLayer({
   commands: [
@@ -143,7 +143,7 @@ keymap.registerLayer({
 })
 ```
 
-Use `createClawTuiKeymap(renderer)` when you want to install every parser and addon yourself.
+Use `createClawtuiKeymap(renderer)` when you want to install every parser and addon yourself.
 Both keymap factories throw if the renderer is already destroyed.
 
 ### ClawTUI behavior
@@ -169,7 +169,7 @@ Press and release events keep all ClawTUI-specific `KeyEvent` fields. Addons can
 
 ### ClawTUI default set
 
-`createDefaultClawTuiKeymap(renderer)` installs these addons in order:
+`createDefaultClawtuiKeymap(renderer)` installs these addons in order:
 
 1. `registerDefaultKeys()`
 2. `registerEnabledFields()`

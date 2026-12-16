@@ -27,13 +27,13 @@ env:
 jobs:
   site:
     name: Docs and Site
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: packages/web
     steps:
       - name: Checkout code
-        uses: useblacksmith/checkout@v1
+        uses: actions/checkout@v6
 
       - name: Restore Bun install cache
         uses: ./.github/actions/restore-bun-cache

@@ -20,7 +20,7 @@ import { type ActiveKey, type Command, type DispatchEvent, type Keymap } from "@
 import * as addons from "@clawtui/keymap/addons/clawtui"
 import { formatKeySequence } from "@clawtui/keymap/extras"
 import { getGraphSnapshot, type GraphBinding, type GraphSnapshot } from "@clawtui/keymap/extras/graph"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 const P = {
@@ -121,9 +121,9 @@ const CLAW_LOGO = {
   right: ["             ▄     ", "█▀▀▀ █▀▀█ █▀▀█ █▀▀█", "█___ █__█ █__█ █^^^", "▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀"],
 } as const
 
-type ClawTuiGraphSnapshot = GraphSnapshot<Renderable, KeyEvent>
-type ClawTuiGraphBinding = GraphBinding<Renderable, KeyEvent>
-type ClawTuiDispatchEvent = DispatchEvent<Renderable, KeyEvent>
+type ClawtuiGraphSnapshot = GraphSnapshot<Renderable, KeyEvent>
+type ClawtuiGraphBinding = GraphBinding<Renderable, KeyEvent>
+type ClawtuiDispatchEvent = DispatchEvent<Renderable, KeyEvent>
 
 interface SequencePartLike {
   match: string
@@ -132,7 +132,7 @@ interface SequencePartLike {
 }
 
 interface TerminalGraphPulse {
-  phase: ClawTuiDispatchEvent["phase"]
+  phase: ClawtuiDispatchEvent["phase"]
   layerOrder?: number
   bindingIndex?: number
   command?: string
@@ -767,7 +767,7 @@ function getLayerPulse(layerOrder: number): number {
   return pulseValue
 }
 
-function getBindingPulse(binding: ClawTuiGraphBinding): number {
+function getBindingPulse(binding: ClawtuiGraphBinding): number {
   let pulseValue = 0
   for (const pulse of graphPulses) {
     if (pulse.bindingIndex !== undefined) {
@@ -788,7 +788,7 @@ function getBindingPulse(binding: ClawTuiGraphBinding): number {
   return pulseValue
 }
 
-function getCommandPulse(command: ClawTuiGraphSnapshot["commands"][number]): number {
+function getCommandPulse(command: ClawtuiGraphSnapshot["commands"][number]): number {
   let pulseValue = 0
   for (const pulse of graphPulses) {
     if (pulse.command !== command.name) {
@@ -818,7 +818,7 @@ function pruneGraphPulses(): void {
   graphPulses = graphPulses.filter((pulse) => pulse.remainingMs > 0)
 }
 
-function getPulsePhase(binding: ClawTuiGraphBinding): ClawTuiDispatchEvent["phase"] | undefined {
+function getPulsePhase(binding: ClawtuiGraphBinding): ClawtuiDispatchEvent["phase"] | undefined {
   for (const pulse of graphPulses) {
     if (pulse.bindingIndex !== undefined) {
       if (pulse.layerOrder !== binding.sourceLayerOrder) {
@@ -840,7 +840,7 @@ function getPulsePhase(binding: ClawTuiGraphBinding): ClawTuiDispatchEvent["phas
   return undefined
 }
 
-function getPulseMarker(pulse: number, phase: ClawTuiDispatchEvent["phase"] | undefined): string {
+function getPulseMarker(pulse: number, phase: ClawtuiDispatchEvent["phase"] | undefined): string {
   if (phase === "binding-reject") {
     return "!"
   }
@@ -864,7 +864,7 @@ function getPulseMarker(pulse: number, phase: ClawTuiDispatchEvent["phase"] | un
   return " "
 }
 
-function getPendingBindingIds(snapshot: ClawTuiGraphSnapshot): Set<string> {
+function getPendingBindingIds(snapshot: ClawtuiGraphSnapshot): Set<string> {
   const ids = new Set<string>()
   for (const node of snapshot.sequenceNodes) {
     if (!node.pending && !node.pendingPath) {
@@ -879,11 +879,11 @@ function getPendingBindingIds(snapshot: ClawTuiGraphSnapshot): Set<string> {
   return ids
 }
 
-function isBindingPending(binding: ClawTuiGraphBinding, snapshot: ClawTuiGraphSnapshot): boolean {
+function isBindingPending(binding: ClawtuiGraphBinding, snapshot: ClawtuiGraphSnapshot): boolean {
   return getPendingBindingIds(snapshot).has(binding.id)
 }
 
-function formatGraphBindingKey(binding: ClawTuiGraphBinding): string {
+function formatGraphBindingKey(binding: ClawtuiGraphBinding): string {
   return formatKeySequence(binding.sequence, KEY_FORMAT_OPTIONS) || "bind"
 }
 
@@ -891,7 +891,7 @@ function getGraphCommandLabel(commandName: string): string {
   return commandName.replace(/^:/, "")
 }
 
-function getGraphBindingCommandLabel(binding: ClawTuiGraphBinding, snapshot: ClawTuiGraphSnapshot): string {
+function getGraphBindingCommandLabel(binding: ClawtuiGraphBinding, snapshot: ClawtuiGraphSnapshot): string {
   const resolved = binding.commandIds
     .map((id) => snapshot.commands.find((command) => command.id === id)?.name)
     .filter((name): name is string => !!name)
@@ -936,13 +936,13 @@ function getGraphTargetLabel(target: Renderable | undefined): string {
   return target.id.replace(/^keymap-demo-/, "")
 }
 
-function getGraphLayerLabel(layer: ClawTuiGraphSnapshot["layers"][number]): string {
+function getGraphLayerLabel(layer: ClawtuiGraphSnapshot["layers"][number]): string {
   return `${getGraphTargetLabel(layer.target)}:${layer.order}`
 }
 
 function getGraphLayerRail(
-  snapshot: ClawTuiGraphSnapshot,
-  visibleBindings: readonly ClawTuiGraphBinding[],
+  snapshot: ClawtuiGraphSnapshot,
+  visibleBindings: readonly ClawtuiGraphBinding[],
 ): TextChunk[] {
   const visibleLayerIds = new Set(visibleBindings.map((binding) => binding.layerId))
   const visibleLayers = snapshot.layers.filter((layer) => layer.active && visibleLayerIds.has(layer.id))
@@ -974,7 +974,7 @@ function getGraphPanelRows(): number {
   return Math.max(GRAPH_MIN_PANEL_ROWS, graphText?.height ?? GRAPH_MIN_PANEL_ROWS)
 }
 
-function getVisibleGraphBindings(snapshot: ClawTuiGraphSnapshot, limit: number): ClawTuiGraphBinding[] {
+function getVisibleGraphBindings(snapshot: ClawtuiGraphSnapshot, limit: number): ClawtuiGraphBinding[] {
   const pendingBindingIds = getPendingBindingIds(snapshot)
 
   return [...snapshot.bindings]
@@ -994,11 +994,11 @@ function getVisibleGraphBindings(snapshot: ClawTuiGraphSnapshot, limit: number):
     .slice(0, limit)
 }
 
-function buildGraphBindingLine(binding: ClawTuiGraphBinding, snapshot: ClawTuiGraphSnapshot): TextChunk[] {
+function buildGraphBindingLine(binding: ClawtuiGraphBinding, snapshot: ClawtuiGraphSnapshot): TextChunk[] {
   const layer = snapshot.layers.find((candidate) => candidate.id === binding.layerId)
   const command = binding.commandIds
     .map((id) => snapshot.commands.find((candidate) => candidate.id === id))
-    .find((candidate): candidate is ClawTuiGraphSnapshot["commands"][number] => !!candidate)
+    .find((candidate): candidate is ClawtuiGraphSnapshot["commands"][number] => !!candidate)
   const bindingPulse = getBindingPulse(binding)
   const commandPulse = command ? getCommandPulse(command) : 0
   const pending = isBindingPending(binding, snapshot)
@@ -1171,7 +1171,7 @@ function cleanupGraphAnimation(renderer: CliRenderer): void {
   stopGraphAnimation(renderer)
 }
 
-function addGraphPulse(renderer: CliRenderer, event: ClawTuiDispatchEvent): void {
+function addGraphPulse(renderer: CliRenderer, event: ClawtuiDispatchEvent): void {
   const command = typeof event.command === "string" ? event.command : undefined
   const durationMs = event.phase === "binding-reject" ? GRAPH_REJECT_PULSE_DURATION_MS : GRAPH_PULSE_DURATION_MS
   graphPulses = [
@@ -2740,7 +2740,7 @@ export function run(renderer: CliRenderer): void {
   })
   logoCard.add(logoOverlayHintText)
 
-  const keymapInstance = createDefaultClawTuiKeymap(renderer)
+  const keymapInstance = createDefaultClawtuiKeymap(renderer)
 
   registerCommandLayers(renderer, keymapInstance)
   addLog("Tab switches focus across panels and editors.")

@@ -1,0 +1,19 @@
+base 0.9.13
++ @clawtui/core: interface ProgramResume
++ @clawtui/core: method CliRenderer.clearProgramResume(): boolean
++ @clawtui/core: method CliRenderer.setProgramResume(resume: ProgramResume): boolean
++ @clawtui/core: method NativeSession.setProgramResume(token: string, resume: ProgramResume | null): boolean
++ @clawtui/core: property ProgramResume.argv: readonly string[]
++ @clawtui/core: property ProgramResume.cwd?: string
+- @clawtui/core: type NativeSessionControl = { kind: "capability-response"; bytes: Uint8Array; } | { kind: "palette-query"; bytes: Uint8Array; sentinel?: boolean; } | { kind: "title"; title: string; } | { kind: "mouse"; mode: "disabled" | "drag" | "motion"; } | { kind: "kitty-keyboard-flags"; flags: number; } | { kind: "program-status"; status: ProgramStatus; } | { kind: "query-pixel-resolution" | "query-theme-colors"; sentinel?: boolean; } | { kind: "restore-modes" | "reset-background" | "end-reply-sentinel"; }
++ @clawtui/core: type NativeSessionControl = { kind: "capability-response"; bytes: Uint8Array; } | { kind: "palette-query"; bytes: Uint8Array; sentinel?: boolean; } | { kind: "title"; title: string; } | { kind: "mouse"; mode: "disabled" | "drag" | "motion"; } | { kind: "kitty-keyboard-flags"; flags: number; } | { kind: "program-status"; status: ProgramStatus; } | { kind: "program-resume"; token: string; pid: number; time: number; resume: ProgramResume | null; } | { kind: "query-pixel-resolution" | "query-theme-colors"; sentinel?: boolean; } | { kind: "restore-modes" | "reset-background" | "end-reply-sentinel"; }
++ clawtui.h: const OT_CONTROL_PROGRAM_RESUME = 13
++ clawtui.h: const OT_PROGRAM_RESUME_CLEAR = 1
++ clawtui.h: field ot_session_program_resume.argc: uint32_t, offset 24
++ clawtui.h: field ot_session_program_resume.cwd_len: uint32_t, offset 20
++ clawtui.h: field ot_session_program_resume.flags: uint32_t, offset 12
++ clawtui.h: field ot_session_program_resume.pid: uint32_t, offset 8
++ clawtui.h: field ot_session_program_resume.reserved: uint32_t, offset 28
++ clawtui.h: field ot_session_program_resume.time: uint64_t, offset 0
++ clawtui.h: field ot_session_program_resume.token_len: uint32_t, offset 16
++ clawtui.h: struct ot_session_program_resume

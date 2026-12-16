@@ -26,37 +26,37 @@ not ClawTUI configuration keys. Read [Terminal capabilities](/docs/reference/ter
 | `XDG_CONFIG_HOME`               | `string`  | `""`             | First configuration lookup  | Base directory for user-specific configuration files |
 | `XDG_DATA_HOME`                 | `string`  | `""`             | First data lookup           | Base directory for user-specific data files          |
 | `OTUI_PALETTE_IDLE_TIMEOUT_MS`  | `number`  | `300`            | First palette query         | Silence in milliseconds before palette fallback      |
-| `OPENTUI_FORCE_WCWIDTH`         | presence  | unset            | Renderer creation           | Use wcwidth for character width calculations         |
-| `OPENTUI_FORCE_UNICODE`         | presence  | unset            | Renderer creation           | Use the Unicode width method (mode 2027)             |
-| `OPENTUI_FORCE_NOZWJ`           | presence  | unset            | Renderer creation           | Use the no_zwj width method                          |
-| `OPENTUI_GRAPHICS`              | `string`  | unset, automatic | Renderer creation           | Control Kitty and Sixel detection                    |
-| `OPENTUI_IMAGE_PROTOCOL`        | `string`  | `"auto"`         | Renderer creation           | Select `auto`, `kitty`, `sixel`, or `blocks`         |
-| `OPENTUI_FORCE_EXPLICIT_WIDTH`  | `string`  | unset            | Renderer creation           | Force or disable explicit-width detection            |
-| `OPENTUI_FORCE_TRUECOLOR`       | `string`  | unset            | Renderer creation           | `1` or `true` forces 24-bit color output             |
-| `OPENTUI_NOTIFICATION_PROTOCOL` | `string`  | unset, automatic | Renderer creation           | Override the terminal notification protocol          |
-| `OPENTUI_NOTIFICATIONS`         | `string`  | unset, enabled   | Renderer creation           | Disable terminal notification detection              |
+| `CLAWTUI_FORCE_WCWIDTH`         | presence  | unset            | Renderer creation           | Use wcwidth for character width calculations         |
+| `CLAWTUI_FORCE_UNICODE`         | presence  | unset            | Renderer creation           | Use the Unicode width method (mode 2027)             |
+| `CLAWTUI_FORCE_NOZWJ`           | presence  | unset            | Renderer creation           | Use the no_zwj width method                          |
+| `CLAWTUI_GRAPHICS`              | `string`  | unset, automatic | Renderer creation           | Control Kitty and Sixel detection                    |
+| `CLAWTUI_IMAGE_PROTOCOL`        | `string`  | `"auto"`         | Renderer creation           | Select `auto`, `kitty`, `sixel`, or `blocks`         |
+| `CLAWTUI_FORCE_EXPLICIT_WIDTH`  | `string`  | unset            | Renderer creation           | Force or disable explicit-width detection            |
+| `CLAWTUI_FORCE_TRUECOLOR`       | `string`  | unset            | Renderer creation           | `1` or `true` forces 24-bit color output             |
+| `CLAWTUI_NOTIFICATION_PROTOCOL` | `string`  | unset, automatic | Renderer creation           | Override the terminal notification protocol          |
+| `CLAWTUI_NOTIFICATIONS`         | `string`  | unset, enabled   | Renderer creation           | Disable terminal notification detection              |
 | `OTUI_USE_CONSOLE`              | `boolean` | `true`           | Renderer console activation | Enable global `console.*` capture                    |
 | `OTUI_USE_ALTERNATE_SCREEN`     | `boolean` | unset            | Renderer creation           | Override `screenMode`                                |
 | `OTUI_OVERRIDE_STDOUT`          | `boolean` | unset            | Renderer creation           | Override `externalOutputMode`                        |
 | `OTUI_STDOUT_THREAD`            | `boolean` | `true`           | Native session creation     | Write terminal stdout from a native thread           |
 | `CELL_ASPECT_RATIO`             | `number`  | computed         | `ThreeCliRenderer` creation | Override the Three.js cell aspect ratio              |
 
-`OPENTUI_FORCE_WCWIDTH`, `OPENTUI_FORCE_UNICODE`, and `OPENTUI_FORCE_NOZWJ` are native presence flags. Any value,
+`CLAWTUI_FORCE_WCWIDTH`, `CLAWTUI_FORCE_UNICODE`, and `CLAWTUI_FORCE_NOZWJ` are native presence flags. Any value,
 including `0` or `false`, enables the override. Leave the variable unset to disable it.
 
-`OPENTUI_GRAPHICS` recognizes only lowercase `false` or `0` to disable graphics detection. Lowercase `true` or `1`
-keeps automatic detection. Other values do not change automatic behavior. `OPENTUI_IMAGE_PROTOCOL` is
+`CLAWTUI_GRAPHICS` recognizes only lowercase `false` or `0` to disable graphics detection. Lowercase `true` or `1`
+keeps automatic detection. Other values do not change automatic behavior. `CLAWTUI_IMAGE_PROTOCOL` is
 case-insensitive. Invalid values keep `auto`. Forcing an unsupported protocol can produce incorrect output.
 
-`OPENTUI_FORCE_EXPLICIT_WIDTH=true` or `1` forces explicit-width support. `false` or `0` disables it and skips the OSC
+`CLAWTUI_FORCE_EXPLICIT_WIDTH=true` or `1` forces explicit-width support. `false` or `0` disables it and skips the OSC
 66 query, for example on older terminals. Other values keep automatic detection.
 
-`OPENTUI_FORCE_TRUECOLOR=1` or `true` forces 24-bit color, also inside GNU Screen, which gets 256 colors otherwise.
+`CLAWTUI_FORCE_TRUECOLOR=1` or `true` forces 24-bit color, also inside GNU Screen, which gets 256 colors otherwise.
 Use it when Screen's `truecolor` setting is on. Other values keep automatic detection.
 
-`OPENTUI_NOTIFICATION_PROTOCOL` accepts `osc9`, `osc777`, `osc99`, and `none` without case sensitivity. `0`, `false`,
+`CLAWTUI_NOTIFICATION_PROTOCOL` accepts `osc9`, `osc777`, `osc99`, and `none` without case sensitivity. `0`, `false`,
 and `off` also disable notifications. `1`, `true`, and `on` keep automatic detection. Use an override only when terminal
-detection selects the wrong protocol. `OPENTUI_NOTIFICATIONS=0`, `false`, or `off` disables notifications without
+detection selects the wrong protocol. `CLAWTUI_NOTIFICATIONS=0`, `false`, or `off` disables notifications without
 changing other capability detection.
 
 `OTUI_PALETTE_IDLE_TIMEOUT_MS` bounds palette detection when a terminal reports OSC support but does not answer color
@@ -74,7 +74,7 @@ captures stdout only in `"split-footer"`. Any other explicit value forces passth
 
 | Variable                             | Type     | Default | Read time  | Purpose                                                           |
 | ------------------------------------ | -------- | ------- | ---------- | ----------------------------------------------------------------- |
-| `OPENTUI_EXPERIMENTAL_VIDEO_HWACCEL` | `string` | unset   | Video open | Decode [video](/docs/components/video) with VideoToolbox on macOS |
+| `CLAWTUI_EXPERIMENTAL_VIDEO_HWACCEL` | `string` | unset   | Video open | Decode [video](/docs/components/video) with VideoToolbox on macOS |
 
 Only exactly `1` or `true` enables hardware decoding. Other platforms, other values, and hardware failures decode in
 software. The variable can change or disappear in any release.

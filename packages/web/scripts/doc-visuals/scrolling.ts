@@ -10,7 +10,7 @@ import {
   registerCorePlugin,
 } from "@clawtui/core"
 import type { TestRendererSetup } from "@clawtui/core/testing"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import type { DocVisualFixture } from "./shared"
 
 const foreground = RGBA.defaultForeground()
@@ -222,7 +222,7 @@ export const scrollingVisuals: DocVisualFixture[] = [
     width: 18,
     height: 2,
     render({ renderer }) {
-      const keymap = createDefaultClawTuiKeymap(renderer)
+      const keymap = createDefaultClawtuiKeymap(renderer)
 
       keymap.registerLayer({
         commands: [

@@ -37,12 +37,12 @@ It also exports these types:
 
 ```tsx
 import { createCliRenderer } from "@clawtui/core"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { KeymapProvider, useBindings } from "@clawtui/keymap/solid"
 import { render } from "@clawtui/solid"
 
 const renderer = await createCliRenderer()
-const keymap = createDefaultClawTuiKeymap(renderer)
+const keymap = createDefaultClawtuiKeymap(renderer)
 
 function App() {
   useBindings(() => ({

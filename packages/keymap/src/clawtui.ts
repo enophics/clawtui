@@ -33,7 +33,7 @@ function normalizeRuntimePlatform(platform: NodeJS.Platform | string | undefined
   return "unknown"
 }
 
-function createClawTuiHostMetadata(renderer: CliRenderer): HostMetadata {
+function createClawtuiHostMetadata(renderer: CliRenderer): HostMetadata {
   const platform = normalizeRuntimePlatform(process.platform)
   const hasKittyKeyboard = renderer.capabilities?.kitty_keyboard === true
 
@@ -50,10 +50,10 @@ function createClawTuiHostMetadata(renderer: CliRenderer): HostMetadata {
   }
 }
 
-export function createClawTuiKeymapHost(renderer: CliRenderer): KeymapHost<Renderable, KeyEvent> {
+export function createClawtuiKeymapHost(renderer: CliRenderer): KeymapHost<Renderable, KeyEvent> {
   return {
     get metadata() {
-      return createClawTuiHostMetadata(renderer)
+      return createClawtuiHostMetadata(renderer)
     },
     rootTarget: renderer.root,
     get isDestroyed() {
@@ -115,20 +115,20 @@ export function createClawTuiKeymapHost(renderer: CliRenderer): KeymapHost<Rende
   }
 }
 
-export function createClawTuiKeymap(renderer: CliRenderer): Keymap<Renderable, KeyEvent> {
+export function createClawtuiKeymap(renderer: CliRenderer): Keymap<Renderable, KeyEvent> {
   if (renderer.isDestroyed) {
     throw new Error("Cannot create a keymap for a destroyed renderer")
   }
 
-  return new Keymap(createClawTuiKeymapHost(renderer))
+  return new Keymap(createClawtuiKeymapHost(renderer))
 }
 
-export function createDefaultClawTuiKeymap(renderer: CliRenderer): Keymap<Renderable, KeyEvent> {
+export function createDefaultClawtuiKeymap(renderer: CliRenderer): Keymap<Renderable, KeyEvent> {
   if (renderer.isDestroyed) {
     throw new Error("Cannot create a keymap for a destroyed renderer")
   }
 
-  const keymap = new Keymap(createClawTuiKeymapHost(renderer))
+  const keymap = new Keymap(createClawtuiKeymapHost(renderer))
   registerDefaultKeys(keymap)
   registerEnabledFields(keymap)
   registerMetadataFields(keymap)

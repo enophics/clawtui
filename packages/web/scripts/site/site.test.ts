@@ -18,7 +18,7 @@ function site(files: Record<string, string>): string {
 }
 
 const page = (body: string, head = "") => `<!doctype html><html><head>${head}</head><body>${body}</body></html>`
-const options = { site: "https://github.com/enophics/clawtui", nextBase: "/docs/next" }
+const options = { site: "https://clawtui.com", nextBase: "/docs/next" }
 
 test("the skill archive is a deterministic ustar archive that tar reads back", async () => {
   const encoder = new TextEncoder()
@@ -90,7 +90,7 @@ test("the sitemap lists indexable pages only", async () => {
     "docs/search-index.json": "[]",
   })
 
-  expect(await writeSitemap(root, "https://github.com/enophics/clawtui")).toEqual(["https://clawtui.com/docs/", "https://github.com/enophics/clawtui"])
+  expect(await writeSitemap(root, "https://clawtui.com")).toEqual(["https://clawtui.com/docs/", "https://clawtui.com/"])
   expect(readFileSync(join(root, "sitemap-index.xml"), "utf8")).toContain(
     "<loc>https://clawtui.com/sitemap-0.xml</loc>",
   )

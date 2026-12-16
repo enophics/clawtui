@@ -728,6 +728,8 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
 
     // Always just try to enable bracketed paste, even if it was reported as not supported
     self.caps.bracketed_paste = true;
+    // The same for focus reports: Konsole, Zellij, mosh and tmux before 3.6 send them but answer no DECRQM 1004.
+    self.caps.focus_tracking = true;
 
     if (self.opts.remote_mode == .remote) {
         self.remote = true;
@@ -759,7 +761,7 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
         if (std.mem.eql(u8, colorterm, "truecolor") or std.mem.eql(u8, colorterm, "24bit")) self.caps.rgb = true;
     }
     // The explicit override, for screen with `truecolor on` or a terminal that answers no query.
-    const force_truecolor = env_map.get("OPENTUI_FORCE_TRUECOLOR") orelse "";
+    const force_truecolor = env_map.get("CLAWTUI_FORCE_TRUECOLOR") orelse "";
     if (std.mem.eql(u8, force_truecolor, "1") or std.mem.eql(u8, force_truecolor, "true")) self.caps.rgb = true;
     // A remote client's environment names only GNU screen, which answers no query: TERM forwarded by ssh, or STY.
     const remote_env = self.identityEnv() == null;
@@ -803,7 +805,7 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
         }
     }
 
-    if (env_map.get("OPENTUI_GRAPHICS")) |val| {
+    if (env_map.get("CLAWTUI_GRAPHICS")) |val| {
         if (std.mem.eql(u8, val, "false") or std.mem.eql(u8, val, "0")) {
             self.skip_graphics_query = true;
             self.graphics_enabled = false;
@@ -816,7 +818,7 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
         }
     }
 
-    if (env_map.get("OPENTUI_IMAGE_PROTOCOL")) |value| {
+    if (env_map.get("CLAWTUI_IMAGE_PROTOCOL")) |value| {
         if (std.ascii.eqlIgnoreCase(value, "auto")) {
             self.image_protocol = .auto;
         } else if (std.ascii.eqlIgnoreCase(value, "kitty")) {
@@ -874,10 +876,10 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
         self.setNotificationProtocol(.osc777, .heuristic);
     }
 
-    if (env_map.get("OPENTUI_NOTIFICATION_PROTOCOL")) |protocol| {
+    if (env_map.get("CLAWTUI_NOTIFICATION_PROTOCOL")) |protocol| {
         self.applyNotificationProtocolOverride(protocol);
     }
-    if (env_map.get("OPENTUI_NOTIFICATIONS")) |value| {
+    if (env_map.get("CLAWTUI_NOTIFICATIONS")) |value| {
         if (std.mem.eql(u8, value, "0") or std.ascii.eqlIgnoreCase(value, "false") or std.ascii.eqlIgnoreCase(value, "off")) {
             self.applyNotificationProtocolOverride("none");
         }
@@ -890,7 +892,7 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
         self.caps.kitty_graphics = false;
     }
 
-    if (env_map.get("OPENTUI_FORCE_EXPLICIT_WIDTH")) |val| {
+    if (env_map.get("CLAWTUI_FORCE_EXPLICIT_WIDTH")) |val| {
         if (std.mem.eql(u8, val, "true") or std.mem.eql(u8, val, "1")) {
             self.caps.explicit_width = true;
         } else if (std.mem.eql(u8, val, "false") or std.mem.eql(u8, val, "0")) {
@@ -1283,9 +1285,9 @@ const WidthIdentity = enum { unknown, wcwidth, graphemes, ghostty };
 /// DECRPM 2027 reply, then the terminal's identity.
 fn selectWidthMethod(self: *Terminal) WidthMethod {
     if (self.opts.env_map) |env| {
-        if (env.get("OPENTUI_FORCE_NOZWJ") != null) return .no_zwj;
-        if (env.get("OPENTUI_FORCE_UNICODE") != null) return .unicode;
-        if (env.get("OPENTUI_FORCE_WCWIDTH") != null) return .wcwidth;
+        if (env.get("CLAWTUI_FORCE_NOZWJ") != null) return .no_zwj;
+        if (env.get("CLAWTUI_FORCE_UNICODE") != null) return .unicode;
+        if (env.get("CLAWTUI_FORCE_WCWIDTH") != null) return .wcwidth;
     }
     const env_map = self.identityEnv();
     // TMUX and TERM_PROGRAM=tmux are inherited by terminals and multiplexers started inside tmux. tmux
@@ -1520,16 +1522,11 @@ pub fn processCapabilityResponse(self: *Terminal, response: []const u8) void {
     self.caps.unicode = self.selectWidthMethod();
     if (self.isInTmux()) {
         self.caps.explicit_cursor_positioning = true;
-        // tmux has reported pane focus changes since 1.8 but answers DECRQM
-        // for mode 1004 only since 3.6.
-        self.caps.focus_tracking = true;
 
         // Graphics replies inside tmux either have no pane ownership (Kitty
         // passthrough) or describe tmux itself rather than the passthrough
         // endpoint (DA/Sixel). Neither can select an outer image protocol.
-        self.kitty_graphics_queried = false;
         self.caps.kitty_graphics = false;
-        self.sixel_queried = false;
         self.caps.sixel = false;
     }
 }
@@ -1958,6 +1955,12 @@ pub fn isXtversionTmux(self: *Terminal) bool {
 
 pub fn isXtversionZellij(self: *Terminal) bool {
     return self.term_info.from_xtversion and std.ascii.eqlIgnoreCase(self.getTerminalName(), "Zellij");
+}
+
+/// xterm.js, which VS Code's terminal uses. Its Kitty graphics hide a negative z behind the background, drop an image
+/// when its cells are written, and free the upload with a deleted placement, so images don't choose them by default.
+pub fn isXtermJs(self: *Terminal) bool {
+    return self.term_info.from_xtversion and std.ascii.eqlIgnoreCase(self.getTerminalName(), "xterm.js");
 }
 
 pub fn isInTmux(self: *Terminal) bool {

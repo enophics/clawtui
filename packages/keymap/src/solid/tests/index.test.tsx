@@ -3,7 +3,7 @@ import type { Renderable } from "@clawtui/core"
 import { createTestRenderer, type TestRendererOptions } from "@clawtui/core/testing"
 import * as addons from "@clawtui/keymap/addons"
 import { KEYMAP_EXTENSION_CONTEXT, stringifyKeySequence } from "@clawtui/keymap"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import {
   KeymapProvider,
   reactiveMatcherFromSignal,
@@ -27,7 +27,7 @@ async function testRender(node: () => JSX.Element, renderConfig: TestRendererOpt
     },
   })
 
-  const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
+  const keymap = diagnostics.trackKeymap(createDefaultClawtuiKeymap(testSetup.renderer))
   await render(() => <KeymapProvider keymap={keymap}>{node()}</KeymapProvider>, testSetup.renderer)
 
   return testSetup
@@ -584,7 +584,7 @@ describe("solid keymap hooks", () => {
       },
     })
 
-    const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
+    const keymap = diagnostics.trackKeymap(createDefaultClawtuiKeymap(testSetup.renderer))
     offLeader = addons.registerTimedLeader(keymap, {
       trigger: { name: "x", ctrl: true },
       timeoutMs: 1_000,
@@ -740,7 +740,7 @@ describe("solid keymap hooks", () => {
       },
     })
 
-    const keymap = diagnostics.trackKeymap(createDefaultClawTuiKeymap(testSetup.renderer))
+    const keymap = diagnostics.trackKeymap(createDefaultClawtuiKeymap(testSetup.renderer))
     offLeader = addons.registerTimedLeader(keymap, {
       trigger: { name: "x", ctrl: true },
       timeoutMs: 1_000,

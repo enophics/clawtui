@@ -42,7 +42,7 @@ A `false` value can mean that no protocol is supported. It can also mean that as
 
 ClawTUI uses these sources, from strongest to weakest:
 
-1. `OPENTUI_NOTIFICATION_PROTOCOL` overrides.
+1. `CLAWTUI_NOTIFICATION_PROTOCOL` overrides.
 2. OSC 99 and iTerm2 capability-query replies.
 3. XTVERSION terminal identity.
 4. Terminal environment heuristics.
@@ -96,11 +96,11 @@ In an [SSH session](/docs/reference/ssh), the renderer sends the sequence to the
 Use an override when detection cannot identify the final terminal path:
 
 ```sh
-OPENTUI_NOTIFICATION_PROTOCOL=osc99
-OPENTUI_NOTIFICATIONS=0
+CLAWTUI_NOTIFICATION_PROTOCOL=osc99
+CLAWTUI_NOTIFICATIONS=0
 ```
 
-`OPENTUI_NOTIFICATION_PROTOCOL` accepts these protocol values:
+`CLAWTUI_NOTIFICATION_PROTOCOL` accepts these protocol values:
 
 | Value                       | Result                         |
 | --------------------------- | ------------------------------ |
@@ -108,7 +108,7 @@ OPENTUI_NOTIFICATIONS=0
 | `none`, `0`, `false`, `off` | Disable notification protocols |
 | `1`, `true`, `on`           | Keep automatic selection       |
 
-The string comparisons for protocol names and words are case-insensitive. `OPENTUI_NOTIFICATIONS=0`, `false`, or `off` also disables notifications. Other values do not force support. An explicit disable remains authoritative when later query replies arrive.
+The string comparisons for protocol names and words are case-insensitive. `CLAWTUI_NOTIFICATIONS=0`, `false`, or `off` also disables notifications. Other values do not force support. An explicit disable remains authoritative when later query replies arrive.
 
 See [Environment variables](/docs/reference/env-vars) for configuration timing. Protocol overrides assert support and can still produce no desktop notification when a terminal or multiplexer does not accept that protocol.
 

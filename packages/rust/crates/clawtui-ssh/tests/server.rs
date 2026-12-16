@@ -217,7 +217,7 @@ fn open_access_runs_an_app_on_the_clients_terminal() {
     let (server, errors) = start(ServerConfig::default(), greeter);
     runtime().block_on(async {
         let handle = connect_as(&server, "alice").await;
-        let env = [("LANG", "C.UTF-8"), ("OPENTUI_FORCE_TRUECOLOR", "1")];
+        let env = [("LANG", "C.UTF-8"), ("CLAWTUI_FORCE_TRUECOLOR", "1")];
         let mut shell = Shell::open(&handle, Some(("screen-256color", 90, 30)), &env).await;
         assert!(shell.accepted(4).await);
         shell.wait_for(ENTER_ALT).await;

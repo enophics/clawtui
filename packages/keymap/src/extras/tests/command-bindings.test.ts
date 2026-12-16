@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import { commandBindings } from "../index.js"
-import { createDefaultClawTuiKeymap } from "../../clawtui.js"
+import { createDefaultClawtuiKeymap } from "../../clawtui.js"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
@@ -9,7 +9,7 @@ let mockInput: MockInput
 const diagnostics = createDiagnosticHarness()
 
 function getKeymap(renderer: TestRenderer) {
-  return diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
+  return diagnostics.trackKeymap(createDefaultClawtuiKeymap(renderer))
 }
 
 describe("commandBindings helper", () => {

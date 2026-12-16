@@ -45,7 +45,7 @@ companion packages when their features fit the task. Do not install every packag
   0.9.5), and link the native archive of the release with the same version.
 - [`@clawtui/keymap`](docs/keymap/overview.mdx): centralize keyboard bindings and named commands across views.
   The package supports focus-scoped layers, configurable shortcuts, and multi-key sequences.
-  Start with `createDefaultClawTuiKeymap()` from `@clawtui/keymap/clawtui`.
+  Start with `createDefaultClawtuiKeymap()` from `@clawtui/keymap/clawtui`.
   Use `@clawtui/keymap/react` or `@clawtui/keymap/solid` for providers and hooks.
   [Direct keyboard events](docs/core-concepts/keyboard.mdx) or component-local bindings are enough for simple local input.
 - [`@clawtui/ssh`](docs/reference/ssh.mdx): serve a terminal UI to standard SSH clients without a local app installation.

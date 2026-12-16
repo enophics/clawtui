@@ -1,6 +1,6 @@
 {
   "name": "@clawtui/solid",
-  "version": "0.9.9",
+  "version": "0.9.18",
   "description": "SolidJS renderer for ClawTUI",
   "repository": {
     "type": "git",

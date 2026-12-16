@@ -9,7 +9,7 @@ import { QRCodeRenderable } from "@clawtui/qrcode"
 const renderer = await createCliRenderer()
 renderer.root.add(
   new QRCodeRenderable(renderer, {
-    content: "https://github.com/enophics/clawtui",
+    content: "https://clawtui.com",
     quietZone: 4,
     scale: 2,
   }),

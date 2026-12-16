@@ -460,7 +460,7 @@ export class Node {
 
   static createForClawTUI(): Node {
     const renderLib = resolveRenderLib()
-    return Node.fromPointer(renderLib.yogaNodeCreateForOpenTUI(), renderLib)
+    return Node.fromPointer(renderLib.yogaNodeCreateForClawTUI(), renderLib)
   }
 
   static createDefault(): Node {

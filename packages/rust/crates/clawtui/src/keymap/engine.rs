@@ -458,7 +458,7 @@ impl<T: Clone + PartialEq + 'static> Default for Keymap<T> {
 }
 
 impl<T: Clone + PartialEq + 'static> Keymap<T> {
-    /// A keymap with the default binding syntax and key matching, as `createDefaultClawTuiKeymap` makes.
+    /// A keymap with the default binding syntax and key matching, as `createDefaultClawtuiKeymap` makes.
     pub fn new() -> Self {
         Self(Rc::new(Inner {
             state: RefCell::new(State {

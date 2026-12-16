@@ -3,7 +3,7 @@ import { terminalNamedSingleStrokeKeys, type KeyEvent, type Renderable } from "@
 import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import { Keymap } from "@clawtui/keymap"
 import { registerDefaultKeys } from "@clawtui/keymap/addons"
-import { createClawTuiKeymapHost } from "@clawtui/keymap/clawtui"
+import { createClawtuiKeymapHost } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
@@ -23,7 +23,7 @@ describe("default parser addon", () => {
   })
 
   test("bare keymaps do not parse string bindings until the addon is registered", () => {
-    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawTuiKeymapHost(renderer)))
+    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawtuiKeymapHost(renderer)))
     const { takeErrors } = diagnostics.captureDiagnostics(keymap)
 
     keymap.registerLayer({
@@ -36,7 +36,7 @@ describe("default parser addon", () => {
   })
 
   test("registerDefaultKeys restores the standard parser and event matching", () => {
-    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawTuiKeymapHost(renderer)))
+    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawtuiKeymapHost(renderer)))
     const { takeWarnings } = diagnostics.captureDiagnostics(keymap)
     const calls: string[] = []
 
@@ -65,7 +65,7 @@ describe("default parser addon", () => {
   })
 
   test('registerDefaultKeys keeps the " " to "space" mapping in the addon, not the engine', () => {
-    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawTuiKeymapHost(renderer)))
+    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawtuiKeymapHost(renderer)))
     const calls: string[] = []
 
     registerDefaultKeys(keymap)
@@ -88,7 +88,7 @@ describe("default parser addon", () => {
   })
 
   test("registerDefaultKeys parses every named single-stroke key emitted by terminal hosts", () => {
-    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawTuiKeymapHost(renderer)))
+    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawtuiKeymapHost(renderer)))
 
     registerDefaultKeys(keymap)
 
@@ -105,7 +105,7 @@ describe("default parser addon", () => {
   })
 
   test("registerDefaultKeys parses named single-stroke keys inside concatenated sequences", () => {
-    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawTuiKeymapHost(renderer)))
+    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawtuiKeymapHost(renderer)))
 
     registerDefaultKeys(keymap)
     keymap.registerToken({ name: "leader", key: { name: "x", ctrl: true } })
@@ -139,7 +139,7 @@ describe("default parser addon", () => {
   })
 
   test("registerDefaultKeys parses modified named keys inside concatenated sequences", () => {
-    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawTuiKeymapHost(renderer)))
+    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawtuiKeymapHost(renderer)))
 
     registerDefaultKeys(keymap)
     keymap.registerToken({ name: "leader", key: { name: "x", ctrl: true } })
@@ -156,7 +156,7 @@ describe("default parser addon", () => {
   })
 
   test("registerDefaultKeys parses bare modifier names as named keys", () => {
-    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawTuiKeymapHost(renderer)))
+    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawtuiKeymapHost(renderer)))
 
     registerDefaultKeys(keymap)
 
@@ -166,7 +166,7 @@ describe("default parser addon", () => {
   })
 
   test("registerDefaultKeys dispatches tokenized named-key sequences as named strokes", () => {
-    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawTuiKeymapHost(renderer)))
+    const keymap = diagnostics.trackKeymap(new Keymap<Renderable, KeyEvent>(createClawtuiKeymapHost(renderer)))
     const calls: string[] = []
 
     registerDefaultKeys(keymap)

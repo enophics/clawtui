@@ -1,6 +1,6 @@
 {
   "name": "@clawtui/react",
-  "version": "0.9.9",
+  "version": "0.9.18",
   "description": "React renderer for building terminal user interfaces using ClawTUI core",
   "license": "MIT",
   "repository": {

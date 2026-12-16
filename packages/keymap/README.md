@@ -52,10 +52,10 @@ It models keybindings as priority-ordered, focus-scoped layers attached to targe
 
 ```tsx
 import { registerDefaultKeys } from "@clawtui/keymap/addons"
-import { createClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { KeymapProvider } from "@clawtui/keymap/react"
 
-const keymap = createClawTuiKeymap(renderer)
+const keymap = createClawtuiKeymap(renderer)
 registerDefaultKeys(keymap)
 
 createRoot(renderer).render(

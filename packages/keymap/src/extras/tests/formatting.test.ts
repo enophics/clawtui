@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { createTestRenderer, type TestRenderer } from "@clawtui/core/testing"
 import { formatCommandBindings, formatKeySequence } from "../index.js"
-import { createDefaultClawTuiKeymap } from "../../clawtui.js"
+import { createDefaultClawtuiKeymap } from "../../clawtui.js"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
 const diagnostics = createDiagnosticHarness()
 
 function getKeymap(renderer: TestRenderer) {
-  return diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
+  return diagnostics.trackKeymap(createDefaultClawtuiKeymap(renderer))
 }
 
 describe("formatting helpers", () => {

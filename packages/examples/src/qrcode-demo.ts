@@ -40,7 +40,7 @@ interface PresetUrl {
 }
 
 const PRESET_URLS: PresetUrl[] = [
-  { label: "ClawTUI", url: "https://github.com/enophics/clawtui" },
+  { label: "ClawTUI", url: "https://clawtui.com" },
   { label: "GitHub", url: "https://github.com/enophics/clawtui" },
   { label: "Docs", url: "https://clawtui.com/docs" },
   { label: "Examples", url: "https://clawtui.com/examples" },

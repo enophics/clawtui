@@ -428,7 +428,7 @@ fn leaf_spans(leaf: &MarkdownLeaf, conceal: bool) -> Vec<InlineSpan> {
 /// # use clawtui::widget::Markdown;
 /// # let app = App::new(AppOptions::default())?;
 /// let doc = Markdown::new(&app).streaming(true);
-/// doc.set_markdown("# Hello\n\nSome **bold** text and a [link](https://github.com/enophics/clawtui).");
+/// doc.set_markdown("# Hello\n\nSome **bold** text and a [link](https://clawtui.com).");
 /// doc.append("\n\n- streamed\n- items");
 /// doc.streaming(false);
 /// app.root().add(&doc);

@@ -2,12 +2,12 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/core/testing"
 import { stringifyKeySequence } from "@clawtui/keymap"
 import { registerDefaultKeys, registerEnabledFields } from "@clawtui/keymap/addons"
-import { createClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput
-let keymap: ReturnType<typeof createClawTuiKeymap>
+let keymap: ReturnType<typeof createClawtuiKeymap>
 const diagnostics = createDiagnosticHarness()
 
 function getActiveKeyNames(): string[] {
@@ -29,7 +29,7 @@ describe("enabled addon", () => {
     const testSetup = await createTestRenderer({ width: 40, height: 10 })
     renderer = testSetup.renderer
     mockInput = testSetup.mockInput
-    keymap = diagnostics.trackKeymap(createClawTuiKeymap(renderer))
+    keymap = diagnostics.trackKeymap(createClawtuiKeymap(renderer))
     registerDefaultKeys(keymap)
   })
 

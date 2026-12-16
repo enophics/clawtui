@@ -15,9 +15,9 @@ import {
   type ReactiveMatcher,
   type WarningEvent,
 } from "../index.js"
-import { createDefaultClawTuiKeymap, createClawTuiKeymap } from "../clawtui.js"
+import { createDefaultClawtuiKeymap, createClawtuiKeymap } from "../clawtui.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawtuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput

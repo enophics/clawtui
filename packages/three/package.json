@@ -1,6 +1,6 @@
 {
   "name": "@clawtui/three",
-  "version": "0.9.9",
+  "version": "0.9.18",
   "description": "Three.js WebGPU renderer for ClawTUI",
   "license": "MIT",
   "repository": {
@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@clawtui/core": "workspace:*",
-    "jimp": "1.6.1",
+    "jimp": "1.7.0",
     "three": "0.177.0"
   },
   "optionalDependencies": {

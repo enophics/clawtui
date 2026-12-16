@@ -42,8 +42,8 @@ export default function TextStyleScene() {
       <text>
         Hyperlinks:{" "}
         <u>
-          <a href="https://github.com/enophics/clawtui" style={{ fg: "blue" }}>
-            https://github.com/enophics/clawtui
+          <a href="https://clawtui.com" style={{ fg: "blue" }}>
+            clawtui.com
           </a>
         </u>{" "}
         - Click if your terminal supports OSC 8

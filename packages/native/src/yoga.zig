@@ -510,16 +510,16 @@ pub export fn yogaConfigIsExperimentalFeatureEnabledChecked(config: YGConfigCons
 }
 
 pub export fn yogaNodeCreate() YGNodeRef {
-    return yogaNodeCreateForOpenTUI();
+    return yogaNodeCreateForClawTUI();
 }
 
-pub export fn yogaNodeCreateForOpenTUI() YGNodeRef {
+pub export fn yogaNodeCreateForClawTUI() YGNodeRef {
     var out: YGNodeRef = null;
-    _ = yogaNodeCreateForOpenTUIChecked(&out);
+    _ = yogaNodeCreateForClawTUIChecked(&out);
     return out;
 }
 
-pub export fn yogaNodeCreateForOpenTUIChecked(out: ?*YGNodeRef) Status {
+pub export fn yogaNodeCreateForClawTUIChecked(out: ?*YGNodeRef) Status {
     const result = out orelse return .invalid_argument;
     const config = defaultConfig() catch |err| return fromError(err);
     result.* = config.createNode() catch |err| return fromError(err);

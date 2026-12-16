@@ -15,10 +15,10 @@ import {
   type ReactiveMatcher,
   type WarningEvent,
 } from "../index.js"
-import { createDefaultClawTuiKeymap, createClawTuiKeymap } from "../clawtui.js"
+import { createDefaultClawtuiKeymap, createClawtuiKeymap } from "../clawtui.js"
 import { getGraphSnapshot } from "../extras/graph.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawtuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput
@@ -529,7 +529,7 @@ describe("keymap: diagnostics and analyzers", () => {
   })
 
   test("falls back to console.warn when no warning listener is registered", () => {
-    const keymap = createDefaultClawTuiKeymap(renderer)
+    const keymap = createDefaultClawtuiKeymap(renderer)
     const originalWarn = console.warn
     const warnings: unknown[][] = []
     console.warn = (...args: unknown[]) => {
@@ -549,7 +549,7 @@ describe("keymap: diagnostics and analyzers", () => {
   })
 
   test("falls back to console.error when no error listener is registered", () => {
-    const keymap = createDefaultClawTuiKeymap(renderer)
+    const keymap = createDefaultClawtuiKeymap(renderer)
     const originalError = console.error
     const errors: unknown[][] = []
     console.error = (...args: unknown[]) => {
@@ -569,7 +569,7 @@ describe("keymap: diagnostics and analyzers", () => {
   })
 
   test("falls back to console.error with cause when no error listener is registered", () => {
-    const keymap = createDefaultClawTuiKeymap(renderer)
+    const keymap = createDefaultClawtuiKeymap(renderer)
     const cause = new Error("filter boom")
     const originalError = console.error
     const errors: unknown[][] = []

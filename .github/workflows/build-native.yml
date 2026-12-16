@@ -1,6 +1,17 @@
 name: Build Native
 
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version being released"
+        required: true
+        type: string
+      prepareVersion:
+        description: "Optional package version to prepare before building"
+        required: false
+        type: string
+        default: ""
   workflow_call:
     inputs:
       version:
@@ -22,7 +33,7 @@ env:
 jobs:
   build-native:
     name: Build Native Libraries
-    runs-on: blacksmith-12vcpu-macos-15
+    runs-on: macos-15
 
     steps:
       - name: Checkout code

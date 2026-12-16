@@ -40,12 +40,12 @@ It also exports these types:
 /** @jsxImportSource @clawtui/react */
 
 import { createCliRenderer } from "@clawtui/core"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { KeymapProvider, useBindings } from "@clawtui/keymap/react"
 import { createRoot } from "@clawtui/react"
 
 const renderer = await createCliRenderer()
-const keymap = createDefaultClawTuiKeymap(renderer)
+const keymap = createDefaultClawtuiKeymap(renderer)
 
 function App() {
   useBindings(() => ({

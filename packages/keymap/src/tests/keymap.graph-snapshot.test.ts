@@ -3,7 +3,7 @@ import { createTestRenderer, type MockInput, type TestRenderer } from "@clawtui/
 import { stringifyKeySequence } from "../index.js"
 import { getGraphSnapshot, type GraphSnapshot } from "../extras/graph.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
-import { createKeymapTestHelpers, type ClawTuiKeymap } from "./keymap.test-support.js"
+import { createKeymapTestHelpers, type ClawtuiKeymap } from "./keymap.test-support.js"
 
 let renderer: TestRenderer
 let mockInput: MockInput

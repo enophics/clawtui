@@ -28,10 +28,10 @@ Create the renderer first. Then create a default ClawTUI keymap and register an 
 
 ```ts
 import { createCliRenderer } from "@clawtui/core"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 
 const renderer = await createCliRenderer()
-const keymap = createDefaultClawTuiKeymap(renderer)
+const keymap = createDefaultClawtuiKeymap(renderer)
 
 keymap.registerLayer({
   commands: [
@@ -55,7 +55,7 @@ keymap.registerLayer({
 })
 ```
 
-`createDefaultClawTuiKeymap()` installs the default parser, event matcher, `enabled` fields, and metadata fields.
+`createDefaultClawtuiKeymap()` installs the default parser, event matcher, `enabled` fields, and metadata fields.
 Each registration returns a disposer. Destroying the renderer also ends the host lifecycle and releases keymap resources.
 See [Lifecycle and cleanup](/docs/core-concepts/lifecycle) for application shutdown.
 

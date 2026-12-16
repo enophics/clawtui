@@ -12,7 +12,7 @@ import { type ActiveKey, type Command } from "@clawtui/keymap"
 import * as addons from "@clawtui/keymap/addons/clawtui"
 import type { ExCommandPayload } from "@clawtui/keymap/addons/clawtui"
 import { formatKeySequence } from "@clawtui/keymap/extras"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { KeymapProvider, useBindings, useKeymap, useKeymapSelector } from "@clawtui/keymap/solid"
 import { render, useRenderer } from "@clawtui/solid"
 import { createMemo, createSignal, For, onCleanup, onMount, Show, type Accessor, type JSX } from "solid-js"
@@ -46,8 +46,8 @@ const KEY_FORMAT_OPTIONS = {
 } as const
 const LEADER_TRIGGER_LABEL = KEY_FORMAT_OPTIONS.tokenDisplay[LEADER_TOKEN]
 
-function createDemoKeymap(renderer: CliRenderer): ReturnType<typeof createDefaultClawTuiKeymap> {
-  return createDefaultClawTuiKeymap(renderer)
+function createDemoKeymap(renderer: CliRenderer): ReturnType<typeof createDefaultClawtuiKeymap> {
+  return createDefaultClawtuiKeymap(renderer)
 }
 
 type PanelId = "alpha" | "beta"

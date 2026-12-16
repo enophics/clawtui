@@ -1,11 +1,11 @@
 import { writeSync } from "node:fs"
 import { createTestRenderer } from "@clawtui/core/testing"
 import { registerNeovimDisambiguation, registerTimedLeader } from "@clawtui/keymap/addons"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 
 const [addon, timeout, stall] = process.argv.slice(2)
 const { renderer } = await createTestRenderer({ stdin: process.stdin })
-const keymap = createDefaultClawTuiKeymap(renderer)
+const keymap = createDefaultClawtuiKeymap(renderer)
 const leader = addon === "leader"
 if (leader) registerTimedLeader(keymap, { trigger: "ctrl+x", timeoutMs: Number(timeout) })
 else registerNeovimDisambiguation(keymap, { timeoutMs: Number(timeout) })

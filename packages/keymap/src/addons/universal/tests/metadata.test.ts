@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { createTestRenderer, type TestRenderer } from "@clawtui/core/testing"
 import { registerDefaultKeys, registerMetadataFields } from "@clawtui/keymap/addons"
-import { createClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
 const diagnostics = createDiagnosticHarness()
 
 function getKeymap() {
-  const keymap = diagnostics.trackKeymap(createClawTuiKeymap(renderer))
+  const keymap = diagnostics.trackKeymap(createClawtuiKeymap(renderer))
   registerDefaultKeys(keymap)
   return keymap
 }

@@ -3,19 +3,19 @@ import type { KeyEvent, Renderable } from "@clawtui/core"
 import { createTestRenderer, type TestRenderer } from "@clawtui/core/testing"
 import { registerUnresolvedCommandWarnings } from "@clawtui/keymap/addons"
 import type { Keymap, WarningEvent } from "@clawtui/keymap"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
 const diagnostics = createDiagnosticHarness()
 
 function getKeymap(renderer: TestRenderer) {
-  return diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
+  return diagnostics.trackKeymap(createDefaultClawtuiKeymap(renderer))
 }
 
-type ClawTuiKeymap = Keymap<Renderable, KeyEvent>
+type ClawtuiKeymap = Keymap<Renderable, KeyEvent>
 
-function captureWarnings(keymap: ClawTuiKeymap) {
+function captureWarnings(keymap: ClawtuiKeymap) {
   return diagnostics.captureDiagnostics(keymap)
 }
 

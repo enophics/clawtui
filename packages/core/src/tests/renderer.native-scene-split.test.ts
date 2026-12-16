@@ -4,6 +4,7 @@ import { NativeSession } from "../NativeSession.js"
 import { CliRenderEvents } from "../renderer.js"
 import { Renderable, RenderableEvents } from "../Renderable.js"
 import { BoxRenderable } from "../renderables/Box.js"
+import { RGBA } from "../lib/RGBA.js"
 import { CodeRenderable } from "../renderables/Code.js"
 import { EmbeddedTerminalRenderable } from "../renderables/EmbeddedTerminal.js"
 import { TextRenderable } from "../renderables/Text.js"
@@ -545,7 +546,7 @@ test.each(["main-screen", "split-footer"] as const)("%s resume takes a size set 
 
 // Each commit is "text:rowColumns", plus "\n" when it ends its line. No variable of the test's environment reaches the
 // renderer: the last column alone selects the width method.
-const wcwidth = { environment: { OPENTUI_FORCE_WCWIDTH: "1" } }
+const wcwidth = { environment: { CLAWTUI_FORCE_WCWIDTH: "1" } }
 const ghostty = { environment: { TERM_PROGRAM: "ghostty", TERM_PROGRAM_VERSION: "1.3.0" }, remote: false }
 test.each<[string, string | string[], string[], TestRendererOptions?]>([
   ["wraps ASCII at the width", "abcdefghijk\n", ["abcdefghi:9", "jk:2\n"]],
@@ -574,6 +575,11 @@ test.each<[string, string | string[], string[], TestRendererOptions?]>([
     expect(snapshot.width).toBe(Math.max(1, rowColumns))
     const row = decoder.decode(snapshot.getRealCharBytes(true)).trimEnd()
     written.push(`${row}:${rowColumns}${trailingNewline ? "\n" : ""}`)
+    // Captured rows are plain text: every cell keeps the terminal's default foreground.
+    const intents = (snapshot as OptimizedBuffer).withBuffers(({ fg }) =>
+      Array.from({ length: rowColumns }, (_, x) => RGBA.fromArray(fg.slice(x * 4, x * 4 + 4)).intent),
+    )
+    expect(intents.filter((intent) => intent !== "default")).toEqual([])
   })
   // A frame after each write: writes within one frame join into one.
   for (const write of [text].flat()) (stdout.write(write), await frame())

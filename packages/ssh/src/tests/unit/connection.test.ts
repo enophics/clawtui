@@ -34,7 +34,7 @@ function testClient(setNoDelay: (this: EventEmitter, enabled: boolean) => void =
   const client = Object.assign(new EventEmitter(), {
     setNoDelay,
     end: () => void calls.end++,
-    _sock: { destroy: () => void calls.destroy++ },
+    _sock: Object.assign(new TestChannel(), { destroy: () => void calls.destroy++ }),
   }) as unknown as Connection
   return { client, calls }
 }
@@ -177,7 +177,7 @@ test("closeAll rejects late shells while waiting for a logically closed bridge's
   expect(calls.end).toBe(1)
 })
 
-test("a bridge setup failure releases reserved capacity", () => {
+test("a shell that fails to start, or whose channel accepts no data, is refused and frees its slot", () => {
   const errors: unknown[] = []
   const { client } = testClient()
   const handler = testHandler({ handle: accept, safe: createSafeInvoke((error) => errors.push(error)) })
@@ -185,8 +185,14 @@ test("a bridge setup failure releases reserved capacity", () => {
   handler.setAccepting(true)
   client.emit("ready")
 
-  for (let shell = 0; shell < 2; shell++) expect(requestShell(client, {})).toEqual({ accepted: 1, rejected: 0 })
-  expect(errors).toHaveLength(2)
+  const broken = { outgoing: { packetSize: 1 } }
+  const noData = new TestChannel()
+  noData.outgoing.packetSize = 0
+  for (const channel of [noData, broken, noData]) {
+    expect(requestShell(client, channel)).toEqual({ accepted: 1, rejected: 0 })
+  }
+  expect(errors).toHaveLength(3)
+  expect(noData.closeCalls).toBe(2)
 })
 
 test("per-connection and global limits reject before accepting a shell", async () => {
@@ -212,12 +218,29 @@ test("per-connection and global limits reject before accepting a shell", async (
   await handler.closeAll()
 })
 
+test("only before login, a client that leaves answers unread is not read from until it catches up", async () => {
+  for (const state of ["connected", "ending", "logged in"]) {
+    const { client } = testClient()
+    const socket = client._sock as unknown as TestChannel
+    testHandler().onConnection(client, clientInfo)
+    if (state === "logged in") client.emit("ready")
+    socket.hold()
+    socket.write(Buffer.alloc(1 << 20))
+    if (state === "ending") socket.end()
+    socket.emit("data")
+    expect(socket.isPaused()).toBe(state !== "logged in")
+    client.emit("ready")
+    socket.release()
+    await waitFor(() => !socket.isPaused(), 1000)
+  }
+})
+
 const wide = "é".repeat(CLIENT_ENV_VALUE_BYTES_MAX / 2)
 
 test.each([
   ["a PTY sends its TERM", "pty=xterm-256color shell", "2/0", "none unicode ansi256"],
   ["a GNU screen TERM", "pty=screen-256color COLORTERM=truecolor shell", "3/0", "screen wcwidth ansi256"],
-  ["forced truecolor", "pty=screen-256color OPENTUI_FORCE_TRUECOLOR=1 shell", "3/0", "screen wcwidth rgb ansi256"],
+  ["forced truecolor", "pty=screen-256color CLAWTUI_FORCE_TRUECOLOR=1 shell", "3/0", "screen wcwidth rgb ansi256"],
   ["a tmux TERM", "pty=tmux-256color shell", "2/0", "tmux wcwidth ansi256"],
   ["repeated COLORTERM", "COLORTERM=0 COLORTERM=truecolor pty=xterm-256color shell", "4/0", "none unicode rgb ansi256"],
   ["program", "pty=xterm TERM_PROGRAM=vscode TERM_PROGRAM_VERSION=1 shell", "4/0", "none wcwidth hyperlinks vscode/1"],

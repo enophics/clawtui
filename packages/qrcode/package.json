@@ -1,6 +1,6 @@
 {
   "name": "@clawtui/qrcode",
-  "version": "0.9.9",
+  "version": "0.9.18",
   "description": "QR code encoder and renderable for ClawTUI",
   "license": "MIT",
   "repository": {

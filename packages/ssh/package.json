@@ -1,6 +1,6 @@
 {
   "name": "@clawtui/ssh",
-  "version": "0.9.9",
+  "version": "0.9.18",
   "description": "Serve ClawTUI apps over SSH",
   "license": "MIT",
   "repository": {

@@ -8,7 +8,7 @@ import {
   registerManagedTextareaLayer,
   registerTextareaMappingSuspension,
 } from "@clawtui/keymap/addons/clawtui"
-import { createDefaultClawTuiKeymap } from "@clawtui/keymap/clawtui"
+import { createDefaultClawtuiKeymap } from "@clawtui/keymap/clawtui"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer
@@ -16,7 +16,7 @@ let mockInput: MockInput
 const diagnostics = createDiagnosticHarness()
 
 function getKeymap(renderer: TestRenderer) {
-  return diagnostics.trackKeymap(createDefaultClawTuiKeymap(renderer))
+  return diagnostics.trackKeymap(createDefaultClawtuiKeymap(renderer))
 }
 
 describe("edit buffer bindings addon", () => {
