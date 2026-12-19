@@ -5,7 +5,7 @@ use core::ffi::c_void;
 
 /// FNV-1a 64-bit hash of the `clawtui.h` these declarations were generated from.
 /// The build script rejects native artifacts whose header has a different hash.
-pub const CLAWTUI_HEADER_FNV1A64: u64 = 0xc5a63b9a0c654658;
+pub const CLAWTUI_HEADER_FNV1A64: u64 = 0xe758a607f76c8d04;
 
 pub type ot_status = i32;
 

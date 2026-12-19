@@ -1,7 +1,7 @@
 .{
     .name = .clawtui_hello,
     .version = "0.0.0",
-    .fingerprint = 0xb62b2906a6ba79de,
+    .fingerprint = 0x4ee1e920b6d30c95,
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .clawtui = .{
